@@ -6,6 +6,7 @@ Ce dossier contient les documents qui servent encore de fil de reprise, de backl
 
 - [Évolutions des simulations boids](boids-evolutions-notes.md) : suivi du lot B (terminé), du mobile et renvoi vers le projet 3D.
 - [Projet : simulation boids en 3D](boids-3d-projet.md) : périmètre et décisions validés, plan en 4 étapes approuvé (TASK-6).
+- [Projet : jeu de blocs colorés](color-block-projet.md) : cadrage (project-start) d'un puzzle mobile inspiré de Color Block Jam pour l'univers `Games`.
 - [Audit contenu et impact](content-impact-audit-notes.md) : recommandations à transformer en observations, tests ou ajustements de contenu.
 - [Backlog DnD Initiative Tracker](dnd-initiative-tracker-backlog.md) : prochaines évolutions du module lab DnD.
 - [Backlog du module Workout](muscu-module-backlog.md) : cadrage et implementation progressive du suivi prive de musculation.

@@ -3,11 +3,11 @@ id: TASK-6.14
 title: >-
   Boids 3D : forme de la nuée (nappe, variation de hauteur, vagues, cohésion qui
   se défait et se reforme)
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-07 12:28'
-updated_date: '2026-11-07 13:41'
+updated_date: '2026-11-07 15:59'
 labels:
   - lab
   - 3d

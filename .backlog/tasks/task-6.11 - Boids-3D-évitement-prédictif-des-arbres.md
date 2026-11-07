@@ -1,11 +1,11 @@
 ---
 id: TASK-6.11
 title: 'Boids 3D : évitement prédictif des arbres'
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-07 11:02'
-updated_date: '2026-11-07 13:41'
+updated_date: '2026-11-07 15:59'
 labels:
   - lab
   - 3d

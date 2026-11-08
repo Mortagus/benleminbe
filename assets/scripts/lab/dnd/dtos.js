@@ -476,6 +476,8 @@ function createMonsterTurnActor(monster) {
         roll: monster.roll,
         initiativeModifier: monster.initiativeModifier,
         isLegendary: monster.isLegendary === true,
+        conditions: monster.conditions,
+        combatStatus: monster.combatStatus,
     };
 }
 

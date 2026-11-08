@@ -453,9 +453,12 @@ export class EncounterState {
                 return;
             }
 
+            // A monster's own `type` is its creature type ("Humanoïde (...)"), so the
+            // turn entry keeps its actor type ('monster' or 'player') to stay restorable.
             Object.assign(turn, {
                 ...synchronizedActor,
                 id: turn.id,
+                type: turn.type,
                 actorId: actor.id,
                 done: turn.done,
             });

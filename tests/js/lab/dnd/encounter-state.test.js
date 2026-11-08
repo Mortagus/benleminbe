@@ -135,6 +135,22 @@ describe('encounter state', () => {
         expect(turnsByActor).toEqual({ 'player-1': 2, 'player-2': 1, 'player-3': 1 });
     });
 
+    test('keeps the actor type of a monster turn entry after a state sync', () => {
+        const encounter = createTestEncounter();
+
+        createMonsterSlots(encounter, 1);
+        selectMonster(encounter, 0, 'acolyte');
+        rollMonsterInitiatives(encounter, () => 12);
+        buildRoundOrder(encounter);
+
+        // A monster's own `type` is its creature type: it must not replace 'monster'.
+        addCondition(encounter, 'acolyte-1', { slug: 'poisoned', remainingRounds: 2 });
+        adjustActorHitPoints(encounter, 'acolyte-1', -1);
+
+        expect(encounter.monsters[0].type).not.toBe('monster');
+        expect(encounter.turnOrder[0].type).toBe('monster');
+    });
+
     test('keeps tied initiative actors in stable order by default', () => {
         const encounter = createTestEncounter();
         const rolls = [10, 13];

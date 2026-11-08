@@ -404,6 +404,27 @@ describe('DND DTO helpers', () => {
         expect(encounter.activeTurnId).toBe('player-1');
     });
 
+    test('restores a monster turn entry with its conditions after its state was edited', () => {
+        const source = new EncounterState({ bestiary: bestiarySample });
+
+        source.createMonsterSlots(1);
+        source.selectMonster(0, 'acolyte');
+        source.rollMonsterInitiatives(() => 12);
+        source.buildRoundOrder();
+        source.addCondition('acolyte-1', { slug: 'poisoned', remainingRounds: 2 });
+        source.setCombatStatus('acolyte-1', 'unconscious');
+
+        const snapshot = JSON.parse(JSON.stringify(createEncounterSnapshotDto(source)));
+        const restored = new EncounterState({ bestiary: bestiarySample });
+
+        restoreEncounterFromSnapshot(restored, snapshot);
+
+        expect(snapshot.turnOrder[0].actorType).toBe('monster');
+        expect(restored.turnOrder).toHaveLength(1);
+        expect(restored.turnOrder[0].conditions.map(condition => condition.slug)).toEqual(['poisoned']);
+        expect(restored.turnOrder[0].combatStatus).toBe('unconscious');
+    });
+
     test('keeps an empty restored turn order empty', () => {
         const encounter = new EncounterState({ bestiary: bestiarySample });
 

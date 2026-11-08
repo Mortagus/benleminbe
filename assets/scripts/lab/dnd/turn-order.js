@@ -5,7 +5,7 @@ import {
     clearValidationState,
     showValidationErrors,
 } from './validation.js';
-import { formatInitiative } from './initiative.js';
+import { formatInitiative, getInitiativeTooltip } from './initiative.js';
 import {
     formatCombatStatusLabel,
     formatConditionLabel,
@@ -319,7 +319,9 @@ function populateTurnOrderItem(li, actor, options) {
 
     li.querySelector('.turn-order-item__image-placeholder').textContent = getActorInitial(actor);
     li.querySelector('.turn-order-item__name').textContent = actor.name;
-    li.querySelector('.turn-order-item__initiative').textContent = `Init. ${formatInitiative(actor)}`;
+    const initiativeElement = li.querySelector('.turn-order-item__initiative');
+    initiativeElement.textContent = `Init. ${formatInitiative(actor)}`;
+    initiativeElement.title = getInitiativeTooltip(actor);
     li.querySelector('.turn-order-item__armor-class').textContent = `CA ${actor.armorClass}`;
     li.querySelector('.turn-order-item__hit-points').textContent = `PV ${actor.currentHitPoints} / ${actor.baseHitPoints}`;
     populateTurnOrderHitPointsEditor(li, actor);

@@ -107,7 +107,7 @@ describe('players panel data mapping', () => {
                 currentHitPoints: 18,
                 baseHitPoints: 18,
                 initiative: 12,
-                roll: 12,
+                roll: 8,
                 initiativeModifier: 4,
                 done: false,
                 importData: playerItem.item.playerImportData,
@@ -188,6 +188,29 @@ describe('players panel data mapping', () => {
         const playerList = createPlayerList([playerItem.item]);
 
         expect(getPlayerActors(playerList)[0].initiativeModifier).toBe(5);
+    });
+
+    test('derives the natural d20 of a player from the announced total and the modifier', () => {
+        const createRow = (initiative, modifier) => createPlayerItem({
+            name: createInput('Lia'),
+            'armor-class': createInput('15'),
+            'current-hit-points': createInput('18'),
+            'base-hit-points': createInput('20'),
+            initiative: createInput(initiative),
+            'initiative-modifier': createInput(modifier),
+        });
+        const getRoll = (initiative, modifier) => getPlayerActors(
+            createPlayerList([createRow(initiative, modifier)]),
+        )[0].roll;
+
+        expect(getRoll('17', '5')).toBe(12);
+        expect(getRoll('20', '5')).toBe(15);
+        expect(getRoll('20', '0')).toBe(20);
+        expect(getRoll('3', '2')).toBe(1);
+        // Out of d20 range (flat bonus, wrong modifier) or no total: unknown.
+        expect(getRoll('27', '5')).toBeNull();
+        expect(getRoll('2', '5')).toBeNull();
+        expect(getRoll('', '5')).toBeNull();
     });
 
     test('starts the panel and synchronizes the initial player list', () => {

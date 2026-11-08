@@ -8,6 +8,7 @@ import {
     validatePlayerItem,
 } from './validation.js';
 import { normalizePlayerSide } from './dtos.js';
+import { deriveNaturalRoll } from './initiative.js';
 
 export class PlayersPanel {
     constructor(encounter, callbacks = {}) {
@@ -394,6 +395,7 @@ function readPlayerForm(playerItem) {
 function createPlayerActor(playerItem, playerForm, index) {
     const playerNumber = index + 1;
     const initiative = normalizeNullablePlayerNumber(playerForm.initiative);
+    const initiativeModifier = getPlayerInitiativeModifier(playerItem, playerForm);
 
     const playerActor = {
         id: `player-${playerNumber}`,
@@ -404,8 +406,8 @@ function createPlayerActor(playerItem, playerForm, index) {
         currentHitPoints: Number(playerForm.currentHitPoints || 0),
         baseHitPoints: Number(playerForm.baseHitPoints || 0),
         initiative,
-        roll: initiative,
-        initiativeModifier: getPlayerInitiativeModifier(playerItem, playerForm),
+        roll: deriveNaturalRoll(initiative, initiativeModifier),
+        initiativeModifier,
         done: false,
     };
 

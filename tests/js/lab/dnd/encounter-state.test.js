@@ -118,6 +118,23 @@ describe('encounter state', () => {
         expect(encounter.activeTurnId).toBe('player-1');
     });
 
+    test('grants the extra turn only to a known natural 20, not to a total of 20', () => {
+        const encounter = createTestEncounter();
+
+        setPlayers(encounter, [
+            createPlayer({ id: 'player-1', name: 'Lia', initiative: 25, roll: 20, initiativeModifier: 5 }),
+            createPlayer({ id: 'player-2', name: 'Borin', initiative: 20, roll: 15, initiativeModifier: 5 }),
+            createPlayer({ id: 'player-3', name: 'Mira', initiative: 20, roll: null, initiativeModifier: 5 }),
+        ]);
+
+        const turnsByActor = buildRoundOrder(encounter).reduce((counts, entry) => ({
+            ...counts,
+            [entry.actorId]: (counts[entry.actorId] ?? 0) + 1,
+        }), {});
+
+        expect(turnsByActor).toEqual({ 'player-1': 2, 'player-2': 1, 'player-3': 1 });
+    });
+
     test('keeps tied initiative actors in stable order by default', () => {
         const encounter = createTestEncounter();
         const rolls = [10, 13];

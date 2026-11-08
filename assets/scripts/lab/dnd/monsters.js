@@ -2,7 +2,12 @@
 // It renders monster slots from encounter state and sends user changes back
 // through EncounterState methods.
 import { bestiary } from './bestiary.js';
-import { formatInitiative, getInitiativeClass } from './initiative.js';
+import {
+    formatInitiative,
+    formatModifier,
+    getInitiativeClass,
+    getInitiativeTooltip,
+} from './initiative.js';
 import {
     clearValidationState,
     focusFirstInvalidField,
@@ -274,39 +279,6 @@ function populateMonsterItem(monsterItem, monster, index, options) {
     if (initiativeClass !== '') {
         initiative.classList.add(initiativeClass);
     }
-}
-
-function getInitiativeTooltip(monster) {
-    if (monster.roll === null) {
-        return 'Initiative non lancée.';
-    }
-
-    const modifier = formatModifier(monster.initiativeModifier);
-    const finalScore = formatInitiative(monster);
-
-    let tooltip = [
-        `D20 : ${monster.roll}`,
-        `Modificateur : ${modifier}`,
-        `Initiative : ${finalScore}`,
-    ];
-
-    if (monster.roll === 20) {
-        tooltip.push('', 'Succès critique');
-    } else if (monster.roll === 1) {
-        tooltip.push('', 'Échec critique');
-    }
-
-    return tooltip.join('\n');
-}
-
-function formatModifier(value) {
-    const modifier = Number(value);
-
-    if (Number.isNaN(modifier)) {
-        return '-';
-    }
-
-    return modifier > 0 ? `+${modifier}` : String(modifier);
 }
 
 function renderMonsterOptions(select, selectedSlug, catalog, filters) {

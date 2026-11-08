@@ -142,7 +142,7 @@ export function createRuntimeMonsterFromDto(monster) {
  * @property {number} baseHitPoints
  * @property {number} currentHitPoints
  * @property {number} initiative
- * @property {number} roll
+ * @property {number|null} roll
  * @property {number} initiativeModifier
  * @property {'party'|'ally'|'hostile'|'neutral'} side
  * @property {PlayerIdentityDto} identity
@@ -291,7 +291,7 @@ export function createRuntimePlayerFromDto(player) {
  * @property {number} baseHitPoints
  * @property {number} currentHitPoints
  * @property {number} initiative
- * @property {number} roll
+ * @property {number|null} roll
  * @property {number} initiativeModifier
  */
 
@@ -575,7 +575,7 @@ function createPlayerCombatDto(player) {
         baseHitPoints: normalizeNumber(player.baseHitPoints ?? player.combat?.baseHitPoints),
         currentHitPoints: normalizeNumber(player.currentHitPoints ?? player.combat?.currentHitPoints),
         initiative: normalizeNumber(player.initiative ?? player.combat?.initiative),
-        roll: normalizeNumber(player.roll ?? player.combat?.roll),
+        roll: normalizeNullableNumber(player.roll ?? player.combat?.roll),
         initiativeModifier: initiativeModifier ?? 0,
     };
 }

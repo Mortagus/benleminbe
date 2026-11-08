@@ -11,6 +11,24 @@ Documents descriptifs associés :
 - [dnd-bestiary-pipeline.md](../lab/dnd-bestiary-pipeline.md)
 - [dnd-dom-contracts.md](../lab/dnd-dom-contracts.md)
 
+## Note De Reprise - 2026-11-08 - P37 Livré
+
+La distinction entre le d20 naturel et le score après modificateur `P37` est livrée.
+
+Décisions validées avec Benj :
+
+- pas de nouveau champ de saisie : le d20 naturel d'un joueur est dérivé de l'initiative annoncée moins le modificateur (`deriveNaturalRoll`) ;
+- hors de 1 à 20 (bonus ponctuel, modificateur erroné) ou sans total, le naturel est inconnu (`roll: null`) et n'a aucun effet : ni ★/⚠ ni tour supplémentaire sur un 20 ;
+- infobulle partagée `getInitiativeTooltip` (d20 naturel, modificateur, total) sur les monstres et sur les cartes de l'ordre du tour.
+
+Limites connues :
+
+- un bonus ponctuel (Bénédiction, inspiration) fausse la dérivation ; dans ce cas hors plage, le naturel reste inconnu, sinon il est faux sans qu'on puisse le détecter ;
+- la distinction n'est visible que dans l'infobulle des cartes de l'ordre du tour ; un affichage permanent reste possible si l'usage le demande ;
+- `skip-low-initiative` continue de porter sur le total, ce qui est voulu.
+
+Cet avis est à confronter à celui du cousin de Benj (la dérivation contre un champ d20 explicite).
+
 ## Note De Reprise - 2026-11-08 - P33 Livré, P37 Ajouté
 
 La saisie du modificateur d'initiative des joueurs créés à la main `P33` est désormais livrée.
@@ -482,7 +500,7 @@ L'objectif est d'éviter de construire les commandes de combat, la sauvegarde ou
 | 20              | P10 | Réalisé           | Fait                  | Fonctionnalité / UX        | Modification directe des PV pendant le combat            | Modifier les PV depuis l'ordre du tour et accepter des saisies rapides de dégâts/soins comme `-7` ou `+5`.                                                                                  | Préparer sans imposer immédiatement les statuts inconscient/mort.                                                                                |
 | 21              | P19 | Haute             | Fait                  | Fonctionnalité / Règles    | Gestion des conditions et des états de combat            | Ajouter/retrouver des conditions, les afficher visuellement, distinguer les états vitaux et suivre leur durée en rounds.                                                                    | Le socle de combat est désormais en place ; la suite peut porter sur les marqueurs binaires, la détection d'issue et le journal.                 |
 | 35              | P33 | Haute             | Fait                  | Règles / Joueurs           | Modificateur d’initiative des joueurs saisis à la main                         | Ajouter une saisie de DEX ou de modificateur d'initiative pour les joueurs créés manuellement, afin que le départage d'égalité par DEX fonctionne pour tout le monde.                       | Complète `P24` sans dépendre de l'import XML ; à brancher dans le formulaire joueur, la validation et la persistance.                            |
-| 35-bis          | P37 | Haute             | À faire               | Règles / UX                | Distinguer score naturel et score après modificateur     | Afficher et conserver séparément le d20 naturel et le total (d20 + modificateur), pour les monstres comme pour les joueurs, et baser ★ / ⚠ et la règle du tour supplémentaire sur le d20 naturel. | Aujourd’hui `roll` d’un joueur reçoit le total saisi : faux ★ / ⚠ / tour supplémentaire sur un total de 20 ou 1. S’appuie sur `P33` ; impacte saisie joueur, DTO, persistance, rendu. |
+| 35-bis          | P37 | Haute             | Fait                  | Règles / UX                | Distinguer score naturel et score après modificateur     | Afficher et conserver séparément le d20 naturel et le total (d20 + modificateur), pour les monstres comme pour les joueurs, et baser ★ / ⚠ et la règle du tour supplémentaire sur le d20 naturel. | Livré : `roll` du joueur est dérivé (total − mod.), `null` si inconnu. S’appuie sur `P33` ; impacte saisie joueur, DTO, persistance, rendu. |
 | 22              | P20 | Haute             | À faire               | Fonctionnalité / Règles    | Marqueurs binaires de combat                             | Suivre concentration, réaction utilisée, inspiration, avantage et désavantage via toggles visuels.                                                                                          | À commencer sans automatisme de règles ; peut partager l'UI des conditions et états de combat.                                                   |
 | 23              | P35 | Moyenne           | À faire               | Fonctionnalité / Règles    | Détection d'issue de rencontre                           | Détecter quand un camp n'a plus d'acteurs actifs et signaler une issue probable de combat, sans déclarer automatiquement une victoire définitive.                                           | S'appuie sur `P7` pour le pilotage du combat, `P10` pour les PV, `P19` pour les états de combat et `P25` pour les camps ; le MJ reste souverain. |
 | 23-bis          | P36 | Moyenne           | À faire               | Joueurs / Fiche personnage | Affichage enrichi de la fiche PJ importée                | Améliorer l’affichage de la fiche personnage issue de l’import XML afin de présenter les informations par sections lisibles et utiles au MJ, plutôt qu’un simple dump technique du payload. | S’appuie sur `P32` et `importData`; prépare une future capacité de mise à jour/évolution du PJ sans imposer l’édition complète maintenant.       |

@@ -11,6 +11,34 @@ Documents descriptifs associés :
 - [dnd-bestiary-pipeline.md](../lab/dnd-bestiary-pipeline.md)
 - [dnd-dom-contracts.md](../lab/dnd-dom-contracts.md)
 
+## Point D'Arrêt - 2026-11-08
+
+Session du soir : `P33`, `P37` et `P20` livrés et commités (dans cet ordre), plus un correctif sur la restauration des monstres de l'ordre du tour. `make check` passe sur chaque commit.
+
+Livré :
+
+- `P33` : champ `Mod.` (modificateur d'initiative) sur les joueurs saisis à la main ;
+- `P37` : d20 naturel des joueurs dérivé du total annoncé moins le modificateur, plus de faux ★ / ⚠ / tour supplémentaire sur un total de 20 ou de 1 ;
+- correctif : une carte de monstre gardait un `type` de créature après une modification de PV ou de condition, ce qui empêchait de la retrouver à la restauration ;
+- `P20` : marqueurs binaires de combat sur les cartes de l'ordre du tour.
+
+Questions ouvertes, à trancher avant de figer ces choix :
+
+- avis du cousin de Benj sur `P37` : dériver le d20 naturel (retenu, sans friction à la table) ou ajouter un champ d20 explicite ;
+- `P33` est validé « pour le moment » : le modificateur d'initiative a été préféré à un score de DEX, à confirmer avec le même avis.
+
+Prochains chantiers :
+
+- `P34` (jet de Constitution des monstres) : petit utilitaire isolé ;
+- `P35` (détection d'issue de rencontre) : s'appuie sur les PV, les états de combat et les camps ;
+- `P21` (journal de combat) : pourra consommer les changements de PV, de conditions et de marqueurs ;
+- `P22` reste en attente tant que l'export JSON n'est pas demandé.
+
+Points d'attention hérités :
+
+- `npm run lint:md` échoue déjà sur plusieurs documents (alignement Prettier des tableaux, dont ce backlog) ; `make check` ne l'exécute pas ;
+- aucune tâche Backlog.md n'a été créée pour ces points : le suivi est resté dans ce document.
+
 ## Note De Reprise - 2026-11-08 - P20 Livré
 
 Les marqueurs binaires de combat `P20` sont désormais livrés.
@@ -74,10 +102,7 @@ Choix retenu : un modificateur d'initiative plutôt qu'un score de DEX, car c'es
 Nouveau point `P37` : distinguer le score naturel (d20) du score après modificateur. Constat à l'origine du point : pour un joueur, `roll` reçoit le total saisi
 (`createPlayerActor`), donc le ★ du 20 naturel, le ⚠ du 1 naturel et la règle « tour supplémentaire sur un 20 » se déclenchent sur un total de 20 ou de 1, pas sur le d20.
 
-État de reprise recommandé :
-
-- traiter `P37` avant `P20` si le risque de faux ★ / faux tour supplémentaire gêne en jeu, sinon poursuivre avec `P20` ;
-- `P34` reste le chantier suivant après `P20`.
+État de reprise : `P37` et `P20` ont été livrés ensuite, voir le point d'arrêt du 2026-11-08 en tête de ce document.
 
 ## Note De Reprise - 2026-06-06 - P19 Livré
 

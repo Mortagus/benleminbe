@@ -405,6 +405,57 @@ describe('turn order rendering', () => {
         expect(turnItem.querySelector('[data-turn-conditions-feedback]').hidden).toBe(true);
     });
 
+    test('renders marker toggles and applies them without toggling the turn', async () => {
+        const encounter = new EncounterState();
+        encounter.turnOrder = [
+            createTurn({
+                id: 'player-1',
+                name: 'Lia',
+                initiative: 18,
+                markers: { concentration: true, advantage: true },
+            }),
+        ];
+
+        const onToggleTurnDone = vi.fn();
+        const onToggleMarker = vi.fn(() => ({
+            ok: true,
+            message: 'Lia : Inspiration activé.',
+        }));
+
+        globalThis.document = createTurnOrderDocument();
+
+        const { TurnOrderPanel } = await import('../../../../assets/scripts/lab/dnd/turn-order.js');
+        const panel = new TurnOrderPanel(encounter, { onToggleTurnDone, onToggleMarker });
+        panel.start();
+        panel.refresh();
+
+        const turnItem = globalThis.document.getElementById('turnOrderList').children[0];
+        const buttons = turnItem.querySelectorAll('[data-turn-marker]');
+        const byId = id => buttons.find(button => button.dataset.turnMarker === id);
+
+        expect(buttons.map(button => button.dataset.turnMarker)).toEqual([
+            'concentration',
+            'reactionUsed',
+            'inspiration',
+            'advantage',
+            'disadvantage',
+        ]);
+        expect(byId('concentration').getAttribute('aria-pressed')).toBe('true');
+        expect(byId('concentration').classList.contains('turn-order-item__marker--active')).toBe(true);
+        expect(byId('advantage').getAttribute('aria-pressed')).toBe('true');
+        expect(byId('reactionUsed').getAttribute('aria-pressed')).toBe('false');
+        expect(byId('reactionUsed').classList.contains('turn-order-item__marker--active')).toBe(false);
+        expect(byId('inspiration').getAttribute('aria-label')).toBe('Inspiration : Lia');
+
+        byId('inspiration').dispatchEvent({ type: 'click' });
+        await new Promise(resolve => globalThis.setTimeout(resolve, 0));
+
+        expect(onToggleMarker).toHaveBeenCalledWith('player-1', 'inspiration');
+        expect(onToggleTurnDone).not.toHaveBeenCalled();
+        expect(globalThis.document.getElementById('turnOrderLiveRegion').textContent)
+            .toBe('Lia : Inspiration activé.');
+    });
+
     test('renders quick hit points controls and applies them without toggling the turn', async () => {
         const encounter = new EncounterState();
         encounter.turnOrder = [

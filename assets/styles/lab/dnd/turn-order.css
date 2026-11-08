@@ -587,3 +587,37 @@
     font-size: 0.82rem;
     font-weight: 800;
 }
+
+.dnd-initiative-page .turn-order-item__markers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.dnd-initiative-page .turn-order-item__marker {
+    padding: 0.18rem 0.5rem;
+
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    text-transform: uppercase;
+
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.dnd-initiative-page .turn-order-item__marker:hover {
+    color: var(--text);
+    border-style: solid;
+}
+
+.dnd-initiative-page .turn-order-item__marker--active {
+    color: #1d4ed8;
+    background: color-mix(in srgb, #2563eb 16%, var(--card));
+    border: 1px solid color-mix(in srgb, #2563eb 42%, var(--border));
+}

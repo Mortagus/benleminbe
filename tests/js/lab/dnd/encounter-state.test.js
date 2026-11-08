@@ -135,6 +135,78 @@ describe('encounter state', () => {
         expect(turnsByActor).toEqual({ 'player-1': 2, 'player-2': 1, 'player-3': 1 });
     });
 
+    test('toggles a marker and keeps the turn order entry in sync', () => {
+        const encounter = createTestEncounter();
+
+        setPlayers(encounter, [createPlayer({ id: 'player-1', name: 'Lia' })]);
+        buildRoundOrder(encounter);
+
+        expect(encounter.toggleMarker('player-1', 'concentration')).toEqual({
+            actorId: 'player-1',
+            actorName: 'Lia',
+            markerId: 'concentration',
+            active: true,
+        });
+        expect(encounter.turnOrder[0].markers.concentration).toBe(true);
+
+        expect(encounter.toggleMarker('player-1', 'concentration').active).toBe(false);
+        expect(encounter.turnOrder[0].markers.concentration).toBe(false);
+        expect(encounter.toggleMarker('player-1', 'unknown')).toBeNull();
+        expect(encounter.toggleMarker('missing', 'concentration')).toBeNull();
+    });
+
+    test('keeps advantage and disadvantage mutually exclusive', () => {
+        const encounter = createTestEncounter();
+
+        setPlayers(encounter, [createPlayer({ id: 'player-1', name: 'Lia' })]);
+        encounter.toggleMarker('player-1', 'advantage');
+        encounter.toggleMarker('player-1', 'disadvantage');
+
+        expect(encounter.players[0].markers).toMatchObject({
+            advantage: false,
+            disadvantage: true,
+        });
+
+        encounter.toggleMarker('player-1', 'disadvantage');
+
+        expect(encounter.players[0].markers.disadvantage).toBe(false);
+    });
+
+    test('keeps player markers when the player rows are synchronized again', () => {
+        const encounter = createTestEncounter();
+
+        setPlayers(encounter, [createPlayer({ id: 'player-1', name: 'Lia' })]);
+        encounter.toggleMarker('player-1', 'inspiration');
+        setPlayers(encounter, [createPlayer({ id: 'player-1', name: 'Lia', currentHitPoints: 12 })]);
+
+        expect(encounter.players[0].markers.inspiration).toBe(true);
+    });
+
+    test('restores only the reaction when a new round starts', () => {
+        const encounter = createTestEncounter();
+
+        createMonsterSlots(encounter, 1);
+        selectMonster(encounter, 0, 'acolyte');
+        rollMonsterInitiatives(encounter, () => 12);
+        setPlayers(encounter, [createPlayer({ id: 'player-1', name: 'Lia', initiative: 18, roll: 18 })]);
+        buildRoundOrder(encounter);
+
+        ['reactionUsed', 'concentration', 'advantage'].forEach(markerId => {
+            encounter.toggleMarker('player-1', markerId);
+            encounter.toggleMarker('acolyte-1', markerId);
+        });
+
+        encounter.startNewRound();
+
+        [encounter.players[0], encounter.monsters[0], ...encounter.turnOrder].forEach(actor => {
+            expect(actor.markers).toMatchObject({
+                reactionUsed: false,
+                concentration: true,
+                advantage: true,
+            });
+        });
+    });
+
     test('keeps the actor type of a monster turn entry after a state sync', () => {
         const encounter = createTestEncounter();
 
@@ -145,6 +217,7 @@ describe('encounter state', () => {
 
         // A monster's own `type` is its creature type: it must not replace 'monster'.
         addCondition(encounter, 'acolyte-1', { slug: 'poisoned', remainingRounds: 2 });
+        encounter.toggleMarker('acolyte-1', 'concentration');
         adjustActorHitPoints(encounter, 'acolyte-1', -1);
 
         expect(encounter.monsters[0].type).not.toBe('monster');

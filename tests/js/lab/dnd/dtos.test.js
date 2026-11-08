@@ -425,6 +425,64 @@ describe('DND DTO helpers', () => {
         expect(restored.turnOrder[0].combatStatus).toBe('unconscious');
     });
 
+    test('round-trips markers, conditions and the actor type of a monster turn entry', () => {
+        const source = new EncounterState({ bestiary: bestiarySample });
+
+        source.createMonsterSlots(1);
+        source.selectMonster(0, 'acolyte');
+        source.rollMonsterInitiatives(() => 12);
+        source.setPlayers([
+            {
+                id: 'player-1',
+                type: 'player',
+                name: 'Lia',
+                armorClass: 15,
+                baseHitPoints: 20,
+                currentHitPoints: 18,
+                initiative: 16,
+                roll: 16,
+            },
+        ]);
+        source.buildRoundOrder();
+        source.toggleMarker('acolyte-1', 'concentration');
+        source.toggleMarker('player-1', 'reactionUsed');
+        source.addCondition('acolyte-1', { slug: 'poisoned', remainingRounds: 2 });
+
+        const snapshot = JSON.parse(JSON.stringify(createEncounterSnapshotDto(source)));
+        const restored = new EncounterState({ bestiary: bestiarySample });
+
+        restoreEncounterFromSnapshot(restored, snapshot);
+
+        const monsterTurn = restored.turnOrder.find(turn => turn.actorId === 'acolyte-1');
+        const playerTurn = restored.turnOrder.find(turn => turn.actorId === 'player-1');
+
+        expect(snapshot.turnOrder.map(turn => turn.actorType).sort()).toEqual(['monster', 'player']);
+        expect(restored.monsters[0].markers.concentration).toBe(true);
+        expect(restored.players[0].markers.reactionUsed).toBe(true);
+        expect(monsterTurn.markers.concentration).toBe(true);
+        expect(monsterTurn.conditions.map(condition => condition.slug)).toEqual(['poisoned']);
+        expect(playerTurn.markers.reactionUsed).toBe(true);
+    });
+
+    test('restores a snapshot saved before markers existed with every marker off', () => {
+        const source = new EncounterState({ bestiary: bestiarySample });
+
+        source.createMonsterSlots(1);
+        source.selectMonster(0, 'acolyte');
+        source.rollMonsterInitiatives(() => 12);
+        source.buildRoundOrder();
+
+        const snapshot = JSON.parse(JSON.stringify(createEncounterSnapshotDto(source)));
+        snapshot.monsters.forEach(monster => delete monster.markers);
+
+        const restored = new EncounterState({ bestiary: bestiarySample });
+
+        restoreEncounterFromSnapshot(restored, snapshot);
+
+        expect(Object.values(restored.monsters[0].markers)).toEqual([false, false, false, false, false]);
+        expect(Object.values(restored.turnOrder[0].markers)).toEqual([false, false, false, false, false]);
+    });
+
     test('keeps an empty restored turn order empty', () => {
         const encounter = new EncounterState({ bestiary: bestiarySample });
 

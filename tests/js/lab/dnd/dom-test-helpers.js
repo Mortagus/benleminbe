@@ -199,6 +199,10 @@ export function createTurnOrderTemplate() {
     combatState.appendChild(conditionsToggle);
     item.appendChild(combatState);
 
+    const markers = new TestElement('div', ['turn-order-item__markers']);
+    markers.dataset.turnMarkers = '';
+    item.appendChild(markers);
+
     const conditionsPanel = new TestElement('div', ['turn-order-item__conditions-panel']);
     conditionsPanel.dataset.turnConditionsPanel = '';
     conditionsPanel.hidden = true;
@@ -398,17 +402,12 @@ function createClassList(classNames) {
 
 function findMatchingDescendants(root, selector) {
     const selectors = selector.trim().split(/\s+/);
-    let candidates = getDescendants(root);
+    let candidates = [root];
 
+    // Each step keeps the descendants of the previous matches, without duplicates.
     selectors.forEach(currentSelector => {
-        candidates = candidates.flatMap(candidate => {
-            if (matchesSelector(candidate, currentSelector)) {
-                return [candidate];
-            }
-
-            return getDescendants(candidate)
-                .filter(descendant => matchesSelector(descendant, currentSelector));
-        });
+        candidates = [...new Set(candidates.flatMap(candidate => getDescendants(candidate)
+            .filter(descendant => matchesSelector(descendant, currentSelector))))];
     });
 
     return candidates;

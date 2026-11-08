@@ -10,6 +10,7 @@ import {
     removeConditionFromActor,
     setCombatStatusOnActor,
 } from './conditions.js';
+import { normalizeMarkers, resetRoundMarkers, toggleMarkerOnActor } from './markers.js';
 
 export const RULES = {
     skipLowInitiative: {
@@ -166,6 +167,28 @@ export class EncounterState {
         };
     }
 
+    toggleMarker(actorId, markerId) {
+        const actor = this.getActorById(actorId);
+
+        if (!actor) {
+            return null;
+        }
+
+        const change = toggleMarkerOnActor(actor, markerId);
+
+        if (!change) {
+            return null;
+        }
+
+        this.syncTurnOrderActorState(actor.id);
+
+        return {
+            actorId: actor.id,
+            actorName: actor.name,
+            ...change,
+        };
+    }
+
     hasSelectedMonsters() {
         return this.monsters.some(monster => monster.slug !== null);
     }
@@ -227,6 +250,7 @@ export class EncounterState {
             ...player,
             conditions: player.conditions ?? existingPlayers.get(player.id)?.conditions ?? [],
             combatStatus: player.combatStatus ?? existingPlayers.get(player.id)?.combatStatus ?? 'normal',
+            markers: player.markers ?? existingPlayers.get(player.id)?.markers,
         }));
 
         this.players.forEach(player => {
@@ -315,6 +339,7 @@ export class EncounterState {
 
         this.currentRound += 1;
         const expiredConditions = this.decrementRoundConditions();
+        this.resetRoundReactions();
         this.resetTurnProgress();
 
         return {
@@ -417,6 +442,13 @@ export class EncounterState {
 
     syncTurnOrderHitPoints(actorId) {
         this.syncTurnOrderActorState(actorId);
+    }
+
+    resetRoundReactions() {
+        [...this.monsters, ...this.players].forEach(actor => {
+            resetRoundMarkers(actor);
+            this.syncTurnOrderActorState(actor.id);
+        });
     }
 
     decrementRoundConditions() {
@@ -588,6 +620,7 @@ function createEmptyMonster(index) {
         initiative: null,
         conditions: [],
         combatStatus: 'normal',
+        markers: normalizeMarkers(),
     };
 }
 
@@ -614,6 +647,7 @@ function createMonsterFromBestiaryEntry(monster, index) {
         initiative: null,
         conditions: [],
         combatStatus: 'normal',
+        markers: normalizeMarkers(),
     };
 }
 
@@ -635,6 +669,7 @@ function getMonsterActors(encounter) {
             done: false,
             conditions: monster.conditions ?? [],
             combatStatus: monster.combatStatus ?? 'normal',
+            markers: normalizeMarkers(monster.markers),
         }));
 }
 

@@ -11,6 +11,34 @@ Documents descriptifs associés :
 - [dnd-bestiary-pipeline.md](../lab/dnd-bestiary-pipeline.md)
 - [dnd-dom-contracts.md](../lab/dnd-dom-contracts.md)
 
+## Note De Reprise - 2026-11-08 - P20 Livré
+
+Les marqueurs binaires de combat `P20` sont désormais livrés.
+
+Travail livré :
+
+- nouveau module pur `markers.js` : concentration, réaction utilisée, inspiration, avantage, désavantage ;
+- rangée de boutons à bascule (`aria-pressed`) toujours visible sur chaque carte de l'ordre du tour, annonce `aria-live` à chaque changement ;
+- avantage et désavantage sont exclusifs (activer l'un retire l'autre) ;
+- seule la réaction utilisée est rétablie au `Nouveau round` ; les autres marqueurs ne changent qu'à la main ;
+- persistance dans les snapshots avec normalisation douce : un ancien snapshot sans `markers` se charge avec tout à faux, sans changer la version du format ;
+- tests Vitest pour le module, la rencontre, l'aller-retour de snapshot et l'UI.
+
+Bug préexistant corrigé dans la même passe : `syncTurnOrderActorState` écrasait le `type` d'une carte de monstre (`'monster'`) par le type de créature du monstre (`Humanoïde (...)`) dès qu'on modifiait ses PV, ses conditions ou ses marqueurs. Le snapshot enregistrait alors un `actorType` invalide et la restauration ne retrouvait plus ce monstre dans l'ordre du tour. Les cartes de monstres restaurées récupèrent aussi leurs conditions, leur état de combat et leurs marqueurs. Test de non-régression ajouté.
+
+Décisions validées avec Benj : réaction seule remise à zéro automatiquement ; avantage et désavantage exclusifs.
+
+Limites connues :
+
+- la réaction est rétablie au nouveau round, alors qu'en règle elle l'est au début du tour de chaque créature ;
+- si avantage et désavantage s'appliquent tous les deux, le MJ n'en coche aucun ;
+- les marqueurs ne sont visibles que dans l'ordre du tour, pas dans les panneaux monstres et joueurs.
+
+État de reprise recommandé :
+
+- poursuivre avec `P34` (jet de Constitution des monstres) ou `P35` (détection d'issue de rencontre) ;
+- `P21` (journal de combat) pourra consommer les changements de marqueurs.
+
 ## Note De Reprise - 2026-11-08 - P37 Livré
 
 La distinction entre le d20 naturel et le score après modificateur `P37` est livrée.
@@ -501,7 +529,7 @@ L'objectif est d'éviter de construire les commandes de combat, la sauvegarde ou
 | 21              | P19 | Haute             | Fait                  | Fonctionnalité / Règles    | Gestion des conditions et des états de combat            | Ajouter/retrouver des conditions, les afficher visuellement, distinguer les états vitaux et suivre leur durée en rounds.                                                                    | Le socle de combat est désormais en place ; la suite peut porter sur les marqueurs binaires, la détection d'issue et le journal.                 |
 | 35              | P33 | Haute             | Fait                  | Règles / Joueurs           | Modificateur d’initiative des joueurs saisis à la main                         | Ajouter une saisie de DEX ou de modificateur d'initiative pour les joueurs créés manuellement, afin que le départage d'égalité par DEX fonctionne pour tout le monde.                       | Complète `P24` sans dépendre de l'import XML ; à brancher dans le formulaire joueur, la validation et la persistance.                            |
 | 35-bis          | P37 | Haute             | Fait                  | Règles / UX                | Distinguer score naturel et score après modificateur     | Afficher et conserver séparément le d20 naturel et le total (d20 + modificateur), pour les monstres comme pour les joueurs, et baser ★ / ⚠ et la règle du tour supplémentaire sur le d20 naturel. | Livré : `roll` du joueur est dérivé (total − mod.), `null` si inconnu. S’appuie sur `P33` ; impacte saisie joueur, DTO, persistance, rendu. |
-| 22              | P20 | Haute             | À faire               | Fonctionnalité / Règles    | Marqueurs binaires de combat                             | Suivre concentration, réaction utilisée, inspiration, avantage et désavantage via toggles visuels.                                                                                          | À commencer sans automatisme de règles ; peut partager l'UI des conditions et états de combat.                                                   |
+| 22              | P20 | Haute             | Fait                  | Fonctionnalité / Règles    | Marqueurs binaires de combat                             | Suivre concentration, réaction utilisée, inspiration, avantage et désavantage via toggles visuels.                                                                                          | Livré sans automatisme de règles, sauf la réaction rétablie au nouveau round ; base pour `P21` et `P35`.                                                   |
 | 23              | P35 | Moyenne           | À faire               | Fonctionnalité / Règles    | Détection d'issue de rencontre                           | Détecter quand un camp n'a plus d'acteurs actifs et signaler une issue probable de combat, sans déclarer automatiquement une victoire définitive.                                           | S'appuie sur `P7` pour le pilotage du combat, `P10` pour les PV, `P19` pour les états de combat et `P25` pour les camps ; le MJ reste souverain. |
 | 23-bis          | P36 | Moyenne           | À faire               | Joueurs / Fiche personnage | Affichage enrichi de la fiche PJ importée                | Améliorer l’affichage de la fiche personnage issue de l’import XML afin de présenter les informations par sections lisibles et utiles au MJ, plutôt qu’un simple dump technique du payload. | S’appuie sur `P32` et `importData`; prépare une future capacité de mise à jour/évolution du PJ sans imposer l’édition complète maintenant.       |
 | 24              | P21 | Moyenne           | À faire               | Fonctionnalité / Suivi     | Journal de combat                                        | Journaliser début de round, changements de PV, acteur joué, conditions ajoutées ou retirées, états modifiés et issue probable de rencontre.                                                 | Dépend du modèle, des commandes de combat, des PV en direct, des conditions/états et peut intégrer plus tard `P35`.                              |
@@ -549,7 +577,7 @@ L'objectif est d'éviter de construire les commandes de combat, la sauvegarde ou
 | Règles        | Sélecteur de règles                                                  | Fait - en observation | Popup de règles maison dans le panneau ordre du tour.                                                                           |
 | Règles        | Durées automatiques de conditions                                    | À faire               | Dépend de la gestion des conditions.                                                                                            |
 | États         | Conditions visuelles                                                 | À faire               | Aucun système de conditions.                                                                                                    |
-| États         | Marqueurs concentration, réaction, inspiration, avantage/désavantage | À faire               | Aucun marqueur binaire.                                                                                                         |
+| États         | Marqueurs concentration, réaction, inspiration, avantage/désavantage | Fait                  | Boutons à bascule sur chaque carte ; réaction rétablie au nouveau round.                                                        |
 | Affichage     | Initiales des participants                                           | Fait                  | Initiale calculée depuis le nom de l'acteur.                                                                                    |
 | Affichage     | Portraits                                                            | À faire               | Seules les initiales existent.                                                                                                  |
 | Affichage     | Couleurs par type d'acteur                                           | Fait                  | Les cartes portent maintenant des accents par camp, avec un marqueur boss pour les monstres légendaires.                        |

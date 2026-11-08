@@ -26,6 +26,7 @@ import {
     formatCombatStatusLabel,
     formatConditionLabel,
 } from './conditions.js';
+import { formatMarkerChange } from './markers.js';
 
 import {
     focusFirstInvalidField,
@@ -55,6 +56,7 @@ class DndInitiativeTrackerApp {
             onApplyHitPointsChange: (turnId, rawValue) => this.applyTurnHitPointsChange(turnId, rawValue),
             onAddCondition: (turnId, payload) => this.applyTurnConditionChange(turnId, payload),
             onRemoveCondition: (turnId, conditionId) => this.removeTurnCondition(turnId, conditionId),
+            onToggleMarker: (turnId, markerId) => this.toggleTurnMarker(turnId, markerId),
             onSetCombatStatus: (turnId, status) => this.setTurnCombatStatus(turnId, status),
         });
         this.turnOrderPanel.start();
@@ -294,6 +296,37 @@ class DndInitiativeTrackerApp {
         return {
             ok: true,
             message: `${result.actorName} : ${formatCombatStatusLabel(result.combatStatus)}.`,
+        };
+    }
+
+    toggleTurnMarker(turnId, markerId) {
+        const turn = this.encounter.turnOrder.find(actor => actor.id === turnId);
+
+        if (!turn) {
+            return {
+                ok: false,
+                message: 'Acteur introuvable pour la gestion des marqueurs.',
+            };
+        }
+
+        const result = this.encounter.toggleMarker(turn.actorId ?? turn.id, markerId);
+
+        if (!result) {
+            return {
+                ok: false,
+                message: 'Marqueur invalide.',
+            };
+        }
+
+        this.turnOrderPanel?.refresh?.({
+            focusTurnId: turn.id,
+            focusSelector: `[data-turn-marker="${result.markerId}"]`,
+        });
+        this.persistence?.saveEncounter();
+
+        return {
+            ok: true,
+            message: formatMarkerChange(result.actorName, result.markerId, result.active),
         };
     }
 

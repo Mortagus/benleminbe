@@ -6,6 +6,7 @@ import {
     showValidationErrors,
 } from './validation.js';
 import { formatInitiative, getInitiativeTooltip } from './initiative.js';
+import { getMarkerCatalog, normalizeMarkers } from './markers.js';
 import {
     formatCombatStatusLabel,
     formatConditionLabel,
@@ -173,6 +174,7 @@ export class TurnOrderPanel {
                 onAddCondition: (turnId, payload) => this.callbacks.onAddCondition?.(turnId, payload),
                 onRemoveCondition: (turnId, conditionId) => this.callbacks.onRemoveCondition?.(turnId, conditionId),
                 onSetCombatStatus: (turnId, status) => this.callbacks.onSetCombatStatus?.(turnId, status),
+                onToggleMarker: (turnId, markerId) => this.callbacks.onToggleMarker?.(turnId, markerId),
                 onToggleCombatStateEditor: (turnId) => {
                     this.toggleCombatStateEditor(turnId);
                 },
@@ -357,6 +359,50 @@ function bindTurnOrderItemEvents(li, roundOrder, actor, index, callbacks, option
     bindTurnDragAndDropEvents(li, roundOrder, actor, callbacks);
     bindTurnHitPointsEditor(li, actor, callbacks);
     bindTurnCombatStateEditor(li, actor, callbacks, options);
+    renderTurnMarkers(li, actor, callbacks);
+}
+
+// Binary combat markers: always visible toggle buttons, outside the collapsed
+// conditions panel because they are clicked often during a fight.
+function renderTurnMarkers(li, actor, callbacks) {
+    const container = li.querySelector('[data-turn-markers]');
+
+    if (!container) {
+        return;
+    }
+
+    const markers = normalizeMarkers(actor.markers);
+
+    container.replaceChildren();
+
+    getMarkerCatalog().forEach(marker => {
+        const isActive = markers[marker.id] === true;
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.classList.add('turn-order-item__marker');
+        button.dataset.turnMarker = marker.id;
+        button.textContent = marker.shortLabel;
+        button.title = marker.label;
+        button.setAttribute('aria-pressed', String(isActive));
+        button.setAttribute('aria-label', `${marker.label} : ${actor.name}`);
+
+        if (isActive) {
+            button.classList.add('turn-order-item__marker--active');
+        }
+
+        button.addEventListener('click', event => {
+            event.stopPropagation();
+
+            const result = callbacks.onToggleMarker?.(actor.id, marker.id);
+
+            if (result?.message) {
+                callbacks.onAnnounce?.(result.message);
+            }
+        });
+
+        container.appendChild(button);
+    });
 }
 
 function bindTurnHitPointsEditor(li, actor, callbacks) {

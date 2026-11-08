@@ -1,3 +1,5 @@
+import { normalizeMarkers } from './markers.js';
+
 const CONDITION_CATALOG = [
     { slug: 'blinded', label: 'Aveuglé' },
     { slug: 'charmed', label: 'Charmé' },
@@ -52,6 +54,7 @@ export function normalizeActorCombatState(actor = {}) {
         ...actor,
         conditions: normalizeConditionList(actor.conditions),
         combatStatus: normalizeCombatStatus(actor.combatStatus),
+        markers: normalizeMarkers(actor.markers),
     };
 }
 

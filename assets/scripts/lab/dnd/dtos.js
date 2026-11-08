@@ -6,6 +6,7 @@ import {
     normalizeCombatStatus,
     normalizeConditionList,
 } from './conditions.js';
+import { normalizeMarkers } from './markers.js';
 
 export const ENCOUNTER_SNAPSHOT_VERSION = 3;
 export const LEGACY_ENCOUNTER_SNAPSHOT_VERSION = 1;
@@ -80,6 +81,7 @@ export function restoreEncounterFromSnapshot(encounter, snapshot) {
  * @property {boolean} isLegendary
  * @property {ConditionDto[]} conditions
  * @property {'normal'|'unconscious'|'dead'|'out_of_combat'} combatStatus
+ * @property {Object<string, boolean>} markers
  * @property {Object<string, {score: number, modifier: number}>} abilities
  * @property {number} initiativeModifier
  * @property {number|null} roll
@@ -101,6 +103,7 @@ export function createEncounterMonsterDto(monster) {
         isLegendary: monster.isLegendary === true,
         conditions: createConditionDtoList(monster.conditions),
         combatStatus: normalizeCombatStatus(monster.combatStatus),
+        markers: normalizeMarkers(monster.markers),
         abilities: cloneAbilities(monster.abilities),
         initiativeModifier: normalizeNumber(monster.initiativeModifier),
         roll: normalizeNullableNumber(monster.roll),
@@ -124,6 +127,7 @@ export function createRuntimeMonsterFromDto(monster) {
         isLegendary: monster.isLegendary === true,
         conditions: normalizeConditionList(monster.conditions),
         combatStatus: normalizeCombatStatus(monster.combatStatus),
+        markers: normalizeMarkers(monster.markers),
         abilities: cloneAbilities(monster.abilities),
         initiativeModifier: normalizeNumber(monster.initiativeModifier),
         roll: normalizeNullableNumber(monster.roll),
@@ -158,6 +162,7 @@ export function createRuntimeMonsterFromDto(monster) {
  * @property {PlayerImportDataDto|null} importData
  * @property {ConditionDto[]} conditions
  * @property {'normal'|'unconscious'|'dead'|'out_of_combat'} combatStatus
+ * @property {Object<string, boolean>} markers
  */
 export function createEncounterPlayerDto(player) {
     const name = normalizeNullableText(
@@ -199,6 +204,7 @@ export function createEncounterPlayerDto(player) {
         importData,
         conditions: createConditionDtoList(player.conditions),
         combatStatus: normalizeCombatStatus(player.combatStatus),
+        markers: normalizeMarkers(player.markers),
     };
 }
 
@@ -239,6 +245,7 @@ export function createRuntimePlayerFromDto(player) {
         importData,
         conditions: normalizeConditionList(player.conditions),
         combatStatus: normalizeCombatStatus(player.combatStatus),
+        markers: normalizeMarkers(player.markers),
         race: identity.race,
         className: identity.className,
         classPath: identity.classPath,
@@ -478,6 +485,7 @@ function createMonsterTurnActor(monster) {
         isLegendary: monster.isLegendary === true,
         conditions: monster.conditions,
         combatStatus: monster.combatStatus,
+        markers: monster.markers,
     };
 }
 

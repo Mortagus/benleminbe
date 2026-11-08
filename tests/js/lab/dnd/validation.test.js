@@ -113,6 +113,28 @@ describe('validation helpers', () => {
         });
     });
 
+    test('treats the player initiative modifier as an optional integer', () => {
+        const createRow = modifier => createPlayerItem({
+            name: createInput('Lia'),
+            'armor-class': createInput('15'),
+            'current-hit-points': createInput('18'),
+            'base-hit-points': createInput('20'),
+            initiative: createInput('12'),
+            'initiative-modifier': createInput(modifier),
+        });
+
+        expect(validatePlayerItem(createRow(''), 0).isValid).toBe(true);
+        expect(validatePlayerItem(createRow('-2'), 0).isValid).toBe(true);
+        expect(validatePlayerItem(createRow('1.5'), 0)).toMatchObject({
+            isValid: false,
+            errors: [
+                {
+                    message: 'Le champ modificateur d’initiative joueur 1 doit être un nombre entier.',
+                },
+            ],
+        });
+    });
+
     test('renders validation errors and marks invalid fields', () => {
         globalThis.document = createDocumentDouble();
 

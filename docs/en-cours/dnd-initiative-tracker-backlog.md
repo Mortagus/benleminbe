@@ -1,6 +1,6 @@
 # Backlog unifié - DnD Initiative Tracker
 
-Date de mise à jour : 2026-06-06
+Date de mise à jour : 2026-11-08
 
 Ce document remplace l'ancien backlog d'audit et la roadmap avancée. Il conserve les tâches déjà réalisées, aligne les fonctionnalités de la roadmap avec l'état réel du projet et
 liste les évolutions restantes.
@@ -10,6 +10,28 @@ Documents descriptifs associés :
 - [dnd-initiative-audit.md](../lab/dnd-initiative-audit.md)
 - [dnd-bestiary-pipeline.md](../lab/dnd-bestiary-pipeline.md)
 - [dnd-dom-contracts.md](../lab/dnd-dom-contracts.md)
+
+## Note De Reprise - 2026-11-08 - P33 Livré, P37 Ajouté
+
+La saisie du modificateur d'initiative des joueurs créés à la main `P33` est désormais livrée.
+
+Travail livré :
+
+- ajout d'un champ `Mod.` (`data-player-field="initiative-modifier"`) dans la ligne joueur ;
+- le champ rempli prime ; s'il est vide, repli sur la valeur importée (XML), puis sur `0` ;
+- le champ est prérempli à l'import XML et à la restauration d'un snapshot (`initiativeModifier` était déjà persisté) ;
+- validation en entier optionnel ;
+- tests Vitest pour la saisie manuelle, la priorité sur l'import et la validation.
+
+Choix retenu : un modificateur d'initiative plutôt qu'un score de DEX, car c'est la valeur que consomme déjà le départage et que les monstres affichent.
+
+Nouveau point `P37` : distinguer le score naturel (d20) du score après modificateur. Constat à l'origine du point : pour un joueur, `roll` reçoit le total saisi
+(`createPlayerActor`), donc le ★ du 20 naturel, le ⚠ du 1 naturel et la règle « tour supplémentaire sur un 20 » se déclenchent sur un total de 20 ou de 1, pas sur le d20.
+
+État de reprise recommandé :
+
+- traiter `P37` avant `P20` si le risque de faux ★ / faux tour supplémentaire gêne en jeu, sinon poursuivre avec `P20` ;
+- `P34` reste le chantier suivant après `P20`.
 
 ## Note De Reprise - 2026-06-06 - P19 Livré
 
@@ -454,12 +476,13 @@ L'objectif est d'éviter de construire les commandes de combat, la sauvegarde ou
 | 14              | P15 | Socle livré       | Fait                  | Fonctionnalité / UX        | Aides de sélection et affichage des monstres             | Filtre par type, recherche par nom masquée pour le moment, affichage enrichi et jet progressif des initiatives sont en place.                                                               | Filtres avancés, favoris ou presets restent possibles plus tard selon l'usage réel.                                                              |
 | 15              | P32 | Socle livré       | Fait - en observation | Import / Joueurs           | Import XML de fiche personnage joueur                    | Importer un fichier XML issu d'un outil externe pour préremplir une fiche joueur aussi complètement que possible.                                                                           | Route, parsing, DTO enrichi, modale de fiche et stockage du payload d'import sont en place ; le mapping peut encore s'affiner.                   |
 | 16              | P8  | Réalisé           | Fait                  | Persistance                | Sauvegarde locale de rencontre                           | Persister et restaurer monstres, joueurs, PV, règles, ordre du tour, round et acteur actif via `localStorage`.                                                                              | `persistence.js` est en place ; le prompt de reprise, le statut et les modales d'erreur sont branchés.                                           |
-| 17              | P24 | Moyenne           | Partiel               | Règles                     | Gestion explicite des égalités d'initiative              | Règle optionnelle désactivée par défaut : départager les égalités par modificateur de DEX ; les joueurs importés sont couverts, les joueurs saisis à la main restent à compléter.           | Gestion de la DEX des joueurs saisis à la main à suivre dans `P33` ; réordonnancement manuel disponible en fallback.                             |
+| 17              | P24 | Réalisé           | Fait                  | Règles                     | Gestion explicite des égalités d'initiative              | Règle optionnelle désactivée par défaut : départager les égalités par modificateur de DEX ; joueurs importés et joueurs saisis à la main sont couverts.           | Saisie manuelle livrée avec `P33` ; réordonnancement manuel disponible en fallback.                             |
 | 18              | P25 | Réalisé           | Fait                  | UX                         | Différenciation visuelle des types d'acteurs             | Distinguer joueurs, alliés, ennemis, boss ou monstres légendaires via un champ `side` côté joueurs et des accents visuels sur les cartes de l'ordre du tour.                                | Base en place; l'état `done` reste lisible sans écraser le code couleur du camp.                                                                 |
 | 19              | P7  | Haute             | Fait                  | Fonctionnalité / UX        | Commandes explicites de pilotage du combat               | Ajouter acteur suivant, nouveau round, réinitialisation des tours de ce round et remise à zéro de la rencontre.                                                                             | S'appuie sur le modèle de rencontre et fiabilise désormais le pilotage du combat ; base utile pour conditions, journal et durées.                |
 | 20              | P10 | Réalisé           | Fait                  | Fonctionnalité / UX        | Modification directe des PV pendant le combat            | Modifier les PV depuis l'ordre du tour et accepter des saisies rapides de dégâts/soins comme `-7` ou `+5`.                                                                                  | Préparer sans imposer immédiatement les statuts inconscient/mort.                                                                                |
 | 21              | P19 | Haute             | Fait                  | Fonctionnalité / Règles    | Gestion des conditions et des états de combat            | Ajouter/retrouver des conditions, les afficher visuellement, distinguer les états vitaux et suivre leur durée en rounds.                                                                    | Le socle de combat est désormais en place ; la suite peut porter sur les marqueurs binaires, la détection d'issue et le journal.                 |
-| 35              | P33 | Haute             | À faire               | Règles / Joueurs           | DEX des joueurs saisis à la main                         | Ajouter une saisie de DEX ou de modificateur d'initiative pour les joueurs créés manuellement, afin que le départage d'égalité par DEX fonctionne pour tout le monde.                       | Complète `P24` sans dépendre de l'import XML ; à brancher dans le formulaire joueur, la validation et la persistance.                            |
+| 35              | P33 | Haute             | Fait                  | Règles / Joueurs           | Modificateur d’initiative des joueurs saisis à la main                         | Ajouter une saisie de DEX ou de modificateur d'initiative pour les joueurs créés manuellement, afin que le départage d'égalité par DEX fonctionne pour tout le monde.                       | Complète `P24` sans dépendre de l'import XML ; à brancher dans le formulaire joueur, la validation et la persistance.                            |
+| 35-bis          | P37 | Haute             | À faire               | Règles / UX                | Distinguer score naturel et score après modificateur     | Afficher et conserver séparément le d20 naturel et le total (d20 + modificateur), pour les monstres comme pour les joueurs, et baser ★ / ⚠ et la règle du tour supplémentaire sur le d20 naturel. | Aujourd’hui `roll` d’un joueur reçoit le total saisi : faux ★ / ⚠ / tour supplémentaire sur un total de 20 ou 1. S’appuie sur `P33` ; impacte saisie joueur, DTO, persistance, rendu. |
 | 22              | P20 | Haute             | À faire               | Fonctionnalité / Règles    | Marqueurs binaires de combat                             | Suivre concentration, réaction utilisée, inspiration, avantage et désavantage via toggles visuels.                                                                                          | À commencer sans automatisme de règles ; peut partager l'UI des conditions et états de combat.                                                   |
 | 23              | P35 | Moyenne           | À faire               | Fonctionnalité / Règles    | Détection d'issue de rencontre                           | Détecter quand un camp n'a plus d'acteurs actifs et signaler une issue probable de combat, sans déclarer automatiquement une victoire définitive.                                           | S'appuie sur `P7` pour le pilotage du combat, `P10` pour les PV, `P19` pour les états de combat et `P25` pour les camps ; le MJ reste souverain. |
 | 23-bis          | P36 | Moyenne           | À faire               | Joueurs / Fiche personnage | Affichage enrichi de la fiche PJ importée                | Améliorer l’affichage de la fiche personnage issue de l’import XML afin de présenter les informations par sections lisibles et utiles au MJ, plutôt qu’un simple dump technique du payload. | S’appuie sur `P32` et `importData`; prépare une future capacité de mise à jour/évolution du PJ sans imposer l’édition complète maintenant.       |
@@ -492,7 +515,7 @@ L'objectif est d'éviter de construire les commandes de combat, la sauvegarde ou
 | Initiative    | Son au jet d'initiative des monstres                                 | Fait                  | Module audio réutilisable avec deux sons de dés sélectionnés aléatoirement.                                                     |
 | Initiative    | Initiative joueurs                                                   | Fait                  | Saisie manuelle.                                                                                                                |
 | Initiative    | Tri automatique par initiative                                       | Fait                  | Tri décroissant à la génération de l'ordre.                                                                                     |
-| Initiative    | Gestion configurable des égalités                                    | Partiel               | Règle optionnelle par DEX disponible; les joueurs importés sont couverts, la saisie manuelle DEX reste à faire.                 |
+| Initiative    | Gestion configurable des égalités                                    | Fait                  | Règle optionnelle par modificateur d'initiative ; joueurs importés et saisis à la main couverts.                                |
 | Ordre du tour | Réordonnancement manuel                                              | Fait                  | Drag-and-drop souris dans les deux sens et déplacement clavier par flèches.                                                     |
 | Ordre du tour | Avancer au prochain acteur                                           | Fait                  | Marque l'acteur courant joué, avance au suivant non joué et signale le round terminé sans passage automatique au round suivant. |
 | Ordre du tour | Nouveau round                                                        | Fait                  | Incrémente le round courant, remet tous les tours à non joué et conserve l'ordre actuel.                                        |

@@ -63,6 +63,13 @@ export function validatePlayerItem(playerItem, index) {
             currentHitPointsInput: fields.currentHitPoints,
             actorLabel: `joueur ${index + 1}`,
         }),
+        // Optional: an empty modifier falls back to the imported value, then 0.
+        fields.initiativeModifier
+            ? validateIntegerInput(fields.initiativeModifier, {
+                fieldName: `modificateur d’initiative joueur ${index + 1}`,
+                required: false,
+            })
+            : createValidationResult(),
     );
 }
 
@@ -292,6 +299,7 @@ function getPlayerFields(playerItem) {
         currentHitPoints: getPlayerInput(playerItem, 'current-hit-points'),
         baseHitPoints: getPlayerInput(playerItem, 'base-hit-points'),
         initiative: getPlayerInput(playerItem, 'initiative'),
+        initiativeModifier: getPlayerInput(playerItem, 'initiative-modifier'),
     };
 }
 

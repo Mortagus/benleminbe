@@ -330,6 +330,7 @@ export function createPlayerItemTemplate() {
         'current-hit-points': createInput(),
         'base-hit-points': createInput(),
         initiative: createInput(),
+        'initiative-modifier': createInput(),
     });
     const actions = new TestElement('div', ['player-actions']);
     const detailsButton = new TestElement('button', ['player-details-button']);

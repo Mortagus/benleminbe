@@ -386,6 +386,7 @@ function readPlayerForm(playerItem) {
         currentHitPoints: readPlayerField(playerItem, 'current-hit-points'),
         baseHitPoints: readPlayerField(playerItem, 'base-hit-points'),
         initiative: readPlayerField(playerItem, 'initiative'),
+        initiativeModifier: readPlayerField(playerItem, 'initiative-modifier'),
         importData: playerItem.playerImportData ?? null,
     };
 }
@@ -404,7 +405,7 @@ function createPlayerActor(playerItem, playerForm, index) {
         baseHitPoints: Number(playerForm.baseHitPoints || 0),
         initiative,
         roll: initiative,
-        initiativeModifier: getPlayerInitiativeModifier(playerItem),
+        initiativeModifier: getPlayerInitiativeModifier(playerItem, playerForm),
         done: false,
     };
 
@@ -415,7 +416,15 @@ function createPlayerActor(playerItem, playerForm, index) {
     return playerActor;
 }
 
-function getPlayerInitiativeModifier(playerItem) {
+// The modifier field is the source of truth once filled (import prefills it).
+// When it is empty, fall back to the imported sheet, then to 0.
+function getPlayerInitiativeModifier(playerItem, playerForm) {
+    const manualModifier = normalizeNullablePlayerNumber(playerForm.initiativeModifier);
+
+    if (manualModifier !== null) {
+        return manualModifier;
+    }
+
     const importedPlayer = playerItem.playerDetails?.player
         ?? playerItem.playerImportData?.player
         ?? null;
@@ -438,6 +447,7 @@ function fillPlayerItemFromEncounterPlayer(playerItem, player) {
     setPlayerInputValue(playerItem, 'current-hit-points', normalizePlayerFieldValue(player.currentHitPoints));
     setPlayerInputValue(playerItem, 'base-hit-points', normalizePlayerFieldValue(player.baseHitPoints));
     setPlayerInputValue(playerItem, 'initiative', normalizePlayerFieldValue(player.initiative));
+    setPlayerInputValue(playerItem, 'initiative-modifier', normalizePlayerFieldValue(player.initiativeModifier));
 }
 
 function createPlayerDetailsFromEncounterPlayer(player) {
@@ -464,6 +474,12 @@ function refreshPlayerAccessibility(playerList) {
         assignFieldLabel(playerItem, 'side', `player-${playerNumber}-side`, `Camp du participant ${playerNumber}`);
         assignFieldLabel(playerItem, 'armor-class', `player-${playerNumber}-armor-class`, `CA du joueur ${playerNumber}`);
         assignFieldLabel(playerItem, 'initiative', `player-${playerNumber}-initiative`, `Initiative du joueur ${playerNumber}`);
+        assignFieldLabel(
+            playerItem,
+            'initiative-modifier',
+            `player-${playerNumber}-initiative-modifier`,
+            `Modificateur d’initiative du joueur ${playerNumber}`,
+        );
         assignInputAriaLabel(playerItem, 'current-hit-points', `PV actuels du joueur ${playerNumber}`);
         assignInputAriaLabel(playerItem, 'base-hit-points', `PV max du joueur ${playerNumber}`);
 

@@ -16,7 +16,7 @@
 
 .dnd-initiative-page .player-item {
     display: grid;
-    grid-template-columns: minmax(3.25rem, 0.55fr) minmax(8.5rem, 1.45fr) 3.75rem minmax(8rem, 1fr) 3.75rem auto;
+    grid-template-columns: minmax(3.25rem, 0.55fr) minmax(8.5rem, 1.45fr) 3.75rem minmax(8rem, 1fr) 3.75rem 3.75rem auto;
     gap: 0.55rem;
     align-items: end;
 

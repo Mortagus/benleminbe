@@ -140,6 +140,56 @@ describe('players panel data mapping', () => {
         expect(getPlayerActors(playerList)[0].initiativeModifier).toBe(3);
     });
 
+    test('uses the manually entered initiative modifier, including negative values', () => {
+        const playerList = createPlayerList([
+            createPlayerItem({
+                name: createInput('Lia'),
+                'armor-class': createInput('15'),
+                'current-hit-points': createInput('18'),
+                'base-hit-points': createInput('20'),
+                initiative: createInput('12'),
+                'initiative-modifier': createInput('3'),
+            }),
+            createPlayerItem({
+                name: createInput('Borin'),
+                'armor-class': createInput('17'),
+                'current-hit-points': createInput('22'),
+                'base-hit-points': createInput('24'),
+                initiative: createInput('8'),
+                'initiative-modifier': createInput('-1'),
+            }),
+        ]);
+
+        expect(getPlayerActors(playerList).map(actor => actor.initiativeModifier)).toEqual([3, -1]);
+    });
+
+    test('gives the filled modifier field priority over the imported sheet', () => {
+        const playerItem = createPanelPlayerItem({
+            name: createInput('Lyriel Selthir'),
+            'armor-class': createInput('15'),
+            'current-hit-points': createInput('18'),
+            'base-hit-points': createInput('18'),
+            initiative: createInput('12'),
+            'initiative-modifier': createInput('5'),
+        });
+
+        playerItem.item.playerDetails = {
+            player: {
+                initiativeModifier: 4,
+                abilityScores: {
+                    dexterity: 16,
+                },
+            },
+            warnings: [],
+            raw: {},
+        };
+        playerItem.item.playerImportData = playerItem.item.playerDetails;
+
+        const playerList = createPlayerList([playerItem.item]);
+
+        expect(getPlayerActors(playerList)[0].initiativeModifier).toBe(5);
+    });
+
     test('starts the panel and synchronizes the initial player list', () => {
         const encounter = new EncounterState();
         const onPlayersChange = vi.fn();

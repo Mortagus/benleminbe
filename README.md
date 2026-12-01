@@ -1,51 +1,71 @@
 # benlemin.be
 
+> 🇬🇧 English version: [README.en.md](README.en.md)
+
 Code source de mon site web personnel : [benlemin.be](https://benlemin.be).
 
-Le site sert à présenter mon profil de développeur web expérimenté, mon parcours, mes projets représentatifs et les moyens de me contacter. Il remplace progressivement le simple CV PDF par une présence en ligne plus complète, bilingue et maintenable.
+Le site présente mon profil de développeur web expérimenté, mon parcours, mes projets représentatifs et les moyens de me contacter. Il remplace progressivement le simple CV PDF par une présence en ligne plus complète, bilingue et maintenable.
 
-Il joue aussi le rôle de CV vivant en ligne : le contenu peut évoluer avec mon parcours, mais le projet reste également un espace d'expérimentation. Certaines fonctionnalités annexes, regroupées notamment dans le `lab`, me permettent de tester des idées, des interfaces et des outils concrets directement dans le code du site, sans les séparer de son écosystème technique.
+C'est aussi un terrain d'expérimentation : une seule application Symfony, découpée en « univers » séparés, qui accueille à la fois le contenu professionnel, des outils publics, de petits jeux et des outils personnels authentifiés, sans les sortir de l'écosystème technique du site.
 
-## Contenu du site
+## Univers du site
 
-Le site contient notamment :
+Le site est organisé en univers fonctionnels, chacun avec ses routes, sa navigation, ses templates, ses styles et sa documentation. Le découpage est détaillé dans [`docs/site-universes-and-navigation.md`](docs/site-universes-and-navigation.md).
 
-- une page d'accueil présentant un profil de développeur web expérimenté à l'écoute d'opportunités salariées ;
-- un parcours professionnel détaillé, avec expériences, responsabilités et technologies ;
-- un portfolio de projets représentatifs issus de différents contextes métier ;
-- une page compétences autour de PHP, Symfony, Drupal, JavaScript, intégration, reprise d'existant et qualité logicielle ;
-- une page à propos ;
-- une page de contact ;
-- une carte de visite web avec export vCard ;
-- des CV PDF en français et en anglais ;
-- des pages légales ;
-- un espace `lab` pour des expérimentations publiques rattachées au code du site, dont un outil de suivi d'initiative pour D&D et des simulations interactives (boids).
+### Pro
 
-Le site est disponible en français et en anglais, avec un sélecteur de langue, un thème clair/sombre et un sitemap généré depuis les routes du site.
+La partie publique centrale, en français et en anglais :
+
+- page d'accueil, parcours professionnel détaillé et portfolio de projets ;
+- page compétences, page à propos et page de contact ;
+- carte de visite web avec export vCard ;
+- CV PDF en français et en anglais ;
+- pages légales, thème clair/sombre et sitemap généré depuis les routes.
+
+Les contenus publics ne dépendent d'aucune base de données : les fichiers de traduction YAML sont la source de vérité runtime (voir [`docs/content-workflow.md`](docs/content-workflow.md)).
+
+### Lab
+
+Des expérimentations publiques utiles :
+
+- **DnD Initiative Tracker** : outil de Maître du Jeu en JavaScript vanilla. Il gère la préparation de la rencontre, le catalogue de monstres issu d'un pipeline de bestiaire, l'import XML de fiches joueurs, l'ordre du tour, les PV, les conditions, le pilotage du combat round par round et la sauvegarde locale ;
+- **Simulations** : boids en 2D et nuée d'oiseaux en 3D avec p5.js. Le calcul du flocking est pur et testé avec Vitest, p5.js ne fait que le rendu.
+
+### Games
+
+Petits jeux maison en HTML, CSS et JavaScript vanilla, à commencer par Simon.
+
+### Private
+
+Zone authentifiée réservée à un administrateur unique :
+
+- connexion par **passkey (WebAuthn)**, avec login Symfony classique en secours ;
+- **Réseau** : mini-CRM de contacts et de plateformes, avec import vCard et CSV LinkedIn, détection des doublons par score, règles de fusion automatique et revue manuelle ;
+- **Musique** : import en flux de l'archive d'écoute Spotify, par lots avec écritures DBAL directes, puis statistiques d'écoute ;
+- **Workout** : prototype d'un futur module de suivi de musculation et de cardio.
+
+Cette zone s'appuie sur Doctrine et MariaDB. La documentation se trouve dans [`docs/private/`](docs/private/private-area-index.md).
 
 ## Stack technique
 
-Le projet est développé avec :
-
-- PHP 8.4 ;
-- Symfony 8 ;
+- PHP 8.4 et Symfony 8 ;
 - Twig ;
 - Symfony Asset Mapper / Importmap ;
 - JavaScript sans framework front-end, avec p5.js réservé aux simulations du `lab` ;
-- CSS organisé par bases, composants, layouts et pages ;
-- Composer pour les dépendances PHP ;
-- npm pour les outils front-end ;
-- Stylelint, Prettier et Vitest pour les vérifications front-end.
-
-Le projet ne dépend pas d'une base de données pour les contenus actuels : les données structurées et les textes sont fournis par du code PHP, des templates Twig et des fichiers de traduction YAML.
+- CSS organisé par bases, composants, layouts, pages et univers ;
+- Doctrine ORM, Doctrine Migrations et MariaDB (Docker Compose) pour la zone privée ;
+- `web-auth/webauthn-framework` pour les passkeys ;
+- PHPUnit pour les tests PHP, Vitest pour les tests JavaScript ;
+- ESLint, Stylelint, Prettier et markdownlint pour la qualité du code et de la documentation.
 
 ## Démarrage local
 
-Installer les dépendances PHP et front-end :
+Installer les dépendances PHP et front-end, puis les dépendances Importmap (dont p5.js) :
 
 ```bash
 composer install
 npm install
+php bin/console importmap:install
 ```
 
 Lancer le serveur Symfony local :
@@ -54,7 +74,17 @@ Lancer le serveur Symfony local :
 make serv
 ```
 
-Par défaut, l'application est ensuite accessible via l'URL indiquée par Symfony CLI.
+L'application est ensuite accessible via l'URL indiquée par Symfony CLI. Les pages publiques fonctionnent sans base de données.
+
+Pour la zone privée, démarrer MariaDB puis appliquer les migrations :
+
+```bash
+docker compose up -d db
+make db-check
+make migrate
+```
+
+La gestion du secret administrateur est décrite dans [`docs/private/private-security-recommendations.md`](docs/private/private-security-recommendations.md).
 
 ## Commandes utiles
 
@@ -71,38 +101,37 @@ Cette commande vérifie notamment :
 - les fichiers YAML ;
 - les templates Twig ;
 - le conteneur Symfony ;
-- le format des fichiers Markdown, vérifiable à part avec `npm run lint:md` ;
 - les fichiers CSS avec Stylelint ;
 - les fichiers JavaScript avec ESLint ;
 - les tests JavaScript avec Vitest.
 
-Recompiler les assets :
+Le format des fichiers Markdown se vérifie à part :
+
+```bash
+npm run lint:md
+```
+
+Lancer les tests PHP (crée la base de test et applique les migrations, nécessite le service `db`) :
+
+```bash
+make test_php
+```
+
+Recompiler les assets, puis nettoyer le cache :
 
 ```bash
 make reload_assets
-```
-
-Nettoyer le cache après compilation des assets :
-
-```bash
 make cc
 ```
 
-Générer un fichier CSS de contexte pour un échange avec ChatGPT :
+Générer des fichiers de contexte pour un échange avec un assistant IA :
 
 ```bash
-make gpt_css
+make gpt_css    # var/gpt/consolidated-css-context.css
+make gpt_docs   # var/gpt/consolidated-markdown-context.md
 ```
 
-La commande génère le fichier temporaire `var/gpt/consolidated-css-context.css` à partir de l'ensemble des fichiers CSS de `assets/styles`.
-
-Générer un document Markdown de contexte pour partager l'état courant du projet :
-
-```bash
-make gpt_docs
-```
-
-La commande génère le fichier temporaire `var/gpt/consolidated-markdown-context.md` à partir des documents de référence, de la documentation de la zone privée, du lab et des travaux en cours utiles.
+Le déploiement et les vérifications de production sont décrits dans [`docs/deployment-and-verification.md`](docs/deployment-and-verification.md).
 
 ## Hooks Git
 
@@ -114,13 +143,16 @@ Pour l'activer après un clone du projet :
 make install-hooks
 ```
 
-À chaque `git commit`, Git lance ensuite automatiquement :
+À chaque `git commit`, Git lance ensuite automatiquement `make check`. Le commit est bloqué si une vérification échoue. Le hook peut être contourné ponctuellement avec `git commit --no-verify`, à réserver aux cas exceptionnels.
 
-```bash
-make check
-```
+## Méthode de travail
 
-Le commit est bloqué si une vérification échoue. Le hook peut être contourné ponctuellement avec `git commit --no-verify`, à réserver aux cas exceptionnels.
+Le projet est développé avec un workflow piloté par la documentation et assisté par des agents de code :
+
+- `AGENTS.md` et `CLAUDE.md` donnent aux agents le contexte et les règles du projet ;
+- les tâches sont suivies avec Backlog.md ;
+- les travaux actifs vivent dans `docs/en-cours/`, l'historique (audits, plans) dans `docs/termines/` ;
+- des skills de projet (`requirements-analyst`, `symfony-developer`, `code-reviewer`) sont définis dans `.agents/skills/`.
 
 ## Structure du projet
 
@@ -132,12 +164,15 @@ benleminbe/
 ├── bin/                 # Exécutables Symfony
 ├── config/              # Configuration Symfony
 ├── docs/                # Documentation stable, chantiers en cours et travaux terminés
+├── migrations/          # Migrations Doctrine (zone privée)
 ├── public/              # Point d'entrée HTTP, assets compilés, CV et fichiers publics
-├── src/                 # Code PHP applicatif
+├── src/                 # Code PHP applicatif (Public/, Private/, Entity/, Twig/...)
 ├── templates/           # Templates Twig
+├── tests/               # Tests PHPUnit (Unit, Functional) et Vitest (js)
 ├── tools/               # Scripts utilitaires
-├── translations/        # Traductions FR/EN
+├── translations/        # Traductions FR/EN, source de vérité des contenus publics
 ├── composer.json        # Dépendances PHP
+├── docker-compose.yml   # Service MariaDB
 ├── importmap.php        # Entrées JavaScript Asset Mapper
 ├── package.json         # Outils front-end
 ├── makefile             # Commandes de développement et de déploiement
@@ -151,9 +186,10 @@ La documentation détaillée commence dans [`docs/documentation-index.md`](docs/
 Évolutions possibles :
 
 - enrichir les fiches projets avec plus de contexte métier et technique ;
-- ajouter des tests automatisés sur les comportements JavaScript les plus sensibles ;
+- ouvrir l'univers `Articles` ;
+- ajouter de nouveaux jeux à l'univers `Games` ;
+- poursuivre les modules privés (intégration Spotify, Workout) ;
 - améliorer progressivement l'accessibilité et les performances ;
-- compléter la documentation de déploiement ;
 - faire évoluer les outils du `lab` quand ils deviennent utiles au quotidien.
 
 ## Licence

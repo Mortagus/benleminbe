@@ -9,6 +9,54 @@
     text-transform: uppercase;
 }
 
+/* Numbered rows: replaces bulleted lists of sentences, echoing the
+   practice panel of the home page ("01 //" mono index + text). */
+.numbered-rows {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-container);
+    list-style: none;
+    counter-reset: numbered-row;
+}
+
+.numbered-rows li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-lg);
+    color: var(--color-on-surface);
+    line-height: 1.65;
+    counter-increment: numbered-row;
+}
+
+.numbered-rows li + li {
+    border-top: 1px solid var(--color-outline);
+}
+
+.numbered-rows li::before {
+    content: counter(numbered-row, decimal-leading-zero) " //";
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+@media (width >= 640px) {
+    .numbered-rows li {
+        flex-direction: row;
+        align-items: baseline;
+        gap: var(--space-md);
+    }
+
+    .numbered-rows li::before {
+        flex: 0 0 3.5rem;
+    }
+}
+
 .feature-list {
     padding-left: 1.2rem;
     color: var(--muted);
@@ -151,9 +199,55 @@
 }
 
 .content-section,
-.experience-detail-highlight,
 .experience-detail-section {
     scroll-margin-top: 6rem;
+}
+
+/* Table of contents as a sticky side column (wide screens only).
+   The page layout places it in its own grid column; below 72rem the
+   drawer behaviour defined further down applies unchanged. */
+@media (width >= 72rem) {
+    .content-toc--column {
+        position: sticky;
+        inset-block-start: 6rem;
+        inset-inline-end: auto;
+        z-index: auto;
+        width: auto;
+        max-height: calc(100vh - 8rem);
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        opacity: 1;
+        backdrop-filter: none;
+    }
+
+    .content-toc--column:hover,
+    .content-toc--column:focus-within {
+        background: none;
+    }
+
+    .content-toc--column ol {
+        gap: 0;
+        border-inline-start: 1px solid var(--color-outline);
+    }
+
+    .content-toc--column a {
+        min-height: 0;
+        padding: 0.4rem 0 0.4rem var(--space-md);
+        border: 0;
+        border-radius: 0;
+        background: none;
+        color: var(--color-on-surface-variant);
+        font-weight: 500;
+    }
+
+    .content-toc--column a:hover,
+    .content-toc--column a:focus-visible {
+        background: none;
+        color: var(--color-primary);
+    }
 }
 
 @media (width < 72rem) {

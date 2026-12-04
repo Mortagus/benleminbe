@@ -15,9 +15,7 @@
         </nav>
 
         <header class="experience-detail-hero">
-            <p class="experience-detail-hero__eyebrow">
-                {{ 'experiences.detail.eyebrow'|trans }}
-            </p>
+            <p class="eyebrow">{{ 'experiences.detail.eyebrow'|trans }}</p>
 
             <h1>{{ experienceData.company }}</h1>
 
@@ -50,7 +48,7 @@
             <span class="content-toc-toggle__label">{{ 'experiences.detail.toc_title'|trans }}</span>
         </button>
 
-        <nav id="experience-toc" class="content-toc" data-content-toc aria-labelledby="experience-toc-title">
+        <nav id="experience-toc" class="content-toc content-toc--column" data-content-toc aria-labelledby="experience-toc-title">
             <h2 id="experience-toc-title">{{ 'experiences.detail.toc_title'|trans }}</h2>
 
             <ol>
@@ -85,7 +83,7 @@
             </ol>
         </nav>
 
-        <section id="overview" class="experience-detail-highlight">
+        <section id="overview" class="experience-detail-section">
             <h2>{{ 'experiences.detail.summary_title'|trans }}</h2>
             <p>{{ experienceData.summary|highlight_keywords }}</p>
         </section>
@@ -104,11 +102,11 @@
             <section id="responsibilities" class="experience-detail-section">
                 <h2>{{ 'experiences.detail.responsibilities_title'|trans }}</h2>
 
-                <ul>
+                <ol class="numbered-rows">
                     {% for responsibility in experienceData.responsibilities %}
-                        <li>{{ responsibility|highlight_keywords }}</li>
+                        <li><span>{{ responsibility|highlight_keywords }}</span></li>
                     {% endfor %}
-                </ul>
+                </ol>
             </section>
         {% endif %}
 
@@ -116,7 +114,7 @@
             <section id="technologies" class="experience-detail-section">
                 <h2>{{ 'experiences.detail.technologies_title'|trans }}</h2>
 
-                <ul class="experience-detail-technologies">
+                <ul class="tag-list">
                     {% for technology in experienceData.technologies %}
                         <li>{{ technology }}</li>
                     {% endfor %}
@@ -136,7 +134,7 @@
                             project: project.key
                         }) }}">
                             <strong>{{ project.title }}</strong>
-                            <span>{{ project.description|highlight_keywords }}</span>
+                            <span class="experience-associated-project-card__description">{{ project.description|highlight_keywords }}</span>
                             <span class="experience-associated-project-card__link">
                                 {{ 'experiences.detail.associated_project_link'|trans }}
                             </span>
@@ -147,14 +145,14 @@
         {% endif %}
 
         {% if experienceData.takeaways is not empty %}
-            <section id="takeaways" class="experience-detail-highlight">
+            <section id="takeaways" class="experience-detail-section">
                 <h2>{{ 'experiences.detail.takeaways_title'|trans }}</h2>
 
-                <ul>
+                <ol class="numbered-rows">
                     {% for takeaway in experienceData.takeaways %}
-                        <li>{{ takeaway|highlight_keywords }}</li>
+                        <li><span>{{ takeaway|highlight_keywords }}</span></li>
                     {% endfor %}
-                </ul>
+                </ol>
             </section>
         {% endif %}
 

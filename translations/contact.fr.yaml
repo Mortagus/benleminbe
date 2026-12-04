@@ -39,10 +39,10 @@ contact:
         request:
             title: "Pour faciliter l'échange"
             intro: "Pour vous répondre utilement, un message court peut préciser :"
-            item_1: "le **contexte** de l'opportunité ;"
-            item_2: "le **poste** ou le rôle envisagé ;"
-            item_3: "l'**équipe** et l'environnement technique ;"
-            item_4: "le **canal de réponse** que vous préférez."
+            item_1: "Le **contexte** de l'opportunité"
+            item_2: "Le **poste** ou le rôle envisagé"
+            item_3: "L'**équipe** et l'environnement technique"
+            item_4: "Le **canal de réponse** que vous préférez"
 
         availability:
             title: "Opportunités recherchées"

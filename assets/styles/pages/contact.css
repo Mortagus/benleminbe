@@ -7,21 +7,11 @@
     margin-inline: auto;
     padding-block: 4rem 5rem;
     display: grid;
-    gap: 2rem;
+    gap: 3.5rem;
 }
 
 .contact-hero {
     max-width: 56rem;
-}
-
-.contact-hero__eyebrow {
-    margin-block: 0 0.75rem;
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-label-md);
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 .contact-hero h1 {
@@ -53,33 +43,29 @@
     line-height: 1.65;
 }
 
-.contact-panel {
+/* Open section: eyebrow, title and intro on the page background */
+
+.contact-methods {
     display: grid;
     gap: 1.5rem;
 }
 
-.contact-panel__intro {
-    display: grid;
-    gap: 0.75rem;
-    max-width: 54rem;
+.contact-methods__intro .eyebrow {
+    margin-block: 0 0.75rem;
 }
 
-.contact-panel__intro h2 {
-    margin: 0;
-    color: var(--text);
-    font-size: var(--text-headline-lg);
-    line-height: var(--leading-headline-lg);
+.contact-methods__intro h2 {
+    margin-block: 0;
 }
 
-.contact-panel__intro p {
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.7;
+.contact-methods__intro p:not(.eyebrow) {
+    max-width: var(--prose-width);
+    margin-block: 0.8rem 0;
 }
 
 .contact-methods__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     gap: 1rem;
 }
 
@@ -89,13 +75,11 @@
     gap: 1rem;
     align-items: center;
     padding: 1.2rem 1.25rem;
-    border: 1px solid var(--link-card-border);
-    border-left: 2px solid var(--color-primary);
+    border: 1px solid var(--color-outline);
     border-radius: var(--radius-md);
-    background: var(--link-card-bg);
+    background: var(--color-surface-container);
     color: var(--text);
     text-decoration: none;
-    box-shadow: var(--link-card-shadow);
     transition:
         border-color var(--duration-state) var(--ease-state),
         background-color var(--duration-state) var(--ease-state);
@@ -105,12 +89,6 @@
 .contact-card:focus-visible {
     border-color: var(--link-card-hover-border);
     background: var(--link-card-hover-bg);
-}
-
-.contact-card--primary {
-    background:
-        linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent),
-        var(--link-card-bg);
 }
 
 .contact-card__icon {
@@ -145,49 +123,35 @@
     white-space: nowrap;
 }
 
+/* Two open sections side by side */
+
 .contact-details-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-outline);
 }
 
-.contact-detail-card {
+.contact-detail {
     display: grid;
-    gap: 0.75rem;
-    height: 100%;
+    gap: 1rem;
+    align-content: start;
 }
 
-.contact-detail-card h2 {
-    margin: 0;
-    color: var(--text);
-    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-    line-height: 1.2;
+.contact-detail h2 {
+    margin-block: 0;
 }
 
-.contact-detail-card p {
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.7;
-}
-
-.contact-detail-card ul {
-    margin-bottom: 0;
-    padding-left: 1.2rem;
-    color: var(--muted);
-    line-height: 1.7;
-}
-
-.contact-detail-card li + li {
-    margin-top: 0.5rem;
-}
-
-.contact-detail-card--accent {
-    border-left: 2px solid var(--color-primary);
+.contact-detail p:not(.eyebrow) {
+    max-width: var(--prose-width);
+    margin-block: 0;
 }
 
 @media (width <= 800px) {
     .contact-page {
         padding-block: 2rem 3rem;
+        gap: 2.5rem;
     }
 
     .contact-methods__grid,

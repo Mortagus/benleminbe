@@ -39,10 +39,10 @@ contact:
         request:
             title: "To make our conversation easier"
             intro: "To help me give you a useful reply, a short message could include:"
-            item_1: "the **context** of the opportunity;"
-            item_2: "the **position** or role you have in mind;"
-            item_3: "the **team** and technical environment;"
-            item_4: "your preferred **way to get back to you**."
+            item_1: "The **context** of the opportunity"
+            item_2: "The **position** or role you have in mind"
+            item_3: "The **team** and technical environment"
+            item_4: "Your preferred **way to get back to you**"
 
         availability:
             title: "Opportunities I'm looking for"

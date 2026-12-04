@@ -5,22 +5,13 @@
 .page--experiences {
     width: min(100% - 2 * var(--container-padding), var(--container-width));
     margin-inline: auto;
-    padding-block: 4rem;
+    padding-block: 4rem 5rem;
+    display: grid;
+    gap: 3.5rem;
 }
 
 .page--experiences .page-header {
     max-width: 48rem;
-    margin-block-end: 3rem;
-}
-
-.page--experiences .page-header__eyebrow {
-    margin-block: 0 0.75rem;
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-label-md);
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 .page--experiences .page-header h1 {
@@ -38,32 +29,14 @@
 }
 
 .experience-summary {
-    margin-block-end: 2rem;
-}
-
-.experience-summary__panel {
     display: grid;
     gap: 1.5rem;
-    padding: 1.5rem;
-    border-left: 2px solid var(--color-primary);
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
 }
 
 .experience-summary__intro {
     display: grid;
     gap: 0.75rem;
     max-width: 56rem;
-}
-
-.experience-summary__intro .experience-summary__eyebrow {
-    margin-block: 0;
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-label-md);
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 .experience-summary__intro h2 {
@@ -73,7 +46,11 @@
     line-height: var(--leading-headline-lg);
 }
 
-.experience-summary__intro p {
+.experience-summary__intro .eyebrow {
+    margin: 0;
+}
+
+.experience-summary__intro p:not(.eyebrow) {
     max-width: 46rem;
     margin-block: 0;
     color: var(--muted);
@@ -84,7 +61,7 @@
 .experience-summary__facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: 0.85rem;
+    gap: 1rem;
 }
 
 .experience-summary__fact {
@@ -92,9 +69,6 @@
     gap: 0.4rem;
     align-content: start;
     padding: 1rem 1.05rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--bg-soft);
 }
 
 .experience-summary__fact strong {
@@ -122,30 +96,13 @@
     line-height: 1.3;
 }
 
-.experience-summary__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-block: 0;
-    padding-inline-start: 0;
-    list-style: none;
-}
-
-.experience-summary__chips li {
-    padding: 0.45rem 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--card);
-    color: var(--text);
-    font-family: var(--font-mono);
-    font-size: var(--text-label-md);
-    font-weight: 500;
-    letter-spacing: var(--tracking-label-md);
-}
-
 .experience-list {
     display: grid;
     gap: 1rem;
+}
+
+.experience-list > h2 {
+    margin-block: 0 0.5rem;
 }
 
 .experience-card-link {
@@ -171,11 +128,10 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 1rem 1.5rem;
     align-items: start;
-    padding: 1.25rem 1.35rem;
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--color-primary);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-outline);
     border-radius: var(--radius-md);
-    background: var(--link-card-bg);
+    background: var(--color-surface-container);
     transition:
         border-color var(--duration-state) var(--ease-state),
         background-color var(--duration-state) var(--ease-state);
@@ -185,7 +141,6 @@
 .experience-card-link:focus-visible .experience-card {
     border-color: var(--link-card-hover-border);
     background: var(--link-card-hover-bg);
-    box-shadow: var(--link-card-shadow);
 }
 
 .experience-card__header {
@@ -222,9 +177,10 @@
 
 .experience-card__context {
     margin-block: 0 0.35rem;
-    color: var(--accent-text);
-    font-size: 0.78rem;
-    font-weight: 700;
+    color: var(--color-on-surface-variant);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -245,25 +201,7 @@
 }
 
 .experience-card__technologies {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: flex-end;
-    margin-block: 0;
-    padding-inline-start: 0;
-    list-style: none;
-}
-
-.experience-card__technologies li {
-    padding: 0.3rem 0.62rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--bg-soft);
-    color: var(--text);
-    font-family: var(--font-mono);
-    font-size: var(--text-label-md);
-    font-weight: 500;
-    letter-spacing: var(--tracking-label-md);
+    grid-column: 1 / -1;
 }
 
 .experience-card__link {
@@ -290,36 +228,17 @@
 
 @media (width < 48rem) {
     .page--experiences {
-        padding-block: 2rem;
+        padding-block: 2rem 3rem;
+        gap: 2.5rem;
     }
 
-    .page--experiences .page-header {
-        margin-block-end: 2rem;
-    }
-
-    .experience-summary {
-        margin-block-end: 1.25rem;
-    }
-
-    .experience-summary__panel {
-        gap: 1.25rem;
-        padding: 1.25rem;
-    }
 
     .experience-summary__facts {
         grid-template-columns: 1fr;
     }
 
-    .experience-summary__chips {
-        gap: 0.5rem;
-    }
-
     .experience-card {
         grid-template-columns: 1fr;
-    }
-
-    .experience-card__technologies {
-        justify-content: flex-start;
     }
 
     .experience-card__context {

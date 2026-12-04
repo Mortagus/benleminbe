@@ -1,22 +1,22 @@
+/* =========================
+   LEGAL PAGES (legal notice, privacy policy)
+========================= */
+
 .legal-page {
     width: min(100% - 2 * var(--container-padding), var(--container-width));
     margin-inline: auto;
-    padding-block: 4rem;
+    padding-block: 4rem 5rem;
+    display: grid;
+    gap: 2.5rem;
 }
 
 .legal-hero {
-    max-width: 760px;
-    margin-bottom: 3rem;
+    max-width: 50rem;
+    margin-bottom: 1rem;
 }
 
 .legal-hero .eyebrow {
     margin-block: 0 0.75rem;
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-label-md);
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 .legal-hero h1 {
@@ -27,85 +27,94 @@
 }
 
 .legal-hero__intro {
-    max-width: 680px;
+    max-width: 46rem;
     margin-block: 0;
     color: var(--muted);
     font-size: var(--text-body-lg);
     line-height: 1.7;
 }
 
-.legal-page .content-section {
-    margin-top: 0;
-}
+/* Open sections: heading and text on the page background, separated by a rule */
 
 .legal-page .content-section + .content-section {
-    margin-top: 2rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-outline);
 }
 
-.legal-page .card {
-    padding: 2rem;
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--color-primary);
-    border-radius: var(--radius-md);
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
+.legal-section h2 {
+    max-width: var(--prose-width);
+    margin-block: 0 1.25rem;
 }
 
-.legal-page .card h2 {
-    max-width: 720px;
-    margin-block: 0 1.5rem;
-    color: var(--text);
-    font-size: var(--text-headline-lg);
-    line-height: var(--leading-headline-lg);
-}
-
-.legal-page .card p {
-    max-width: 860px;
+.legal-section p {
+    max-width: var(--prose-width);
     margin-block: 0;
-    color: var(--text);
+    color: var(--color-on-surface);
     line-height: 1.8;
-    opacity: 0.9;
 }
 
-.legal-page .card p + p {
+.legal-section p + p {
     margin-top: 1rem;
 }
 
+/* Label / value pairs: mono labels, like the home page eyebrows */
+
 .legal-definition-list {
     display: grid;
-    gap: 1rem;
-    margin: 1.5rem 0 0;
+    gap: 1.25rem;
+    margin: 0;
 }
 
 .legal-definition-list__item {
     display: grid;
-    gap: 0.25rem;
+    gap: 0.35rem;
 }
 
 .legal-definition-list dt {
-    font-weight: 700;
-    color: var(--text);
+    color: var(--color-on-surface-variant);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .legal-definition-list dd {
     margin: 0;
-    color: var(--muted);
+    color: var(--color-on-surface);
+    line-height: 1.7;
+}
+
+/* Wide screens: heading in a narrow left column, content on the right,
+   same layout as the about page */
+@media (width >= 900px) {
+    .legal-section {
+        display: grid;
+        grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
+        column-gap: var(--space-xl);
+        align-items: start;
+    }
+
+    .legal-section > * {
+        grid-column: 2;
+    }
+
+    .legal-section h2 {
+        grid-column: 1;
+        grid-row: 1 / span 20;
+        margin: 0;
+        font-size: var(--text-headline-md);
+        line-height: var(--leading-headline-md);
+    }
 }
 
 @media (width <= 700px) {
     .legal-page {
-        padding-block: 2rem;
-    }
-
-    .legal-hero {
-        margin-bottom: 2rem;
+        padding-block: 2rem 3rem;
+        gap: 2rem;
     }
 
     .legal-page .content-section + .content-section {
-        margin-top: 1rem;
-    }
-
-    .legal-page .card {
-        padding: 1.25rem;
+        padding-top: 2rem;
     }
 }

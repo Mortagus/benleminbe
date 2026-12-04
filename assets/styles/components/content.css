@@ -28,6 +28,11 @@
     width: 100%;
 }
 
+/* Section eyebrows are muted; page header eyebrows keep the primary color */
+.content-section .eyebrow {
+    color: var(--color-on-surface-variant);
+}
+
 .content-section p {
     color: var(--muted);
     line-height: 1.7;

@@ -1,10 +1,10 @@
 ---
 id: TASK-7
 title: Apply the Stitch design system to the site CSS foundation and Pro pages
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-04 14:58'
-updated_date: '2026-12-04 20:38'
+updated_date: '2026-12-04 20:59'
 labels: []
 dependencies: []
 ordinal: 25000
@@ -56,3 +56,16 @@ Checkpoint 2026-12-04: phase 1 done and verified, NOT committed yet. Phase 2 (ho
 
 Phase 1 committed locally (bb87ee1). Phase 2 done: concrete section rebuilt as a practice panel (5 rows, mono label NN // LABEL, FR/EN labels in home.*.yaml, bold prefixes removed), numbered mono eyebrows on help (01), concrete (02, with [05] counter) and projects (03). Summary and contact stay unnumbered, as in the Stitch mockup. .landing-page .content-section-highlight removed from cards.css; .feature-list untouched. Verified: make check OK, screenshots home-practice-{light,dark,mobile-light}.png in .playwright-mcp/design-system/. Not committed yet.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Applied the Stitch design system to the site in two local commits.
+
+- bb87ee1 (phase 1): design tokens (light/dark colors, type scale, spacing, radii, motion) in base/tokens.css with legacy aliases; self-hosted Space Grotesk, IBM Plex Sans and JetBrains Mono (OFL) in assets/fonts; base (blueprint grid, focus ring, reduced motion), layout and components on 1px borders, restrained radii, no card shadows or hover lifts, mono eyebrows/tags; Pro pages moved to the tokens. Lab, Games and Private only inherit the tokens.
+- dd38d9b (phase 2): home practice section rebuilt from the mockup (5-row panel with mono NN // LABEL, FR/EN), numbered mono eyebrows on help (01), practice (02, [05] counter) and projects (03). Summary and contact stay unnumbered as in the mockup. Also adds .mcp.json for the Backlog.md MCP server.
+
+Verified: make check (pre-commit hook) green on both commits, headless Chrome screenshots light/dark/mobile in .playwright-mcp/design-system/.
+
+Follow-up: other Pro pages (skills, etc.) only received the tokens and do not yet share the home's visual patterns; tracked in a follow-up task. Orange keyword highlights feel heavy in dark mode.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -38,7 +38,7 @@
         </header>
 
         <section class="content-section" aria-labelledby="skills-core-title">
-            <div class="card card--accent skills-panel">
+            <div class="skills-panel">
                 <div class="skills-panel__intro">
                     <p class="eyebrow">{{ 'sections.core.eyebrow'|trans }}</p>
 
@@ -48,22 +48,22 @@
                 </div>
 
                 <div class="skills-highlight-grid skills-highlight-grid--tight">
-                    <article>
+                    <article class="card">
                         <h3>{{ 'core.backend_stack.title'|trans }}</h3>
                         <p>{{ 'core.backend_stack.text'|trans|highlight_keywords }}</p>
                     </article>
 
-                    <article>
+                    <article class="card">
                         <h3>{{ 'core.business_apps.title'|trans }}</h3>
                         <p>{{ 'core.business_apps.text'|trans|highlight_keywords }}</p>
                     </article>
 
-                    <article>
+                    <article class="card">
                         <h3>{{ 'core.apis.title'|trans }}</h3>
                         <p>{{ 'core.apis.text'|trans|highlight_keywords }}</p>
                     </article>
 
-                    <article>
+                    <article class="card">
                         <h3>{{ 'core.maintenance.title'|trans }}</h3>
                         <p>{{ 'core.maintenance.text'|trans|highlight_keywords }}</p>
                     </article>
@@ -72,7 +72,7 @@
         </section>
 
         <section class="content-section" aria-labelledby="skills-system-title">
-            <div class="card skills-panel">
+            <div class="skills-panel">
                 <div class="skills-panel__intro">
                     <p class="eyebrow">{{ 'sections.system.eyebrow'|trans }}</p>
 
@@ -82,37 +82,37 @@
                 </div>
 
                 <div class="skills-highlight-grid skills-system-grid">
-                    <article>
+                    <article class="card">
                         <h3>{{ 'system.domain.title'|trans }}</h3>
                         <p>{{ 'system.domain.text'|trans|highlight_keywords }}</p>
                         <p class="skills-context">{{ 'system.domain.context'|trans }}</p>
                     </article>
 
-                    <article>
+                    <article class="card">
                         <h3>{{ 'system.translation.title'|trans }}</h3>
                         <p>{{ 'system.translation.text'|trans|highlight_keywords }}</p>
                         <p class="skills-context">{{ 'system.translation.context_before'|trans }}<a href="{{ path('app_projects_show', { _locale: app.request.locale, project: 'sogesa' }) }}">{{ 'system.translation.context_project'|trans }}</a>{{ 'system.translation.context_after'|trans }}</p>
                     </article>
 
-                    <article>
+                    <article class="card">
                         <h3>{{ 'system.existing.title'|trans }}</h3>
                         <p>{{ 'system.existing.text'|trans|highlight_keywords }}</p>
                         <p class="skills-context">{{ 'system.existing.context_before'|trans }}<a href="{{ path('app_projects_show', { _locale: app.request.locale, project: 'delcampe' }) }}">{{ 'system.existing.context_delcampe'|trans }}</a>{{ 'system.existing.context_separator'|trans }}<a href="{{ path('app_projects_show', { _locale: app.request.locale, project: 'keytrade' }) }}">{{ 'system.existing.context_keytrade'|trans }}</a>{{ 'system.existing.context_separator'|trans }}<a href="{{ path('app_projects_show', { _locale: app.request.locale, project: 'dpi' }) }}">{{ 'system.existing.context_dpi'|trans }}</a>{{ 'system.existing.context_separator'|trans }}<a href="{{ path('app_projects_show', { _locale: app.request.locale, project: 'stanhome' }) }}">{{ 'system.existing.context_stanhome'|trans }}</a></p>
                     </article>
 
-                    <article>
+                    <article class="card">
                         <h3>{{ 'system.constraints.title'|trans }}</h3>
                         <p>{{ 'system.constraints.text'|trans|highlight_keywords }}</p>
                         <p class="skills-context">{{ 'system.constraints.context'|trans }}</p>
                     </article>
 
-                    <article>
+                    <article class="card">
                         <h3>{{ 'system.tradeoffs.title'|trans }}</h3>
                         <p>{{ 'system.tradeoffs.text'|trans|highlight_keywords }}</p>
                         <p class="skills-context">{{ 'system.tradeoffs.context'|trans }}</p>
                     </article>
 
-                    <article>
+                    <article class="card">
                         <h3>{{ 'system.shared_understanding.title'|trans }}</h3>
                         <p>{{ 'system.shared_understanding.text'|trans|highlight_keywords }}</p>
                         <p class="skills-context">{{ 'system.shared_understanding.context'|trans }}</p>
@@ -122,7 +122,7 @@
         </section>
 
         <section class="content-section" aria-labelledby="skills-regular-title">
-            <div class="card skills-panel">
+            <div class="skills-panel">
                 <div class="skills-panel__intro">
                     <p class="eyebrow">{{ 'sections.regular.eyebrow'|trans }}</p>
 
@@ -132,7 +132,7 @@
                 </div>
 
                 <div class="skills-category-list">
-                    <article class="skills-category">
+                    <article class="card skills-category">
                         <h3>{{ 'regular.data.title'|trans }}</h3>
                         <ul class="tag-list">
                             <li>{{ 'regular.data.items.1'|trans }}</li>
@@ -142,7 +142,7 @@
                         </ul>
                     </article>
 
-                    <article class="skills-category">
+                    <article class="card skills-category">
                         <h3>{{ 'regular.delivery.title'|trans }}</h3>
                         <ul class="tag-list">
                             <li>{{ 'regular.delivery.items.1'|trans }}</li>
@@ -152,7 +152,7 @@
                         </ul>
                     </article>
 
-                    <article class="skills-category">
+                    <article class="card skills-category">
                         <h3>{{ 'regular.interface.title'|trans }}</h3>
                         <ul class="tag-list">
                             <li>{{ 'regular.interface.items.1'|trans }}</li>
@@ -163,7 +163,7 @@
                         </ul>
                     </article>
 
-                    <article class="skills-category">
+                    <article class="card skills-category">
                         <h3>{{ 'regular.quality.title'|trans }}</h3>
                         <ul class="tag-list">
                             <li>{{ 'regular.quality.items.1'|trans }}</li>
@@ -178,7 +178,7 @@
         </section>
 
         <section class="content-section" aria-labelledby="skills-complementary-title">
-            <div class="card skills-panel">
+            <div class="skills-panel">
                 <div class="skills-panel__intro">
                     <p class="eyebrow">{{ 'sections.complementary.eyebrow'|trans }}</p>
 
@@ -206,7 +206,7 @@
 
                     <div>
                         <h3>{{ 'complementary.contexts.title'|trans }}</h3>
-                        <ul class="tag-list tag-list--large">
+                        <ul class="tag-list">
                             <li>{{ 'domains.media'|trans }}</li>
                             <li>{{ 'domains.finance'|trans }}</li>
                             <li>{{ 'domains.transport'|trans }}</li>
@@ -224,7 +224,7 @@
         </section>
 
         <section class="content-section" aria-labelledby="skills-summary-title">
-            <div class="card card--accent skills-panel skills-summary">
+            <div class="card skills-panel skills-summary">
                 <div class="skills-panel__intro">
                     <p class="eyebrow">{{ 'sections.summary.eyebrow'|trans }}</p>
 

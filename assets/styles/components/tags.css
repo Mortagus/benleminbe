@@ -1,0 +1,25 @@
+/* Stack and domain tags: small mono chips, as in the Stitch mockup */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-list li {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) 10px;
+    border: 1px solid var(--tag-border);
+    border-radius: var(--radius-sm);
+    background: var(--tag-bg);
+    color: var(--color-on-surface);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
+    line-height: var(--leading-label-md);
+    white-space: nowrap;
+}

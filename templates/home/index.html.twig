@@ -64,6 +64,7 @@
         </section>
 
         <section class="content-section">
+            <p class="eyebrow section-index">{{ 'help.index'|trans }}</p>
             <h2>{{ 'help.title'|trans }}</h2>
 
             <div class="cards-grid help-grid">
@@ -99,19 +100,26 @@
             </div>
         </section>
 
-        <section class="content-section content-section-highlight">
+        {% set practice_count = 5 %}
+        <section class="content-section">
+            <p class="eyebrow section-index">
+                {{ 'concrete.index'|trans }}
+                <span class="section-index-count">[{{ '%02d'|format(practice_count) }}]</span>
+            </p>
             <h2>{{ 'concrete.title'|trans }}</h2>
 
-            <ul class="feature-list">
-                <li>{{ 'concrete.item_1'|trans|highlight_keywords }}</li>
-                <li>{{ 'concrete.item_2'|trans|highlight_keywords }}</li>
-                <li>{{ 'concrete.item_3'|trans|highlight_keywords }}</li>
-                <li>{{ 'concrete.item_4'|trans|highlight_keywords }}</li>
-                <li>{{ 'concrete.item_5'|trans|highlight_keywords }}</li>
-            </ul>
+            <div class="practice-panel">
+                {% for i in 1..practice_count %}
+                    <div class="practice-row">
+                        <p class="practice-row-label">{{ '%02d'|format(i) }} // {{ ('concrete.label_' ~ i)|trans }}</p>
+                        <p class="practice-row-text">{{ ('concrete.item_' ~ i)|trans }}</p>
+                    </div>
+                {% endfor %}
+            </div>
         </section>
 
         <section class="content-section">
+            <p class="eyebrow section-index">{{ 'projects.index'|trans }}</p>
             <h2>{{ 'projects.title'|trans }}</h2>
 
             <div class="project-list">

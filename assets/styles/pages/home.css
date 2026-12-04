@@ -89,6 +89,70 @@
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
 
+/* ==========================================================================
+   Section indexes and practice panel
+   ========================================================================== */
+
+.content-section .section-index {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    color: var(--color-on-surface-variant);
+}
+
+.section-index-count {
+    color: var(--color-on-surface-variant);
+    font-variant-numeric: tabular-nums;
+}
+
+.practice-panel {
+    overflow: hidden;
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-container);
+}
+
+.practice-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+}
+
+.practice-row + .practice-row {
+    border-top: 1px solid var(--color-outline);
+}
+
+.content-section .practice-row-label {
+    margin: 0;
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
+    line-height: var(--leading-label-md);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.content-section .practice-row-text {
+    max-width: var(--prose-width);
+    margin: 0;
+    color: var(--color-on-surface);
+}
+
+@media (width >= 640px) {
+    .practice-row {
+        flex-direction: row;
+        align-items: baseline;
+        gap: var(--space-lg);
+    }
+
+    .content-section .practice-row-label {
+        flex: 0 0 14rem;
+    }
+}
+
 @media (width <= 700px) {
     .landing-page {
         padding: 32px 0;

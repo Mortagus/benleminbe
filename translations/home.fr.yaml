@@ -16,6 +16,7 @@ actions:
     download_cv: "Télécharger mon CV"
 
 help:
+    index: "01 // Contextes"
     title: "Les contextes dans lesquels j'apporte mon expérience"
     card_1:
         title: "Conception d'outils métier"
@@ -37,14 +38,21 @@ help:
         text: "Connexion d'applications à des **données, APIs et services externes**."
 
 concrete:
+    index: "02 // Pratique"
     title: "Compétences mises en pratique"
-    item_1: "**Comprendre un existant complexe** : analyser le code, les données et les règles métier avant de le faire évoluer."
-    item_2: "**Diagnostiquer et résoudre des problèmes** : identifier leur origine et apporter des corrections adaptées au contexte."
-    item_3: "**Concevoir des évolutions maintenables** : développer de nouvelles fonctionnalités en tenant compte de l'architecture et des besoins métier."
-    item_4: "**Fiabiliser les changements** : utiliser les tests, la revue de code et une progression par étapes pour limiter les risques."
-    item_5: "**Collaborer et transmettre** : clarifier les besoins, partager les connaissances et faciliter le travail au sein d'une équipe."
+    label_1: "Analyse"
+    label_2: "Diagnostic"
+    label_3: "Architecture"
+    label_4: "Fiabilité"
+    label_5: "Transmission"
+    item_1: "Comprendre un existant complexe : analyser le code, les données et les règles métier avant de le faire évoluer."
+    item_2: "Diagnostiquer et résoudre des problèmes : identifier leur origine et apporter des corrections adaptées au contexte."
+    item_3: "Concevoir des évolutions maintenables : développer de nouvelles fonctionnalités en tenant compte de l'architecture et des besoins métier."
+    item_4: "Fiabiliser les changements : utiliser les tests, la revue de code et une progression par étapes pour limiter les risques."
+    item_5: "Collaborer et transmettre : clarifier les besoins, partager les connaissances et faciliter le travail au sein d'une équipe."
 
 projects:
+    index: "03 // Projets"
     title: "Quelques projets représentatifs"
     delcampe:
         tag: "Marketplace / Symfony"

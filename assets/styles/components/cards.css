@@ -7,7 +7,6 @@
 }
 
 .landing-page .stat-card,
-.landing-page .content-section-highlight,
 .landing-page .contact-section {
     padding: var(--space-lg);
     border: 1px solid var(--color-outline);

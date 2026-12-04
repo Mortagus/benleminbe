@@ -16,6 +16,7 @@ actions:
     download_cv: "Download my resume"
 
 help:
+    index: "01 // Contexts"
     title: "Where my experience can make a difference"
     card_1:
         title: "Business application development"
@@ -37,14 +38,21 @@ help:
         text: "Connecting applications to **data, APIs and external services**."
 
 concrete:
+    index: "02 // Practice"
     title: "Skills in practice"
-    item_1: "**Understanding complex existing systems**: analyzing code, data and business rules before making changes."
-    item_2: "**Diagnosing and solving problems**: identifying root causes and implementing fixes suited to the context."
-    item_3: "**Designing maintainable enhancements**: developing new features with the existing architecture and business needs in mind."
-    item_4: "**Making changes more reliable**: using tests, code reviews and an incremental approach to reduce risks."
-    item_5: "**Collaborating and sharing knowledge**: clarifying requirements, sharing expertise and helping teams work effectively together."
+    label_1: "Analysis"
+    label_2: "Diagnosis"
+    label_3: "Architecture"
+    label_4: "Reliability"
+    label_5: "Knowledge sharing"
+    item_1: "Understanding complex existing systems: analyzing code, data and business rules before making changes."
+    item_2: "Diagnosing and solving problems: identifying root causes and implementing fixes suited to the context."
+    item_3: "Designing maintainable enhancements: developing new features with the existing architecture and business needs in mind."
+    item_4: "Making changes more reliable: using tests, code reviews and an incremental approach to reduce risks."
+    item_5: "Collaborating and sharing knowledge: clarifying requirements, sharing expertise and helping teams work effectively together."
 
 projects:
+    index: "03 // Projects"
     title: "A selection of representative projects"
     delcampe:
         tag: "Marketplace / Symfony"

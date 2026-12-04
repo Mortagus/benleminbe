@@ -4,7 +4,7 @@ title: Apply the Stitch design system to the site CSS foundation and Pro pages
 status: In Progress
 assignee: []
 created_date: '2026-12-04 14:58'
-updated_date: '2026-12-04 15:20'
+updated_date: '2026-12-04 20:38'
 labels: []
 dependencies: []
 ordinal: 25000
@@ -23,8 +23,8 @@ Integrate docs/benjamin_lemin_design_system.md (Stitch) into the CSS while keepi
 - [x] #3 Base, layout and components follow the design system (1px borders, restrained radii, no heavy shadows, blueprint grid, reduced motion)
 - [x] #4 Pro pages harmonized on the new tokens
 - [x] #5 make check passes
-- [ ] #6 Home 'concrete' section rebuilt from the Stitch mockup (docs/homepage_creative_developer.html, lines 198-237): panel of 5 rows with mono labels, FR and EN
-- [ ] #7 All home sections numbered with a mono eyebrow (01 //, 02 //, 03 //...) above the existing h2
+- [x] #6 Home 'concrete' section rebuilt from the Stitch mockup (docs/homepage_creative_developer.html, lines 198-237): panel of 5 rows with mono labels, FR and EN
+- [x] #7 All home sections numbered with a mono eyebrow (01 //, 02 //, 03 //...) above the existing h2
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -53,4 +53,6 @@ Pending before phase 2: Benj to confirm a local commit of phase 1 (design system
 Done: tokens.css rewritten (DS tokens + legacy aliases, single :root), self-hosted fonts in assets/fonts (OFL licenses), base/fonts.css imported by app.css and private.css, base/layout/components and Pro pages moved to tokens (radii 6/8/12, 1px borders, no card shadows, no hover lifts, mono eyebrows/tags, tabular dates, DS type scale, 1280px container). Contrast fix on DnD buttons using --accent as background. Verified: make check OK, headless Chrome screenshots light/dark/mobile in .playwright-mcp/design-system/. Next: Benj visual review, then commit. Open follow-ups: keyword highlights very present in dark mode (orange), section indices '01 //' need template changes, Lab/Games/Private only inherit tokens.
 
 Checkpoint 2026-12-04: phase 1 done and verified, NOT committed yet. Phase 2 (home concrete section) analysed and approved, not started. Next action: commit phase 1 once Benj confirms, then step 1 of the plan.
+
+Phase 1 committed locally (bb87ee1). Phase 2 done: concrete section rebuilt as a practice panel (5 rows, mono label NN // LABEL, FR/EN labels in home.*.yaml, bold prefixes removed), numbered mono eyebrows on help (01), concrete (02, with [05] counter) and projects (03). Summary and contact stay unnumbered, as in the Stitch mockup. .landing-page .content-section-highlight removed from cards.css; .feature-list untouched. Verified: make check OK, screenshots home-practice-{light,dark,mobile-light}.png in .playwright-mcp/design-system/. Not committed yet.
 <!-- SECTION:NOTES:END -->

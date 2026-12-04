@@ -19,6 +19,7 @@ index:
         title: "Parcourir le parcours par grands contextes"
         lead: "Chaque bloc rassemble les projets qui relèvent d’un même type de problème ou d’un même environnement produit. Le listing reste exhaustif: aucun projet n’est retiré."
         nav_title: "Aller directement à un contexte"
+        toc_toggle: "Contextes"
 
     contexts:
         research_data:

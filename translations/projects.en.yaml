@@ -19,6 +19,7 @@ index:
         title: "Browse the journey by major context"
         lead: "Each block gathers projects that belong to the same type of problem or product environment. The listing stays exhaustive: no project has been removed."
         nav_title: "Jump to a context"
+        toc_toggle: "Contexts"
 
     contexts:
         research_data:

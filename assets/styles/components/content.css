@@ -200,7 +200,7 @@
 
 .content-section,
 .experience-detail-section {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: calc(var(--site-header-height) + 1.75rem);
 }
 
 /* Table of contents as a sticky side column (wide screens only).
@@ -253,7 +253,7 @@
 @media (width < 72rem) {
     .content-toc-toggle {
         position: fixed;
-        inset-block-start: 5rem;
+        inset-block-start: calc(var(--site-header-height) + 0.75rem);
         inset-inline-end: 0;
         z-index: 17;
         display: inline-grid;
@@ -284,8 +284,10 @@
         background: currentcolor;
     }
 
+    /* The top and bottom bars are offset pseudo-elements: reserve their room. */
     .content-toc-toggle__icon {
         position: relative;
+        margin-block: 5px;
     }
 
     .content-toc-toggle__icon::before,
@@ -313,7 +315,7 @@
     }
 
     .content-toc {
-        inset-block-start: 5rem;
+        inset-block-start: calc(var(--site-header-height) + 0.75rem);
         inset-inline: auto 0.75rem;
         width: min(20rem, calc(100vw - 3.75rem));
         max-height: calc(100vh - 7rem);

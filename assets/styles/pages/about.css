@@ -47,26 +47,9 @@
     margin-top: 1rem;
 }
 
-.about-page .feature-list {
-    max-width: var(--prose-width);
-    margin-block: 0;
-    padding-inline-start: 1.2rem;
-    line-height: 1.7;
-}
-
-.about-page .feature-list li + li {
-    margin-top: 0.75rem;
-}
-
-.about-page .feature-list a {
-    color: var(--accent-text);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.about-page .feature-list a:hover,
-.about-page .feature-list a:focus-visible {
-    text-decoration: underline;
+/* Closing links: buttons start level with the section heading */
+.about-page .content-section .buttons {
+    margin-top: 0;
 }
 
 /* Wide screens: heading in a narrow left column, text on the right,

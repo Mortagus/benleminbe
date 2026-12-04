@@ -74,23 +74,19 @@
         <section class="content-section" aria-labelledby="about-links">
             <h2 id="about-links">{{ 'about.sections.links.title'|trans }}</h2>
 
-            <ul class="feature-list">
-                <li>
-                    <a href="{{ path('app_projects_index', { _locale: app.request.locale }) }}">
-                        {{ 'about.links.projects'|trans }}
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ path('app_experiences_index', { _locale: app.request.locale }) }}">
-                        {{ 'about.links.experiences'|trans }}
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ path('app_contact', { _locale: app.request.locale }) }}">
-                        {{ 'about.links.contact'|trans }}
-                    </a>
-                </li>
-            </ul>
+            <div class="buttons">
+                <a href="{{ path('app_contact', { _locale: app.request.locale }) }}" class="button">
+                    {{ 'about.links.contact'|trans }}
+                </a>
+
+                <a href="{{ path('app_projects_index', { _locale: app.request.locale }) }}" class="button button-secondary">
+                    {{ 'about.links.projects'|trans }}
+                </a>
+
+                <a href="{{ path('app_experiences_index', { _locale: app.request.locale }) }}" class="button button-secondary">
+                    {{ 'about.links.experiences'|trans }}
+                </a>
+            </div>
         </section>
     </main>
 {% endblock %}

@@ -24,7 +24,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 0.6rem;
-    color: var(--text);
+    color: var(--accent-text-contrast);
     font: inherit;
 }
 
@@ -67,6 +67,7 @@
 .dnd-initiative-page .dnd-secondary-button {
     background: var(--bg-soft);
     border-color: var(--border);
+    color: var(--text);
 }
 
 .dnd-initiative-page .dnd-secondary-button--danger {

@@ -8,29 +8,35 @@
 
 .theme-switcher__options {
     display: inline-flex;
-    gap: 4px;
-    padding: 4px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--card);
-    box-shadow: 0 8px 24px var(--shadow);
+    gap: var(--space-xs);
+    padding: 3px;
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius);
+    background: var(--color-surface-container);
 }
 
 .theme-switcher__options button {
     border: 0;
-    border-radius: 999px;
-    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
     background: transparent;
-    color: var(--muted);
+    color: var(--color-on-surface-variant);
     font: inherit;
-    font-size: 0.85rem;
+    font-size: var(--text-body-sm);
     cursor: pointer;
+    transition:
+        background-color var(--duration-state) var(--ease-state),
+        color var(--duration-state) var(--ease-state);
+}
+
+.theme-switcher__options button:hover {
+    color: var(--color-on-surface);
 }
 
 .theme-switcher__options button[aria-pressed="true"] {
-    background: var(--accent);
-    color: #10202a;
-    font-weight: 700;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 600;
 }
 
 .theme-switcher__icon {
@@ -44,11 +50,10 @@
         height: 40px;
         justify-content: center;
         align-items: center;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        background: var(--card);
-        color: var(--accent-text);
-        box-shadow: 0 8px 24px var(--shadow);
+        border: 1px solid var(--color-outline);
+        border-radius: var(--radius);
+        background: var(--color-surface-container);
+        color: var(--color-primary);
         font-size: 1.3rem;
         cursor: pointer;
     }
@@ -58,6 +63,7 @@
         top: calc(100% + 8px);
         right: 0;
         display: none;
+        box-shadow: var(--shadow-overlay);
     }
 
     .theme-switcher.is-open .theme-switcher__options {

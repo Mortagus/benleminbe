@@ -18,7 +18,8 @@ Le site est aussi pensé comme un ensemble d'univers fonctionnels clairement sé
 - Symfony Asset Mapper et Importmap
 - JavaScript sans framework front-end
 - p5.js (version 1.x, importée via Importmap) pour les simulations du Lab uniquement
-- CSS découpé par bases, composants, layouts, pages et modules
+- CSS découpé par bases, composants, layouts, pages et modules, piloté par les tokens du [design system](benjamin_lemin_design_system.md) (`assets/styles/base/tokens.css`)
+- Polices auto-hébergées (Space Grotesk, IBM Plex Sans, JetBrains Mono, licence OFL) dans `assets/fonts/`, sans appel à un service externe
 - Composer pour PHP
 - npm pour les outils front-end
 - Stylelint, Prettier et Vitest pour les vérifications front-end

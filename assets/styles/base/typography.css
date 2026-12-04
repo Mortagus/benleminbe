@@ -1,3 +1,31 @@
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+h1 {
+    letter-spacing: var(--tracking-display-lg);
+}
+
+h2 {
+    letter-spacing: var(--tracking-headline-lg);
+}
+
 a {
     color: inherit;
+}
+
+code,
+kbd,
+samp,
+pre {
+    font-family: var(--font-mono);
+}
+
+time {
+    font-variant-numeric: tabular-nums;
 }

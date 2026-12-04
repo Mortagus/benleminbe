@@ -7,13 +7,13 @@
 
 .external-links a,
 .text-link {
-    color: var(--accent-text);
-    font-weight: 700;
+    color: var(--color-primary);
+    font-weight: 600;
     text-decoration: none;
 }
 
 .external-links--secondary a {
-    color: var(--accent-text);
+    color: var(--color-primary);
     font-size: 0.9rem;
     text-decoration: none;
 }
@@ -21,6 +21,7 @@
 .external-links a:hover,
 .text-link:hover {
     text-decoration: underline;
+    text-underline-offset: 0.18em;
 }
 
 .external-links--featured {
@@ -33,39 +34,33 @@
 .external-link-card {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: var(--space-md);
     min-width: 220px;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--link-card-border);
-    border-radius: 12px;
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
+    padding: var(--space-md) 1.25rem;
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-container);
     text-decoration: none;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+    transition: border-color var(--duration-state) var(--ease-state);
 }
 
 .external-link-card:hover {
-    background: var(--link-card-hover-bg);
-    border-color: var(--link-card-hover-border);
-    transform: translateY(-2px);
+    border-color: var(--color-primary);
 }
 
 .external-link-card__label {
     display: block;
-    color: var(--text);
+    color: var(--color-on-surface);
+    font-family: var(--font-display);
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .external-link-card__description {
     display: block;
     margin-top: 0.25rem;
-    color: var(--muted);
-    font-size: 0.85rem;
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-body-sm);
 }
 
 .external-links--secondary a:hover {
@@ -78,8 +73,7 @@
     display: inline-block;
     flex-shrink: 0;
 
-    background-color: var(--accent-hover);
-    opacity: 0.85;
+    background-color: var(--color-primary);
 
     mask-position: center;
     mask-size: contain;

@@ -26,6 +26,7 @@ La règle generale est simple:
 - [Travaux terminés](termines/archive-index.md) : archives des audits, plans et notes clotures.
 - [Lab](lab/lab-index.md) : documentation des outils experimentaux.
 - [Games](games/games-index.md) : documentation de l'univers public des petits jeux.
+- [Design system](benjamin_lemin_design_system.md) : palette clair/sombre, typographie, espacements, rayons et mouvement ; implémenté dans `assets/styles/base/tokens.css`.
 - [Contexte assistant](assistant-context.md) : lecture minimale a fournir a Codex.
 
 ## Organisation
@@ -40,6 +41,7 @@ docs/
 ├── site-universes-and-navigation.md
 ├── deployment-and-verification.md
 ├── content-workflow.md
+├── benjamin_lemin_design_system.md
 ├── assistant-context.md
 ├── games/
 ├── lab/

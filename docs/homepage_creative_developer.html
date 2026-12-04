@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="fr" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benjamin Lemin — Creative Developer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            canvas: { DEFAULT: '#f2e3c6', dark: '#0D1117' },
+            panel: { DEFAULT: '#ffffff', dark: '#151B23' },
+            panel2: { DEFAULT: '#f8f1e4', dark: '#1C2430' },
+            ink: { DEFAULT: '#2b2b2b', dark: '#E6EDF3' },
+            muted: { DEFAULT: '#5b6472', dark: '#8B949E' },
+            gridline: { DEFAULT: '#e0cda9', dark: '#2A3441' },
+            signal: { DEFAULT: '#2b6f94', dark: '#FF6B3D' },
+            cyan: { DEFAULT: '#2b6f94', dark: '#38BDF8' },
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .blueprint-bg {
+      background-image: linear-gradient(to right, rgba(139, 148, 158, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(139, 148, 158, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-canvas dark:bg-canvas-dark text-ink dark:text-ink-dark font-sans antialiased blueprint-bg transition-colors duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Technical Utility Header -->
+  <header class="sticky top-0 z-30 bg-canvas/90 dark:bg-canvas-dark/90 backdrop-blur-sm border-b border-gridline dark:border-gridline-dark">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 font-mono text-xs">
+        <span class="w-2.5 h-2.5 rounded-sm bg-signal dark:bg-signal-dark inline-block" aria-hidden="true"></span>
+        <span class="font-medium tracking-tight text-sm font-display">BENJAMIN.LEMIN</span>
+        <span class="hidden sm:inline text-muted dark:text-muted-dark">[BE // PHP · SYMFONY · DRUPAL]</span>
+      </div>
+
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-6 font-mono text-xs text-muted dark:text-muted-dark">
+        <a href="#help" class="hover:text-signal dark:hover:text-signal-dark transition-colors">01.CONTEXTES</a>
+        <a href="#concrete" class="hover:text-signal dark:hover:text-signal-dark transition-colors">02.PRATIQUE</a>
+        <a href="#projects" class="hover:text-signal dark:hover:text-signal-dark transition-colors">03.PROJETS</a>
+        <a href="#contact" class="hover:text-signal dark:hover:text-signal-dark transition-colors">04.CONTACT</a>
+      </nav>
+
+      <div class="flex items-center gap-2 font-mono text-xs">
+        <div class="inline-flex rounded-md overflow-hidden border border-gridline dark:border-gridline-dark bg-panel dark:bg-panel-dark">
+          <button type="button" onclick="setLang(&#39;fr&#39;)" id="btn-fr" class="px-2.5 py-1 bg-ink text-canvas dark:bg-ink-dark dark:text-canvas-dark">FR</button>
+          <button type="button" onclick="setLang(&#39;en&#39;)" id="btn-en" class="px-2.5 py-1 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark">EN</button>
+        </div>
+        <button type="button" onclick="toggleTheme()" id="theme-btn" class="px-2.5 py-1 rounded-md border border-gridline dark:border-gridline-dark bg-panel dark:bg-panel-dark hover:border-signal dark:hover:border-signal-dark transition-colors">
+          Light
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-5 md:px-8 py-10 md:py-14 space-y-12">
+
+    <!-- Hero + Live Interactive Lab Split -->
+    <section aria-labelledby="hero-title" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-7 bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-7 md:p-10 flex flex-col justify-between gap-7">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md border border-gridline dark:border-gridline-dark bg-panel2 dark:bg-panel2-dark text-signal dark:text-signal-dark" data-i18n="hero_eyebrow">
+              À l&#39;écoute d&#39;opportunités professionnelles salariées
+            </span>
+          </div>
+
+          <h1 id="hero-title" class="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-balance" data-i18n="hero_title">
+            Comprendre. Structurer. Construire pour durer.
+          </h1>
+
+          <p class="font-mono text-xs uppercase tracking-wider text-cyan dark:text-cyan-dark" data-i18n="hero_subtitle">
+            Développeur web expérimenté PHP, Symfony, Drupal
+          </p>
+
+          <p class="text-base text-muted dark:text-muted-dark max-w-prose leading-relaxed text-pretty" data-i18n="hero_intro">
+            Je conçois, reprends et fais évoluer des applications web sur mesure, avec une spécialisation backend et une expérience full-stack.
+          </p>
+          <p class="text-sm text-ink/85 dark:text-ink-dark/85 max-w-prose leading-relaxed text-pretty" data-i18n="hero_details">
+            15+ ans d&#39;expérience sur des applications métier, des reprises d&#39;existant et des plateformes en production.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-gridline dark:border-gridline-dark">
+          <a href="#contact" class="px-4 py-2.5 rounded-lg bg-signal dark:bg-signal-dark text-white dark:text-canvas-dark font-semibold font-mono text-xs uppercase tracking-wider hover:opacity-90 transition-opacity" data-i18n="act_contact">
+            Me contacter
+          </a>
+          <a href="#cv" class="px-4 py-2.5 rounded-lg border border-gridline dark:border-gridline-dark font-mono text-xs uppercase tracking-wider hover:border-ink dark:hover:border-ink-dark transition-colors" data-i18n="act_cv">
+            Télécharger mon CV
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Interactive Lab: Playable Cellular Automaton -->
+      <div class="lg:col-span-5 bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span class="text-ink dark:text-ink-dark font-medium" data-i18n="lab_widget_title">LABO // AUTOMATE_CELLULAIRE</span>
+          <span class="text-muted dark:text-muted-dark tabular-nums">GEN: <span id="gen-count">0</span></span>
+        </div>
+
+        <div class="relative rounded-lg border border-gridline dark:border-gridline-dark bg-canvas dark:bg-canvas-dark overflow-hidden flex items-center justify-center">
+          <canvas id="life-canvas" width="380" height="220" class="w-full h-56 block cursor-crosshair" aria-label="Grille interactive automate cellulaire"></canvas>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleLife()" id="life-toggle" class="px-3 py-1.5 rounded-md bg-panel2 dark:bg-panel2-dark border border-gridline dark:border-gridline-dark hover:border-signal dark:hover:border-signal-dark transition-colors">Pause</button>
+            <button type="button" onclick="stepLife()" class="px-3 py-1.5 rounded-md border border-gridline dark:border-gridline-dark hover:border-ink dark:hover:border-ink-dark transition-colors">Step</button>
+            <button type="button" onclick="seedLife()" class="px-3 py-1.5 rounded-md border border-gridline dark:border-gridline-dark hover:border-ink dark:hover:border-ink-dark transition-colors">Reset</button>
+          </div>
+          <span class="text-muted dark:text-muted-dark" data-i18n="lab_hint">Cliquer sur la grille</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Telemetry Bar (4 items from summary) -->
+    <section aria-labelledby="summary-title" class="space-y-3">
+      <h2 id="summary-title" class="font-mono text-xs uppercase tracking-widest text-muted dark:text-muted-dark" data-i18n="sum_title">Expérience en bref</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-1.5">
+          <p class="font-display text-2xl font-semibold text-signal dark:text-signal-dark tabular-nums" data-i18n="sum_exp_val">15+</p>
+          <p class="text-xs leading-relaxed text-muted dark:text-muted-dark" data-i18n="sum_exp_lbl">années d&#39;expérience sur des applications web et systèmes métiers</p>
+        </div>
+        <div class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-1.5">
+          <p class="font-display text-2xl font-semibold text-ink dark:text-ink-dark" data-i18n="sum_stack_val">Sur mesure</p>
+          <p class="text-xs leading-relaxed text-muted dark:text-muted-dark" data-i18n="sum_stack_lbl">création, reprise et évolution d&#39;outils adaptés aux besoins réels</p>
+        </div>
+        <div class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-1.5">
+          <p class="font-display text-2xl font-semibold text-ink dark:text-ink-dark" data-i18n="sum_prod_val">Production</p>
+          <p class="text-xs leading-relaxed text-muted dark:text-muted-dark" data-i18n="sum_prod_lbl">interventions sur des plateformes utilisées au quotidien, avec contraintes de stabilité</p>
+        </div>
+        <div class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-1.5">
+          <p class="font-display text-2xl font-semibold text-ink dark:text-ink-dark" data-i18n="sum_team_val">Équipes</p>
+          <p class="text-xs leading-relaxed text-muted dark:text-muted-dark" data-i18n="sum_team_lbl">intégration dans des équipes produit, métier et techniques</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help Section: 6 Contexts Matrix -->
+    <section id="help" aria-labelledby="help-title" class="space-y-4">
+      <div class="flex items-center justify-between font-mono text-xs">
+        <h2 id="help-title" class="uppercase tracking-widest text-ink dark:text-ink-dark" data-i18n="help_title">01 // Les contextes dans lesquels j&#39;apporte mon expérience</h2>
+        <span class="text-muted dark:text-muted-dark tabular-nums">[06]</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-2">
+          <span class="font-mono text-xs text-cyan dark:text-cyan-dark">CTX-01</span>
+          <h3 class="font-display text-lg font-semibold" data-i18n="h1_title">Conception d&#39;outils métier</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="h1_text">Création d&#39;applications adaptées aux processus et contraintes réels.</p>
+        </article>
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-2">
+          <span class="font-mono text-xs text-cyan dark:text-cyan-dark">CTX-02</span>
+          <h3 class="font-display text-lg font-semibold" data-i18n="h2_title">Évolution d&#39;applications</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="h2_text">Ajout de fonctionnalités, corrections et évolution d&#39;outils devenus difficiles à maintenir.</p>
+        </article>
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-2">
+          <span class="font-mono text-xs text-cyan dark:text-cyan-dark">CTX-03</span>
+          <h3 class="font-display text-lg font-semibold" data-i18n="h3_title">Reprise de projets existants</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="h3_text">Reconstruction de la connaissance lorsque le contexte s&#39;est dispersé.</p>
+        </article>
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-2">
+          <span class="font-mono text-xs text-cyan dark:text-cyan-dark">CTX-04</span>
+          <h3 class="font-display text-lg font-semibold" data-i18n="h4_title">Domaines métier complexes</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="h4_text">Compréhension rapide des règles, contraintes et risques.</p>
+        </article>
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-2">
+          <span class="font-mono text-xs text-cyan dark:text-cyan-dark">CTX-05</span>
+          <h3 class="font-display text-lg font-semibold" data-i18n="h5_title">Travail en équipe</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="h5_text">Collaboration avec des équipes produit, métier et techniques comme développeur expérimenté.</p>
+        </article>
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-5 space-y-2">
+          <span class="font-mono text-xs text-cyan dark:text-cyan-dark">CTX-06</span>
+          <h3 class="font-display text-lg font-semibold" data-i18n="h6_title">Intégration de systèmes</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="h6_text">Connexion d&#39;applications à des données, APIs et services externes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Concrete Section: Structured Protocol Reader for Dense Text -->
+    <section id="concrete" aria-labelledby="concrete-title" class="space-y-4">
+      <div class="flex items-center justify-between font-mono text-xs">
+        <h2 id="concrete-title" class="uppercase tracking-widest text-ink dark:text-ink-dark" data-i18n="conc_title">02 // Compétences mises en pratique</h2>
+        <span class="text-muted dark:text-muted-dark tabular-nums">[05]</span>
+      </div>
+
+      <div class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl overflow-hidden divide-y divide-gridline dark:divide-gridline-dark">
+        <div class="p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 items-baseline">
+          <span class="font-mono text-xs text-signal dark:text-signal-dark shrink-0">01 // ANALYSE</span>
+          <p class="text-sm leading-relaxed text-ink/90 dark:text-ink-dark/90 max-w-prose" data-i18n="conc_1">
+            Comprendre un existant complexe : analyser le code, les données et les règles métier avant de le faire évoluer.
+          </p>
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 items-baseline">
+          <span class="font-mono text-xs text-signal dark:text-signal-dark shrink-0">02 // DIAGNOSTIC</span>
+          <p class="text-sm leading-relaxed text-ink/90 dark:text-ink-dark/90 max-w-prose" data-i18n="conc_2">
+            Diagnostiquer et résoudre des problèmes : identifier leur origine et apporter des corrections adaptées au contexte.
+          </p>
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 items-baseline">
+          <span class="font-mono text-xs text-signal dark:text-signal-dark shrink-0">03 // ARCHITECTURE</span>
+          <p class="text-sm leading-relaxed text-ink/90 dark:text-ink-dark/90 max-w-prose" data-i18n="conc_3">
+            Concevoir des évolutions maintenables : développer de nouvelles fonctionnalités en tenant compte de l&#39;architecture et des besoins métier.
+          </p>
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 items-baseline">
+          <span class="font-mono text-xs text-signal dark:text-signal-dark shrink-0">04 // FIABILITÉ</span>
+          <p class="text-sm leading-relaxed text-ink/90 dark:text-ink-dark/90 max-w-prose" data-i18n="conc_4">
+            Fiabiliser les changements : utiliser les tests, la revue de code et une progression par étapes pour limiter les risques.
+          </p>
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 items-baseline">
+          <span class="font-mono text-xs text-signal dark:text-signal-dark shrink-0">05 // TRANSMISSION</span>
+          <p class="text-sm leading-relaxed text-ink/90 dark:text-ink-dark/90 max-w-prose" data-i18n="conc_5">
+            Collaborer et transmettre : clarifier les besoins, partager les connaissances et faciliter le travail au sein d&#39;une équipe.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section: Delcampe, Stanhome, Rossel - MoveIT -->
+    <section id="projects" aria-labelledby="projects-title" class="space-y-4">
+      <div class="flex items-center justify-between font-mono text-xs">
+        <h2 id="projects-title" class="uppercase tracking-widest text-ink dark:text-ink-dark" data-i18n="proj_title">03 // Quelques projets représentatifs</h2>
+        <span class="text-muted dark:text-muted-dark tabular-nums">[03]</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-signal dark:hover:border-signal-dark transition-colors">
+          <div class="space-y-3">
+            <span class="font-mono text-xs text-cyan dark:text-cyan-dark">Marketplace / Symfony</span>
+            <h3 class="font-display text-xl font-semibold">Delcampe</h3>
+            <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="p_delcampe">
+              Intervention sur une marketplace internationale en production, dédiée aux collectionneurs. Maintenance, évolution fonctionnelle et contribution à la qualité d&#39;une large application Symfony avec code review et tests automatisés.
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-signal dark:hover:border-signal-dark transition-colors">
+          <div class="space-y-3">
+            <span class="font-mono text-xs text-cyan dark:text-cyan-dark">E-commerce / Drupal</span>
+            <h3 class="font-display text-xl font-semibold">Stanhome</h3>
+            <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="p_stanhome">
+              Contribution à l&#39;évolution d&#39;une plateforme e-commerce Drupal Commerce. Travail sur le catalogue et les intégrations (ElasticSearch, Salesforce, Google Maps API) dans un contexte métier existant.
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-signal dark:hover:border-signal-dark transition-colors">
+          <div class="space-y-3">
+            <span class="font-mono text-xs text-cyan dark:text-cyan-dark">SSO / Microservices</span>
+            <h3 class="font-display text-xl font-semibold">Rossel - MoveIT</h3>
+            <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="p_moveit">
+              Participation au développement de microservices Go pour une plateforme d&#39;authentification SSO utilisée par plusieurs marques médias du groupe Rossel.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Panel -->
+    <section id="contact" aria-labelledby="contact-title" class="bg-panel dark:bg-panel-dark border border-gridline dark:border-gridline-dark rounded-xl p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-prose">
+        <h2 id="contact-title" class="font-display text-2xl font-semibold" data-i18n="contact_title">
+          Vous souhaitez échanger sur une opportunité professionnelle ?
+        </h2>
+        <p class="text-sm text-muted dark:text-muted-dark leading-relaxed" data-i18n="contact_text">
+          Contactez-moi pour parler de votre équipe, de vos applications ou d&#39;un poste où mon expérience pourrait être utile.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="mailto:contact@benjaminlemin.be" class="px-4 py-2.5 rounded-lg bg-signal dark:bg-signal-dark text-white dark:text-canvas-dark font-semibold font-mono text-xs uppercase tracking-wider hover:opacity-90 transition-opacity" data-i18n="act_email">
+          Me contacter par email
+        </a>
+        <a href="#cv" class="px-4 py-2.5 rounded-lg border border-gridline dark:border-gridline-dark font-mono text-xs uppercase tracking-wider hover:border-ink dark:hover:border-ink-dark transition-colors" data-i18n="act_cv">
+          Télécharger mon CV
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-gridline dark:border-gridline-dark mt-12">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-6 flex flex-col sm:flex-row justify-between gap-3 font-mono text-xs text-muted dark:text-muted-dark">
+      <span>BENJAMIN LEMIN // BELGIQUE</span>
+      <span>PHP · SYMFONY · DRUPAL · FR / EN</span>
+    </div>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('life-canvas');
+    const ctx = canvas.getContext('2d');
+    const cols = 38, rows = 22, cell = 10;
+    let grid = Array.from({ length: rows }, () => Array(cols).fill(0));
+    let running = true, gen = 0;
+
+    function seedLife() {
+      gen = 0;
+      document.getElementById('gen-count').textContent = gen;
+      grid = Array.from({ length: rows }, () => Array.from({ length: cols }, () => Math.random() > 0.72 ? 1 : 0));
+      drawLife();
+    }
+
+    function drawLife() {
+      const isDark = document.documentElement.classList.contains('dark');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (grid[r][c]) {
+            ctx.fillStyle = isDark ? '#FF6B3D' : '#2b6f94';
+            ctx.fillRect(c * cell + 1, r * cell + 1, cell - 2, cell - 2);
+          } else {
+            ctx.fillStyle = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(43,43,43,0.07)';
+            ctx.fillRect(c * cell + 4, r * cell + 4, 2, 2);
+          }
+        }
+      }
+    }
+
+    function stepLife() {
+      const next = Array.from({ length: rows }, () => Array(cols).fill(0));
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          let n = 0;
+          for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+              if (dr === 0 && dc === 0) continue;
+              n += grid[(r + dr + rows) % rows][(c + dc + cols) % cols];
+            }
+          }
+          next[r][c] = grid[r][c] ? (n === 2 || n === 3 ? 1 : 0) : (n === 3 ? 1 : 0);
+        }
+      }
+      grid = next;
+      gen++;
+      document.getElementById('gen-count').textContent = gen;
+      drawLife();
+    }
+
+    function toggleLife() {
+      running = !running;
+      document.getElementById('life-toggle').textContent = running ? 'Pause' : 'Play';
+    }
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const c = Math.floor(((e.clientX - rect.left) / rect.width) * cols);
+      const r = Math.floor(((e.clientY - rect.top) / rect.height) * rows);
+      if (r >= 0 && r < rows && c >= 0 && c < cols) {
+        grid[r][c] = grid[r][c] ? 0 : 1;
+        drawLife();
+      }
+    });
+
+    seedLife();
+    setInterval(() => { if (running) stepLife(); }, 260);
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-btn').textContent = isDark ? 'Light' : 'Dark';
+      drawLife();
+    }
+
+    const i18n = {
+      fr: {
+        hero_eyebrow: "À l'écoute d'opportunités professionnelles salariées",
+        hero_title: 'Comprendre. Structurer. Construire pour durer.',
+        hero_subtitle: 'Développeur web expérimenté PHP, Symfony, Drupal',
+        hero_intro: 'Je conçois, reprends et fais évoluer des applications web sur mesure, avec une spécialisation backend et une expérience full-stack.',
+        hero_details: "15+ ans d'expérience sur des applications métier, des reprises d'existant et des plateformes en production.",
+        act_contact: 'Me contacter', act_email: 'Me contacter par email', act_cv: 'Télécharger mon CV',
+        lab_widget_title: 'LABO // AUTOMATE_CELLULAIRE', lab_hint: 'Cliquer sur la grille',
+        sum_title: 'Expérience en bref',
+        sum_exp_val: '15+', sum_exp_lbl: "années d'expérience sur des applications web et systèmes métiers",
+        sum_stack_val: 'Sur mesure', sum_stack_lbl: "création, reprise et évolution d'outils adaptés aux besoins réels",
+        sum_prod_val: 'Production', sum_prod_lbl: 'interventions sur des plateformes utilisées au quotidien, avec contraintes de stabilité',
+        sum_team_val: 'Équipes', sum_team_lbl: 'intégration dans des équipes produit, métier et techniques',
+        help_title: "01 // Les contextes dans lesquels j'apporte mon expérience",
+        h1_title: "Conception d'outils métier", h1_text: "Création d'applications adaptées aux processus et contraintes réels.",
+        h2_title: "Évolution d'applications", h2_text: 'Ajout de fonctionnalités, corrections et évolution d’outils devenus difficiles à maintenir.',
+        h3_title: 'Reprise de projets existants', h3_text: "Reconstruction de la connaissance lorsque le contexte s'est dispersé.",
+        h4_title: 'Domaines métier complexes', h4_text: 'Compréhension rapide des règles, contraintes et risques.',
+        h5_title: 'Travail en équipe', h5_text: 'Collaboration avec des équipes produit, métier et techniques comme développeur expérimenté.',
+        h6_title: 'Intégration de systèmes', h6_text: 'Connexion d’applications à des données, APIs et services externes.',
+        conc_title: '02 // Compétences mises en pratique',
+        conc_1: "Comprendre un existant complexe : analyser le code, les données et les règles métier avant de le faire évoluer.",
+        conc_2: 'Diagnostiquer et résoudre des problèmes : identifier leur origine et apporter des corrections adaptées au contexte.',
+        conc_3: "Concevoir des évolutions maintenables : développer de nouvelles fonctionnalités en tenant compte de l'architecture et des besoins métier.",
+        conc_4: 'Fiabiliser les changements : utiliser les tests, la revue de code et une progression par étapes pour limiter les risques.',
+        conc_5: "Collaborer et transmettre : clarifier les besoins, partager les connaissances et faciliter le travail au sein d'une équipe.",
+        proj_title: '03 // Quelques projets représentatifs',
+        p_delcampe: "Intervention sur une marketplace internationale en production, dédiée aux collectionneurs. Maintenance, évolution fonctionnelle et contribution à la qualité d'une large application Symfony avec code review et tests automatisés.",
+        p_stanhome: "Contribution à l'évolution d'une plateforme e-commerce Drupal Commerce. Travail sur le catalogue et les intégrations (ElasticSearch, Salesforce, Google Maps API) dans un contexte métier existant.",
+        p_moveit: "Participation au développement de microservices Go pour une plateforme d'authentification SSO utilisée par plusieurs marques médias du groupe Rossel.",
+        contact_title: 'Vous souhaitez échanger sur une opportunité professionnelle ?',
+        contact_text: "Contactez-moi pour parler de votre équipe, de vos applications ou d'un poste où mon expérience pourrait être utile."
+      },
+      en: {
+        hero_eyebrow: 'Open to permanent engineering opportunities',
+        hero_title: 'Understand. Structure. Build to last.',
+        hero_subtitle: 'Experienced PHP, Symfony & Drupal Web Developer',
+        hero_intro: 'I design, take over, and evolve custom web applications, specializing in backend engineering with full-stack experience.',
+        hero_details: '15+ years of experience on business applications, legacy handovers, and production platforms.',
+        act_contact: 'Get in touch', act_email: 'Contact by email', act_cv: 'Download my CV',
+        lab_widget_title: 'LIVE LAB // CELLULAR_AUTOMATON', lab_hint: 'Click grid to toggle',
+        sum_title: 'Experience at a glance',
+        sum_exp_val: '15+', sum_exp_lbl: 'years of experience on web applications and business systems',
+        sum_stack_val: 'Custom-built', sum_stack_lbl: 'creating, taking over, and evolving tools tailored to real needs',
+        sum_prod_val: 'Production', sum_prod_lbl: 'hands-on work on daily-use platforms with strict stability requirements',
+        sum_team_val: 'Teams', sum_team_lbl: 'integrating into product, business, and engineering teams',
+        help_title: '01 // Where I bring the most value',
+        h1_title: 'Business Tool Design', h1_text: 'Building applications adapted to real-world processes and constraints.',
+        h2_title: 'Application Evolution', h2_text: 'Adding features, fixing issues, and evolving tools that became hard to maintain.',
+        h3_title: 'Legacy Project Handover', h3_text: 'Rebuilding system knowledge when context has scattered over time.',
+        h4_title: 'Complex Business Domains', h4_text: 'Rapidly grasping domain rules, constraints, and operational risks.',
+        h5_title: 'Team Collaboration', h5_text: 'Working alongside product, business, and tech teams as a senior developer.',
+        h6_title: 'System Integration', h6_text: 'Connecting applications to external data sources, APIs, and third-party services.',
+        conc_title: '02 // Skills in practice',
+        conc_1: 'Understand complex existing systems: analyze code, data, and business rules before changing them.',
+        conc_2: 'Diagnose and solve issues: trace root causes and deliver context-aware fixes.',
+        conc_3: 'Design maintainable evolutions: build new features aligned with architecture and business needs.',
+        conc_4: 'De-risk delivery: rely on automated tests, code reviews, and incremental steps.',
+        conc_5: 'Collaborate and share knowledge: clarify requirements and support team-wide velocity.',
+        proj_title: '03 // Representative projects',
+        p_delcampe: 'Worked on an international production marketplace for collectors. Maintenance, feature delivery, and quality improvements on a large Symfony application with code reviews and automated testing.',
+        p_stanhome: 'Contributed to a Drupal Commerce e-commerce platform, working on catalog features and integrations (ElasticSearch, Salesforce, Google Maps API) within an existing business domain.',
+        p_moveit: 'Participated in developing Go microservices for an SSO authentication platform used across several Rossel media brands.',
+        contact_title: 'Interested in discussing a professional opportunity?',
+        contact_text: 'Reach out to talk about your team, your applications, or a role where my experience could help.'
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      const active = 'px-2.5 py-1 bg-ink text-canvas dark:bg-ink-dark dark:text-canvas-dark';
+      const idle = 'px-2.5 py-1 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark';
+      document.getElementById('btn-fr').className = lang === 'fr' ? active : idle;
+      document.getElementById('btn-en').className = lang === 'en' ? active : idle;
+    }
+  </script>
+
+
+</body></html>

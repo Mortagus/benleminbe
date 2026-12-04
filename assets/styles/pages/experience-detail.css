@@ -16,8 +16,9 @@
 .experience-detail-page .experience-detail-hero__eyebrow {
     margin-block: 0 0.5rem;
     color: var(--accent-text);
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -26,8 +27,8 @@
     max-width: 700px;
     margin-block: 0 0.75rem;
     color: var(--text);
-    font-size: clamp(2.25rem, 7vw, 4rem);
-    line-height: 1;
+    font-size: var(--text-display-lg);
+    line-height: var(--leading-display-lg);
 }
 
 .experience-detail-page .experience-detail-hero__lead {
@@ -42,8 +43,8 @@
     margin-block: 2rem 0;
     padding: 1rem;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
+    border-left: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
     background: var(--link-card-bg);
     box-shadow: var(--link-card-shadow);
     list-style: none;
@@ -71,8 +72,8 @@
     margin-top: 3rem;
     padding: 1.5rem;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
+    border-left: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
     background: var(--link-card-bg);
 }
 
@@ -128,11 +129,13 @@
     margin-bottom: 0;
     padding: 0.4rem 0.75rem;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--bg-soft);
     color: var(--text);
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label-md);
 }
 
 .experience-detail-page .experience-detail-section li:last-child,
@@ -165,16 +168,15 @@
     min-height: 2.5rem;
     padding: 0.65rem 1rem;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--link-card-bg);
     color: var(--text);
     font-weight: 600;
     text-decoration: none;
     transition:
-        background-color 160ms ease,
-        border-color 160ms ease,
-        color 160ms ease,
-        transform 160ms ease;
+        background-color var(--duration-state) var(--ease-state),
+        border-color var(--duration-state) var(--ease-state),
+        color var(--duration-state) var(--ease-state);
 }
 
 .experience-detail-page .experience-detail-navigation__link:hover,
@@ -182,11 +184,10 @@
     border-color: var(--accent-hover);
     background: var(--link-card-hover-bg);
     color: var(--text);
-    transform: translateY(-1px);
 }
 
 .experience-detail-page .experience-detail-navigation__link:focus-visible {
-    outline: 3px solid rgb(90 180 190 / 35%);
+    outline: var(--focus-ring);
     outline-offset: 3px;
 }
 
@@ -215,16 +216,14 @@
     gap: 0.4rem;
     padding: 1rem 1.1rem;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
+    border-left: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
     background: var(--link-card-bg);
     color: inherit;
     text-decoration: none;
     transition:
-        transform 160ms ease,
-        border-color 160ms ease,
-        background-color 160ms ease,
-        box-shadow 160ms ease;
+        border-color var(--duration-state) var(--ease-state),
+        background-color var(--duration-state) var(--ease-state);
 }
 
 .experience-detail-page .experience-associated-project-card:hover,
@@ -233,11 +232,10 @@
     background: var(--link-card-hover-bg);
     box-shadow: var(--link-card-shadow);
     color: inherit;
-    transform: translateY(-2px);
 }
 
 .experience-detail-page .experience-associated-project-card:focus-visible {
-    outline: 3px solid rgb(90 180 190 / 35%);
+    outline: var(--focus-ring);
     outline-offset: 3px;
 }
 
@@ -263,7 +261,7 @@
 
 .experience-detail-page .experience-associated-project-card__link::after {
     content: "→";
-    transition: transform 160ms ease;
+    transition: transform var(--duration-state) var(--ease-state);
 }
 
 .experience-detail-page .experience-associated-project-card:hover .experience-associated-project-card__link::after,

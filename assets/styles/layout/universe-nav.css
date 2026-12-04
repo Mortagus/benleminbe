@@ -1,9 +1,11 @@
 .universe-nav {
-    width: min(1120px, calc(100% - 2rem));
+    width: min(100% - 2 * var(--container-padding), var(--container-width));
     margin: 0.75rem auto 0;
-    color: var(--muted);
-    font-size: 0.78rem;
-    letter-spacing: 0.02em;
+    color: var(--color-on-surface-variant);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label-md);
 }
 
 .universe-nav__inner {
@@ -18,31 +20,26 @@
 }
 
 .universe-nav__link {
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     color: inherit;
     text-decoration: none;
     transition:
-        background-color 160ms ease,
-        color 160ms ease,
-        opacity 160ms ease;
+        background-color var(--duration-state) var(--ease-state),
+        color var(--duration-state) var(--ease-state);
 }
 
 .universe-nav__link:hover,
 .universe-nav__link:focus-visible {
-    color: var(--text);
-    background: color-mix(in srgb, currentcolor 8%, transparent);
+    color: var(--color-on-surface);
 }
 
 .universe-nav__link.is-active {
-    color: var(--text);
-    background: color-mix(in srgb, currentcolor 10%, transparent);
+    color: var(--color-primary);
 }
 
 @media (width <= 760px) {
     .universe-nav {
-        width: min(100% - 1rem, 1120px);
         margin-top: 0.6rem;
-        font-size: 0.74rem;
     }
 
     .universe-nav__inner {

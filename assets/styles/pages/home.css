@@ -1,14 +1,15 @@
 .project-tag {
-    margin-bottom: 12px;
+    margin-bottom: var(--space-md);
     color: var(--accent-text);
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .landing-page {
-    width: min(1120px, calc(100% - 48px));
+    width: min(100% - 2 * var(--container-padding), var(--container-width));
     margin: 0 auto;
     padding: 56px 0;
     display: flex;
@@ -27,8 +28,8 @@
 
 .hero-section h1 {
     margin-bottom: 12px;
-    font-size: clamp(2.3rem, 5vw, 4.4rem);
-    line-height: 1.08;
+    font-size: var(--text-display-lg);
+    line-height: var(--leading-display-lg);
 }
 
 .hero-section h2 {
@@ -36,6 +37,7 @@
     color: var(--accent-text);
     font-size: clamp(1.3rem, 3vw, 2rem);
     font-weight: 600;
+    line-height: 1.25;
 }
 
 .hero-intro {
@@ -57,13 +59,14 @@
 
 .contact-section h2 {
     margin-bottom: 24px;
-    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-size: var(--text-headline-lg);
+    line-height: var(--leading-headline-lg);
 }
 
 .contact-section h3 {
     margin-bottom: 10px;
     font-size: 1.15rem;
-    transition: color 0.18s ease;
+    transition: color var(--duration-state) var(--ease-state);
 }
 
 .cards-grid,
@@ -88,7 +91,6 @@
 
 @media (width <= 700px) {
     .landing-page {
-        width: min(100% - 32px, 1120px);
         padding: 32px 0;
         gap: 40px;
     }
@@ -126,10 +128,8 @@
     background: var(--link-card-bg);
     border-color: var(--link-card-border);
     transition:
-        transform 0.18s ease,
-        box-shadow 0.18s ease,
-        background-color 0.18s ease,
-        border-color 0.18s ease;
+        background-color var(--duration-state) var(--ease-state),
+        border-color var(--duration-state) var(--ease-state);
 }
 
 .landing-page .project-card::after {
@@ -157,18 +157,17 @@
     background: var(--bg-soft);
 
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
 
     transition:
-        transform 0.18s ease,
-        background-color 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease;
+        transform var(--duration-state) var(--ease-state),
+        background-color var(--duration-state) var(--ease-state),
+        border-color var(--duration-state) var(--ease-state),
+        color var(--duration-state) var(--ease-state);
 }
 
 .landing-page .project-card-link:hover .project-card,
 .landing-page .project-card-link:focus-visible .project-card {
-    transform: translateY(-4px);
     background: var(--link-card-hover-bg);
     border-color: var(--link-card-hover-border);
     box-shadow: var(--link-card-shadow);
@@ -179,7 +178,7 @@
     transform: translateX(3px);
     background: var(--accent);
     border-color: var(--accent);
-    color: #10202a;
+    color: var(--color-on-primary);
 }
 
 .landing-page .project-card-link:hover h3,
@@ -190,5 +189,5 @@
 .landing-page .project-card-link:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 4px;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
 }

@@ -1,79 +1,157 @@
+/*
+ * Design tokens.
+ * Source: docs/benjamin_lemin_design_system.md (Stitch design system).
+ *
+ * :root holds every token: typography, spacing, layout, radii, motion,
+ * light theme colors, derived colors and legacy aliases. The dark theme only
+ * overrides the --color-* palette (through [data-theme="dark"] or the system
+ * preference); derived tokens and aliases follow automatically.
+ *
+ * Legacy aliases (--bg, --card, --accent...) keep existing modules (lab,
+ * games, private) on the new palette without rewriting them.
+ */
+
 :root {
+    /* Typography */
+    --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
+
+    --text-display-lg: clamp(2rem, 1.2rem + 3.4vw, 3rem);
+    --leading-display-lg: 1.125;
+    --tracking-display-lg: -0.047rem;
+    --text-headline-lg: 1.75rem;
+    --leading-headline-lg: 1.215;
+    --tracking-headline-lg: -0.016rem;
+    --text-headline-md: 1.25rem;
+    --leading-headline-md: 1.4;
+    --text-body-lg: 1.125rem;
+    --leading-body-lg: 1.556;
+    --text-body-md: 0.9375rem;
+    --leading-body-md: 1.6;
+    --text-body-sm: 0.8125rem;
+    --leading-body-sm: 1.54;
+    --text-label-md: 0.75rem;
+    --leading-label-md: 1.333;
+    --tracking-label-md: 0.031rem;
+
+    /* Spacing (4px / 8px rhythm) */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-section: 48px;
+    --page-margin: 24px;
+
+    /* Layout */
+    --container-width: 1280px;
+    --container-padding: 20px;
+    --prose-width: 65ch;
+    --grid-size: 32px;
+
+    /* Shapes */
+    --radius-sm: 6px;
+    --radius: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    /* Motion */
+    --duration-state: 150ms;
+    --ease-state: ease-out;
+    --duration-enter: 200ms;
+    --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Colors: light theme (default) */
     color-scheme: light;
 
-    --bg: #f2e3c6;
-    --bg-soft: #f8f1e4;
-    --card: #fff;
-    --text: #2b2b2b;
-    --muted: #6b7280;
-    --muted-on-soft: #5b6472;
-    --accent: #7db9de;
-    --accent-hover: #5aa3c7;
-    --accent-text: #2b6f94;
-    --accent-text-contrast: #fff;
-    --accent-soft: #e6c79c;
-    --border: #e0cda9;
-    --shadow: rgb(80 60 30 / 12%);
-    --tag-bg: var(--card);
-    --tag-border: var(--border);
+    --color-primary: #2b6f94;
+    --color-on-primary: #fff;
+    --color-secondary: #7db9de;
+    --color-on-secondary: #10202a;
+    --color-surface: #f2e3c6;
+    --color-surface-container-low: #f8f1e4;
+    --color-surface-container: #fff;
+    --color-on-surface: #2b2b2b;
+    --color-on-surface-variant: #5b6472;
+    --color-outline: #e0cda9;
+    --color-grid-line: rgb(43 111 148 / 6%);
+    --color-overlay-shadow: rgb(80 60 30 / 12%);
 
-    --link-card-bg: var(--card);
-    --link-card-border: var(--border);
-    --link-card-shadow: 0 8px 24px var(--shadow);
-    --link-card-hover-bg: var(--bg-soft);
-    --link-card-hover-border: var(--accent-hover);
+    /* Derived colors: computed from the palette, valid for both themes */
+    --color-primary-hover: color-mix(in srgb, var(--color-primary) 82%, var(--color-on-surface));
+    --color-primary-subtle: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    --color-outline-strong: color-mix(in srgb, var(--color-outline) 55%, var(--color-on-surface-variant));
+    --focus-ring: 2px solid var(--color-primary);
+    --focus-ring-offset: 3px;
+
+    /* Floating elements only (menus, popovers): the design system avoids shadows on cards */
+    --shadow-overlay: 0 12px 32px var(--color-overlay-shadow);
+
+    /* Legacy aliases: prefer the --color-* tokens in new code */
+    --bg: var(--color-surface);
+    --bg-soft: var(--color-surface-container-low);
+    --card: var(--color-surface-container);
+    --text: var(--color-on-surface);
+    --muted: var(--color-on-surface-variant);
+    --muted-on-soft: var(--color-on-surface-variant);
+    --accent: var(--color-primary);
+    --accent-hover: var(--color-primary-hover);
+    --accent-text: var(--color-primary);
+    --accent-text-contrast: var(--color-on-primary);
+    --accent-soft: var(--color-primary-subtle);
+    --border: var(--color-outline);
+    --shadow: var(--color-overlay-shadow);
+    --tag-bg: var(--color-surface-container-low);
+    --tag-border: var(--color-outline);
+    --link-card-bg: var(--color-surface-container);
+    --link-card-border: var(--color-outline);
+    --link-card-shadow: none;
+    --link-card-hover-bg: var(--color-surface-container);
+    --link-card-hover-border: var(--color-primary);
 }
 
+@media (width >= 768px) {
+    :root {
+        --container-padding: 32px;
+    }
+}
+
+/* Dark theme: explicit choice */
 :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --bg: #181613;
-    --bg-soft: #211d18;
-    --card: #2a241c;
-    --text: #f1e7d5;
-    --muted: #c4b6a2;
-    --muted-on-soft: #c4b6a2;
-    --accent: #6fb7df;
-    --accent-hover: #8fd0f3;
-    --accent-text: #8fd0f3;
-    --accent-text-contrast: #10202a;
-    --accent-soft: #3a2f22;
-    --border: #6a5438;
-    --shadow: rgb(0 0 0 / 32%);
-    --tag-bg: #332a20;
-    --tag-border: #5a4733;
-
-    --link-card-bg: #2a241c;
-    --link-card-border: #44382a;
-    --link-card-shadow: 0 10px 28px rgb(0 0 0 / 28%);
-    --link-card-hover-bg: #2e271d;
-    --link-card-hover-border: rgb(143 208 243 / 45%);
+    --color-primary: #ff6b3d;
+    --color-on-primary: #0d1117;
+    --color-secondary: #38bdf8;
+    --color-on-secondary: #0d1117;
+    --color-surface: #0d1117;
+    --color-surface-container-low: #151b23;
+    --color-surface-container: #1c2430;
+    --color-on-surface: #e6edf3;
+    --color-on-surface-variant: #8b949e;
+    --color-outline: #2a3441;
+    --color-grid-line: rgb(56 189 248 / 5%);
+    --color-overlay-shadow: rgb(0 0 0 / 40%);
 }
 
+/* Dark theme: system preference when no explicit choice is stored */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"], [data-theme="dark"]) {
         color-scheme: dark;
 
-        --bg: #181613;
-        --bg-soft: #211d18;
-        --card: #2a241c;
-        --text: #f1e7d5;
-        --muted: #c4b6a2;
-        --muted-on-soft: #c4b6a2;
-        --accent: #6fb7df;
-        --accent-hover: #8fd0f3;
-        --accent-text: #8fd0f3;
-        --accent-text-contrast: #10202a;
-        --accent-soft: #3a2f22;
-        --border: #6a5438;
-        --shadow: rgb(0 0 0 / 32%);
-        --tag-bg: #332a20;
-        --tag-border: #5a4733;
-
-        --link-card-bg: #2a241c;
-        --link-card-border: #44382a;
-        --link-card-shadow: 0 10px 28px rgb(0 0 0 / 28%);
-        --link-card-hover-bg: #2e271d;
-        --link-card-hover-border: rgb(143 208 243 / 45%);
+        --color-primary: #ff6b3d;
+        --color-on-primary: #0d1117;
+        --color-secondary: #38bdf8;
+        --color-on-secondary: #0d1117;
+        --color-surface: #0d1117;
+        --color-surface-container-low: #151b23;
+        --color-surface-container: #1c2430;
+        --color-on-surface: #e6edf3;
+        --color-on-surface-variant: #8b949e;
+        --color-outline: #2a3441;
+        --color-grid-line: rgb(56 189 248 / 5%);
+        --color-overlay-shadow: rgb(0 0 0 / 40%);
     }
 }

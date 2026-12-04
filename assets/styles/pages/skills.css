@@ -3,7 +3,7 @@
 ========================= */
 
 .skills-page {
-    width: min(100% - 2rem, 72rem);
+    width: min(100% - 2 * var(--container-padding), var(--container-width));
     margin-inline: auto;
     padding-block: 4rem 5rem;
     display: grid;
@@ -19,15 +19,15 @@
 .skills-page .skills-hero h1 {
     margin-block: 0 1rem;
     color: var(--text);
-    font-size: clamp(2.25rem, 6vw, 4rem);
-    line-height: 1;
+    font-size: var(--text-display-lg);
+    line-height: var(--leading-display-lg);
 }
 
 .skills-page .skills-hero__intro {
     max-width: 46rem;
     margin-inline: auto;
     color: var(--muted);
-    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-size: var(--text-body-lg);
     line-height: 1.75;
 }
 
@@ -44,8 +44,8 @@
     gap: 0.35rem;
     padding: 1rem 1.05rem;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 18px;
+    border-left: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
     background: var(--link-card-bg);
     box-shadow: var(--link-card-shadow);
 }
@@ -75,8 +75,8 @@
 .skills-page .skills-panel__intro h2 {
     margin: 0;
     color: var(--text);
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    line-height: 1.15;
+    font-size: var(--text-headline-lg);
+    line-height: var(--leading-headline-lg);
 }
 
 .skills-page .skills-panel__intro p,
@@ -112,10 +112,9 @@
     gap: 0.5rem;
     padding: 1rem 1.05rem;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 16px;
+    border-left: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
     background: var(--bg-soft);
-    box-shadow: 0 10px 24px var(--shadow);
 }
 
 .skills-page .skills-highlight-grid h3,
@@ -183,15 +182,17 @@
     white-space: nowrap;
     padding: 0.35rem 0.7rem;
     border: 1px solid var(--tag-border);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--tag-bg);
     color: var(--text);
-    font-size: 0.95rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
     line-height: 1.1;
 }
 
 .skills-page .tag-list--large li {
-    font-size: 1rem;
+    font-size: 0.875rem;
 }
 
 .skills-page .skills-summary p {
@@ -212,7 +213,6 @@
 
 @media (width <= 700px) {
     .skills-page {
-        width: min(100% - 1rem, 72rem);
         padding-block: 2rem 3rem;
     }
 

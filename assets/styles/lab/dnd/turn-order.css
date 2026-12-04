@@ -68,6 +68,7 @@
 .dnd-initiative-page .turn-order-combat-button--primary {
     background: var(--accent);
     border-color: var(--accent);
+    color: var(--accent-text-contrast);
 }
 
 .dnd-initiative-page .turn-order-combat-button--danger {

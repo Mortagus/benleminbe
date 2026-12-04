@@ -3,29 +3,125 @@
 ========================= */
 
 .project-detail-page {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2rem;
-    line-height: 1.6;
+    width: min(100% - 2 * var(--container-padding), var(--container-width));
+    margin-inline: auto;
+    padding-block: 3rem 5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3rem;
+}
+
+/* Wide screens: reading column on the left, sticky table of contents on the right */
+@media (width >= 72rem) {
+    .project-detail-page {
+        grid-template-columns: minmax(0, 1fr) 14rem;
+        column-gap: 4rem;
+    }
+
+    .project-detail-page > * {
+        grid-column: 1;
+    }
+
+    .project-detail-page > .content-toc--column {
+        grid-column: 2;
+        grid-row: 1 / span 30;
+        align-self: start;
+    }
 }
 
 /* =========================
-   HERO
+   CONTENT SECTIONS
 ========================= */
 
-.project-detail-page .page-hero {
-    margin-bottom: 4rem;
+.project-detail-page .content-section h2 {
+    margin-block: 0 1.25rem;
 }
 
-.project-detail-page .page-hero .eyebrow {
+.project-detail-page .content-section p {
+    max-width: var(--prose-width);
+    margin-block: 0 1rem;
+    color: var(--color-on-surface);
+    line-height: 1.75;
+}
+
+.project-detail-page .content-section p:last-child {
+    margin-bottom: 0;
+}
+
+.project-detail-page .content-section p + .numbered-rows {
+    margin-top: var(--space-lg);
+}
+
+/* Closing highlight (e.g. personal learnings): a single plain card */
+.project-detail-page .highlight-section {
+    padding: var(--space-lg);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-container);
+}
+
+/* Subsections (e.g. technical challenges) */
+.project-detail-page .project-subsection + .project-subsection {
+    margin-top: var(--space-xl);
+}
+
+.project-detail-page .project-subsection h3 {
     margin-block: 0 0.75rem;
-    color: var(--accent-text);
+}
+
+/* =========================
+   GROUPS (technologies, team structure)
+========================= */
+
+.project-detail-page .project-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.project-detail-page .project-group {
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+}
+
+.project-detail-page .project-group__title {
+    margin: 0;
+    color: var(--color-on-surface-variant);
     font-family: var(--font-mono);
     font-size: var(--text-label-md);
     font-weight: 500;
+    line-height: var(--leading-label-md);
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
+
+/* 1px gap on an outline-colored background draws the row separators */
+.project-detail-page .project-group__items {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    background: var(--color-outline);
+    list-style: none;
+}
+
+.project-detail-page .project-group__items li {
+    padding-block: var(--space-sm);
+    background: var(--color-surface-container);
+    color: var(--color-on-surface);
+    line-height: 1.5;
+}
+
+@media (width <= 1000px) {
+    .project-detail-page .project-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================
+   HERO AND KEY FACTS
+========================= */
 
 .project-detail-page .page-hero h1 {
     margin-block: 0 1rem;
@@ -35,144 +131,38 @@
 }
 
 .project-detail-page .page-hero .lead {
-    font-size: 1.2rem;
-    max-width: 600px;
-    color: var(--text);
+    max-width: var(--prose-width);
+    margin-block: 0;
+    color: var(--muted);
+    font-size: var(--text-body-lg);
+    line-height: 1.6;
 }
 
-/* =========================
-   META BLOCK
-========================= */
-
 .project-detail-page .meta-list {
-    margin-top: 1.5rem;
-    padding: 1rem;
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--color-primary);
+    margin: 2rem 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-outline);
     border-radius: var(--radius-md);
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
+    background: var(--color-surface-container);
     list-style: none;
 }
 
 .project-detail-page .meta-list li {
     display: grid;
-    grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
-    gap: 0.35rem 1rem;
-    align-items: start;
-    margin: 0;
-    padding-block: 0.55rem;
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.55;
-}
-
-.project-detail-page .meta-list li strong {
-    color: var(--text);
-    font-weight: 700;
-}
-
-.project-detail-page .page-hero .meta-list {
-    margin-top: 2rem;
-}
-
-/* =========================
-   CONTENT SECTIONS
-========================= */
-
-.project-detail-page .content-section {
-    margin-top: 3.5rem;
-}
-
-.project-detail-page .content-section h2 {
-    margin-bottom: 1.2rem;
-}
-
-.project-detail-page .content-section p {
-    max-width: 650px;
-    color: var(--text);
-    opacity: 0.9;
-}
-
-.project-detail-page .content-section ul {
-    max-width: 650px;
-}
-
-.project-detail-page .content-section li {
-    margin-bottom: 0.5rem;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: baseline;
+    padding: var(--space-md) var(--space-lg);
+    color: var(--color-on-surface);
 }
 
 .project-detail-page .meta-list li + li {
-    border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    border-top: 1px solid var(--color-outline);
 }
 
-@media (width < 48rem) {
-    .project-detail-page .meta-list {
-        padding: 0.9rem 1rem;
-    }
-
-    .project-detail-page .meta-list li {
-        grid-template-columns: 1fr;
-        gap: 0.2rem;
-        padding-block: 0.75rem;
-        font-size: 0.9rem;
-        line-height: 1.55;
-    }
-
-    .project-detail-page .meta-list li strong {
-        display: block;
-        font-size: 0.78rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-    }
-}
-
-/* =========================
-   TECH GRID
-========================= */
-
-.project-detail-page .tech-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 2rem;
-}
-
-.project-detail-page .tech-grid > div {
-    padding-top: 0.75rem;
-    border-top: 2px solid var(--accent);
-}
-
-.project-detail-page .tech-grid h3 {
-    margin-bottom: 0.75rem;
-}
-
-/* =========================
-   HIGHLIGHT SECTION
-========================= */
-
-.project-detail-page .highlight-section {
-    margin-top: 4rem;
-    padding: 1.5rem;
-    background: var(--link-card-bg);
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--color-primary);
-    border-radius: var(--radius-md);
-}
-
-.project-detail-page .project-associated-experience {
-    margin-top: -1.5rem;
-    margin-bottom: 3.5rem;
-    padding: 1.5rem;
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--color-primary);
-    border-radius: var(--radius-md);
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
-}
-
-.project-detail-page .project-associated-experience__eyebrow {
-    margin-block: 0 0.5rem;
-    color: var(--accent-text);
+.project-detail-page .meta-list strong {
+    color: var(--color-on-surface-variant);
     font-family: var(--font-mono);
     font-size: var(--text-label-md);
     font-weight: 500;
@@ -180,12 +170,23 @@
     text-transform: uppercase;
 }
 
+/* =========================
+   ASSOCIATED EXPERIENCE
+========================= */
+
+.project-detail-page .project-associated-experience .eyebrow {
+    margin-block: 0 0.5rem;
+    color: var(--color-on-surface-variant);
+}
+
 .project-detail-page .project-associated-experience h2 {
     margin-block: 0 0.5rem;
     color: var(--text);
+    font-size: var(--text-headline-md);
+    line-height: var(--leading-headline-md);
 }
 
-.project-detail-page .project-associated-experience p {
+.project-detail-page .project-associated-experience p:not(.eyebrow) {
     margin-block: 0 1rem;
     color: var(--muted);
 }
@@ -218,7 +219,6 @@
     flex-wrap: wrap;
     gap: 0.75rem;
     align-items: center;
-    margin-top: 3rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--color-outline);
 }
@@ -268,10 +268,18 @@
     margin-left: 0.4rem;
 }
 
-/* =========================
-   FOOTER SPACING
-========================= */
+@media (width < 48rem) {
+    .project-detail-page {
+        padding-block: 2rem 3rem;
+        row-gap: 2.5rem;
+    }
 
-footer {
-    margin-top: 4rem;
+    .project-detail-page .meta-list li {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    .project-detail-page .project-groups {
+        grid-template-columns: 1fr;
+    }
 }

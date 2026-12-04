@@ -29,10 +29,8 @@
         </section>
 
         {% if associatedExperience is not null %}
-            <section class="project-associated-experience">
-                <p class="project-associated-experience__eyebrow">
-                    {{ 'project.associated_experience.eyebrow'|trans({}, 'projects') }}
-                </p>
+            <section class="card project-associated-experience">
+                <p class="eyebrow">{{ 'project.associated_experience.eyebrow'|trans({}, 'projects') }}</p>
 
                 <h2>{{ associatedExperience.company }}</h2>
 
@@ -59,7 +57,7 @@
                 <span class="content-toc-toggle__label">{{ 'project.toc_title'|trans({}, 'projects') }}</span>
             </button>
 
-            <nav id="project-toc" class="content-toc" data-content-toc aria-labelledby="project-toc-title">
+            <nav id="project-toc" class="content-toc content-toc--column" data-content-toc aria-labelledby="project-toc-title">
                 <h2 id="project-toc-title">{{ 'project.toc_title'|trans({}, 'projects') }}</h2>
 
                 <ol>
@@ -82,36 +80,36 @@
                     {% endif %}
 
                     {% if section.flow is defined %}
-                        <div class="project-flow">
+                        <ol class="numbered-rows">
                             {% for step in section.flow %}
-                                <div class="project-flow-step">{{ step|highlight_keywords }}</div>
+                                <li><span>{{ step|highlight_keywords }}</span></li>
                             {% endfor %}
-                        </div>
+                        </ol>
                     {% endif %}
 
                     {% if section.list is defined %}
-                        <ul>
+                        <ol class="numbered-rows">
                             {% for item in section.list %}
-                                <li>{{ item|highlight_keywords }}</li>
+                                <li><span>{{ item|highlight_keywords }}</span></li>
                             {% endfor %}
-                        </ul>
+                        </ol>
                     {% endif %}
 
                     {% if section.labeled_list is defined %}
-                        <ul>
+                        <ol class="numbered-rows">
                             {% for item in section.labeled_list %}
                                 <li>
-                                    <strong>{{ item.label }}</strong> {{ item.text|highlight_keywords }}
+                                    <span><strong>{{ item.label }}</strong> {{ item.text|highlight_keywords }}</span>
                                 </li>
                             {% endfor %}
-                        </ul>
+                        </ol>
                     {% endif %}
 
                     {% if section.groups is defined %}
-                        <div class="tech-grid">
+                        <div class="project-groups">
                             {% for group in section.groups %}
-                                <div>
-                                    <h3>{{ group.title }}</h3>
+                                <div class="card project-group">
+                                    <h3 class="project-group__title">{{ group.title }}</h3>
 
                                     {% if group.paragraphs is defined %}
                                         {% for paragraph in group.paragraphs %}
@@ -120,7 +118,7 @@
                                     {% endif %}
 
                                     {% if group.items is defined %}
-                                        <ul>
+                                        <ul class="project-group__items">
                                             {% for item in group.items %}
                                                 <li>{{ item|highlight_keywords }}</li>
                                             {% endfor %}
@@ -143,11 +141,11 @@
                                 {% endif %}
 
                                 {% if subsection.list is defined %}
-                                    <ul>
+                                    <ol class="numbered-rows">
                                         {% for item in subsection.list %}
-                                            <li>{{ item|highlight_keywords }}</li>
+                                            <li><span>{{ item|highlight_keywords }}</span></li>
                                         {% endfor %}
-                                    </ul>
+                                    </ol>
                                 {% endif %}
                             </div>
                         {% endfor %}

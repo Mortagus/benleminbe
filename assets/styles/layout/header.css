@@ -69,7 +69,32 @@
     gap: 1.25rem;
 }
 
-@media (width <= 760px) {
+/* Tablet: the one-line header needs ~1055px in French, so the nav moves to its own row.
+   Below ~615px the French nav no longer fits on one row: burger menu (640px keeps a margin). */
+@media (640px <= width < 1100px) {
+    .site-header__inner {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+    }
+
+    .site-header__brand {
+        flex-shrink: 0;
+    }
+
+    .site-header__actions {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .site-header__nav {
+        order: 3;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (width < 640px) {
     .site-header__inner {
         gap: 0.65rem;
     }

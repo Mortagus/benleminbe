@@ -1,11 +1,11 @@
 ---
 id: TASK-14
 title: Align the Lab and Games pages with the Stitch design system
-status: In Progress
+status: Done
 assignee:
   - claude
 created_date: '2026-12-04 22:35'
-updated_date: '2026-12-05 10:18'
+updated_date: '2026-12-05 10:47'
 labels: []
 dependencies: []
 references:
@@ -38,13 +38,13 @@ Interactive areas (DnD tracker panels, simulation canvases and controls, Simon b
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every Lab and Games page uses the single plain card style of the Pro pages, with no nested cards and no primary-colored left accent border
-- [ ] #2 Lab and Games page sections are open (mono eyebrow and h2 on the page background) and page headers are left-aligned like the Pro pages
-- [ ] #3 No bullet list remains on Lab and Games pages, or each remaining one is explicitly kept by Benj
-- [ ] #4 The DnD tracker, the 2D and 3D boids simulations and Simon still work after the change (checked in the browser)
+- [x] #1 Every Lab and Games page uses the single plain card style of the Pro pages, with no nested cards and no primary-colored left accent border
+- [x] #2 Lab and Games page sections are open (mono eyebrow and h2 on the page background) and page headers are left-aligned like the Pro pages
+- [x] #3 No bullet list remains on Lab and Games pages, or each remaining one is explicitly kept by Benj
+- [x] #4 The DnD tracker, the 2D and 3D boids simulations and Simon still work after the change (checked in the browser)
 - [x] #5 The first page changed is validated visually by Benj before the other pages
-- [ ] #6 Light, dark and mobile screenshots of each Lab and Games page are reviewed in .playwright-mcp/
-- [ ] #7 make check passes
+- [x] #6 Light, dark and mobile screenshots of each Lab and Games page are reviewed in .playwright-mcp/
+- [x] #7 make check passes
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -81,4 +81,34 @@ Steps 2 and 3 done: simulations index (8915ed9) and Games index (12ef1b4) use th
 Step 4 done (a76d677): boids rules use .numbered-rows (Benj's choice) in an open section; simulation card is a plain .card.lab-simulation; legacy Lab layout CSS fully removed (.lab-initiative-page kept for DnD).
 
 Step 5 (Simon) implemented, not committed yet, waiting for Benj's visual check because it introduces new choices: each <details> panel is a single plain card (summary as header, divider, content), the duplicated eyebrow/title inside the audio and instructions panels are removed (the summary already shows them), keyboard rows are divided rows instead of nested bordered boxes, rules use .numbered-rows flattened inside the panel, board section is open (no .card). Dead CSS removed (.simon-audio, .simon-audio__header, .simon-hero__audio). Behavior checked through a CDP script (scratchpad cdp.mjs): start -> phase preparation, key capture top-left A -> W, no console error.
+
+Simon validated by Benj and committed (f8264f3). Benj notes the Simon interface will be redone later (out of scope).
+
+Step 6 (DnD tracker) implemented, not committed, waiting for Benj's visual check: page header with Lab eyebrow + display h1 + lead, page uses the site container (was max 1575px), monster/player rows become divided rows, combat controls and keyboard help become flat soft blocks (no border, shadow or accent), keyboard help list without bullets. Width fixes: .lab-initiative-page and .dnd-layout use minmax(0, 1fr) columns, the two panels stack below 1260px, player row min widths reduced (name 8.5rem -> 5.5rem, HP 8rem -> 7rem). Before the change the whole page already overflowed horizontally (scrollWidth 1337px at every width); now no overflow from 390 to 1440px. Behavior checked via CDP scenario (scratchpad dnd-scenario.js): 2 monsters created, 2 players filled, validation errors shown when fields are missing, turn order generated (2 tiles), next actor works, keyboard help toggles, no console error. Open question for Benj: turn order tiles keep their side-colored left border (party/ally = primary, hostile = red, neutral = green).
+
+DnD tracker validated by Benj and committed (55d38bd). Benj confirmed the side-colored left border of turn order tiles is kept: it carries game information (party/ally, hostile, neutral), it is not decoration.
+
+Final verification: DOM audit via CDP on /lab, /lab/simulations, both boids pages, /lab/dnd-initiative, /fr/games, /fr/games/simon, /en/games (all details opened): no visible bullet list, no left border >= 2px outside the turn order tiles, no box shadow outside the Simon device and modals, h1 at 32px like the Pro pages. Nested-card heuristic only flags the 2D boids canvas frame and the dashed DnD empty-state placeholder, which are not cards. Boids 2D and 3D: Pause -> Resume label, slider updates its output, Reset re-seeds the flock (keeps settings, by design), no console error. make check passed on every commit.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Aligned every Lab and Games page with the Stitch design system and the Pro page layout from TASK-8.
+
+Commits (one per page, after Benj validated the Lab index):
+- c461c47 Lab index: Pro-style page header, key facts as plain stat cards, open "tools" section, plain cards with `.tag-list` chips.
+- 8915ed9 Simulations index: same pattern.
+- 12ef1b4 Games index: same pattern (`games/page.css` rewritten, scoped like the per-page Pro CSS).
+- a76d677 2D and 3D boids: canvas and controls in one plain card, rules moved to an open section as `.numbered-rows` (Benj's choice); the whole legacy Lab layout CSS removed.
+- f8264f3 Simon: open board section, each `<details>` panel is one plain card, duplicated panel titles removed, keyboard map as divided rows, rules as numbered rows, h1 now uses the display font; dead CSS removed.
+- 55d38bd DnD tracker: site container and Lab page header, monster/player rows as divided rows, flat combat and keyboard help blocks, keyboard help without bullets. Also fixes a pre-existing horizontal overflow (page was 1337px wide at every viewport): panels stack below 1260px and player field min widths are slightly reduced.
+
+Decisions validated by Benj: wide grids keep empty columns instead of stretching cards; turn order tiles keep their side-colored left border because it carries game information.
+
+Verification: headless Chrome screenshots (wide light/dark, mobile, plus tablet for DnD) in `.playwright-mcp/task-14/`; CDP-driven DOM audit of all pages (no bullets, accent borders, shadows or nested cards); interactions exercised through CDP: DnD (create monsters, add players, validation errors, generate order, next actor, keyboard help), Simon (start game, key remapping), boids 2D/3D (pause/resume, sliders, reset); no console errors; `make check` passed on every commit.
+
+Not exercised: DnD XML player import, local save restore and rules modal (untouched code), a full Simon game.
+
+Follow-ups noticed (not done): FR Games intro says "Games rassemble…" (English universe name in French text); Simon interface redesign planned later by Benj; one Vitest run failed once and passed unchanged on retry (probably a slow simulation test under load).
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - Codex
 created_date: '2026-09-22 07:25'
-updated_date: '2026-09-25 09:56'
+updated_date: '2026-12-05 08:58'
 labels:
   - content
   - public-site
@@ -60,4 +60,6 @@ L’activité d’indépendant complémentaire de Benjamin Lemin est définitive
 - Point restant : templates/pages/privacy_policy.html.twig référence retention.paragraphs.4, absent des deux YAML. Défaut déjà signalé avant le commit principal ; fichier exclu du nettoyage courant. Prochaine action : retirer cette référence dans une modification séparément autorisée.
 - Validation du nettoyage : make check réussi (163 tests JS), ProfessionalProfileWebTest réussi (17 tests, 104 assertions), git diff --check réussi. Prettier conforme pour README, corpus projets et audit contenu ; document navigation avec formatage préexistant non conforme, sans réorganisation globale.
 - Les quatre CV PDF restent à traiter dans TASK-1.1, dont le cadrage reprend les décisions définitives. La tâche principale reste ouverte. Aucun staging ni commit effectué dans cette passe ; index vide. Les anciens artefacts var/gpt/review-independent-status restent obsolètes.
+
+2026-12-05: the remaining point is resolved. Benj removed the `privacy_policy.sections.retention.paragraphs.4` reference from templates/pages/privacy_policy.html.twig (key absent from both YAML files). Only TASK-1.1 (PDF résumés) keeps this task open.
 <!-- SECTION:NOTES:END -->

@@ -16,12 +16,8 @@
     margin: 1rem 0 0.6rem;
     padding: 1rem 1rem 0.95rem;
 
-    background:
-        linear-gradient(180deg, color-mix(in srgb, var(--bg-soft) 92%, transparent) 0%, transparent 100%),
-        color-mix(in srgb, var(--card) 94%, var(--border));
-    border: 1px solid color-mix(in srgb, var(--border) 70%, var(--accent));
-    border-radius: 1rem;
-    box-shadow: 0 6px 18px rgb(0 0 0 / 6%);
+    background: var(--bg-soft);
+    border-radius: var(--radius-md);
 }
 
 .dnd-initiative-page .turn-order-combat-status {
@@ -541,9 +537,8 @@
     padding: 0.7rem 0.85rem;
     margin-block: 0.8rem 0;
 
-    background: color-mix(in srgb, var(--bg-soft) 72%, transparent);
-    border-inline-start: 3px solid var(--accent);
-    border-radius: 0.45rem;
+    background: var(--bg-soft);
+    border-radius: var(--radius-md);
 
     color: var(--muted);
     font-size: 0.9rem;
@@ -568,7 +563,7 @@
     display: grid;
     gap: 0.35rem;
 
-    padding-inline-start: 1rem;
+    list-style: none;
 }
 
 .dnd-initiative-page .turn-order-keyboard-help kbd {

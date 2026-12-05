@@ -8,7 +8,6 @@
 
 .dnd-initiative-page .player-list {
     display: grid;
-    gap: 0.75rem;
     padding: 0;
     margin: 1rem 0 0;
     list-style: none;
@@ -16,15 +15,15 @@
 
 .dnd-initiative-page .player-item {
     display: grid;
-    grid-template-columns: minmax(3.25rem, 0.55fr) minmax(8.5rem, 1.45fr) 3.75rem minmax(8rem, 1fr) 3.75rem 3.75rem auto;
+    grid-template-columns: minmax(3.25rem, 0.55fr) minmax(5.5rem, 1.45fr) 3.75rem minmax(7rem, 1fr) 3.75rem 3.75rem auto;
     gap: 0.55rem;
     align-items: end;
 
-    padding: 0.8rem 0.9rem;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    box-shadow: 0 2px 6px var(--shadow);
+    padding-block: 0.8rem;
+}
+
+.dnd-initiative-page .player-item + .player-item {
+    border-top: 1px solid var(--color-outline);
 }
 
 .dnd-initiative-page .player-field {

@@ -106,14 +106,17 @@
 /* DnD Initiative Tracker page */
 
 .lab-initiative-page {
+    width: min(100% - 2 * var(--container-padding), var(--container-width));
+    margin-inline: auto;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
-    padding-block: 1.5rem 4rem;
+    padding-block: 4rem 5rem;
 }
 
 @media (width <= 700px) {
     .lab-initiative-page {
-        padding-block: 1rem 3rem;
+        padding-block: 2rem 3rem;
     }
 
     .lab-page {

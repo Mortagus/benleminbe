@@ -1,26 +1,32 @@
-.dnd-initiative-page .content-section {
-    max-width: 1575px;
-    margin-inline: auto;
-    padding-inline: 1rem;
-}
+/* Page header: same structure as the other Lab pages, the global reset stays on the right */
 
 .dnd-initiative-page .dnd-page-header {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 1.5rem;
 
-    margin-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
 }
 
 .dnd-initiative-page .dnd-page-header__content {
     max-width: 48rem;
 }
 
-.dnd-initiative-page .dnd-page-header p {
-    max-width: 48rem;
+.dnd-initiative-page .dnd-page-header h1 {
+    margin-block: 0 1rem;
+    color: var(--text);
+    font-size: var(--text-display-lg);
+    line-height: var(--leading-display-lg);
+}
+
+.dnd-initiative-page .dnd-page-header .lead {
+    max-width: 46rem;
+    margin-block: 0;
     color: var(--muted);
+    font-size: var(--text-body-lg);
+    line-height: 1.7;
 }
 
 .dnd-initiative-page .dnd-page-header__actions {
@@ -41,12 +47,13 @@
 
 .dnd-initiative-page .dnd-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     align-items: start;
 }
 
-@media (width <= 960px) {
+/* Below this width the player and monster rows no longer fit side by side */
+@media (width <= 1260px) {
     .dnd-initiative-page .dnd-layout {
         grid-template-columns: 1fr;
     }

@@ -22,7 +22,7 @@
         grid-column: 1;
     }
 
-    .experience-detail-page > .content-toc--column {
+    .experience-detail-page > .content-toc {
         grid-column: 2;
         grid-row: 1 / span 20;
         align-self: start;

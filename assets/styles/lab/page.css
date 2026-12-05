@@ -71,91 +71,6 @@
     line-height: 1.7;
 }
 
-.lab-tool-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: 1rem;
-}
-
-.lab-tool-card {
-    display: grid;
-    align-content: start;
-    gap: 0.85rem;
-    height: 100%;
-    padding: 1.25rem 1.3rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 16px;
-    background: var(--card);
-    box-shadow: 0 16px 40px var(--shadow);
-    transition:
-        transform 160ms ease,
-        background-color 160ms ease,
-        border-color 160ms ease,
-        box-shadow 160ms ease;
-}
-
-.lab-tool-card:hover,
-.lab-tool-card:focus-within {
-    transform: translateY(-2px);
-    border-color: var(--link-card-hover-border);
-    background: var(--link-card-hover-bg);
-    box-shadow: var(--link-card-shadow);
-}
-
-.lab-tool-card--featured {
-    border-color: var(--accent);
-}
-
-.lab-tool-card__eyebrow {
-    margin: 0;
-    color: var(--accent-text);
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.lab-tool-card h3 {
-    margin: 0;
-    color: var(--text);
-    font-size: 1.35rem;
-    line-height: 1.25;
-}
-
-.lab-tool-card p {
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.7;
-}
-
-.lab-tool-card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0.25rem 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.lab-tool-card__meta li {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2rem;
-    padding: 0.35rem 0.7rem;
-    border: 1px solid var(--tag-border);
-    border-radius: 999px;
-    background: var(--tag-bg);
-    color: var(--text);
-    font-size: 0.9rem;
-    line-height: 1.1;
-}
-
-.lab-tool-card__actions {
-    margin-top: 0.25rem;
-}
-
 @media (width <= 700px) {
     .lab-home {
         width: min(100% - 1rem, 72rem);
@@ -164,10 +79,6 @@
 
     .lab-initiative-page {
         padding-block: 1rem 3rem;
-    }
-
-    .lab-tool-grid {
-        grid-template-columns: 1fr;
     }
 
     .lab-home .lab-panel {

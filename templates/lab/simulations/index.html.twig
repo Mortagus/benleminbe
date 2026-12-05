@@ -7,49 +7,45 @@
 {% block importmap %}{{ importmap(['app', 'page_lab']) }}{% endblock %}
 
 {% block body %}
-    <main class="lab-home lab-simulations">
-        <header class="lab-home__hero">
+    <main class="lab-page">
+        <header class="page-hero">
             <p class="eyebrow">{{ 'simulations.hero.eyebrow'|trans }}</p>
 
             <h1>{{ 'simulations.hero.title'|trans }}</h1>
 
-            <p class="lab-home__intro">
-                {{ 'simulations.hero.intro'|trans|highlight_keywords }}
-            </p>
+            <p class="lead">{{ 'simulations.hero.intro'|trans|highlight_keywords }}</p>
         </header>
 
         <section class="content-section" aria-labelledby="simulations-list-title">
-            <div class="card lab-panel">
-                <div class="lab-panel__intro">
-                    <h2 id="simulations-list-title">{{ 'simulations.index.title'|trans }}</h2>
-                </div>
+            <header class="lab-section-header">
+                <h2 id="simulations-list-title">{{ 'simulations.index.title'|trans }}</h2>
+            </header>
 
-                <div class="lab-tool-grid">
-                    {% for simulation in [
-                        { key: 'boids2d', route: 'app_lab_simulations_boids' },
-                        { key: 'boids3d', route: 'app_lab_simulations_boids3d' },
-                    ] %}
-                        <article class="lab-tool-card">
-                            <p class="lab-tool-card__eyebrow">{{ ('simulations.index.' ~ simulation.key ~ '.label')|trans }}</p>
+            <div class="lab-card-grid">
+                {% for simulation in [
+                    { key: 'boids2d', route: 'app_lab_simulations_boids' },
+                    { key: 'boids3d', route: 'app_lab_simulations_boids3d' },
+                ] %}
+                    <article class="card lab-card">
+                        <p class="eyebrow">{{ ('simulations.index.' ~ simulation.key ~ '.label')|trans }}</p>
 
-                            <h3>{{ ('simulations.index.' ~ simulation.key ~ '.title')|trans }}</h3>
+                        <h3>{{ ('simulations.index.' ~ simulation.key ~ '.title')|trans }}</h3>
 
-                            <p>{{ ('simulations.index.' ~ simulation.key ~ '.description')|trans|highlight_keywords }}</p>
+                        <p>{{ ('simulations.index.' ~ simulation.key ~ '.description')|trans|highlight_keywords }}</p>
 
-                            <ul class="lab-tool-card__meta" aria-label="{{ ('simulations.index.' ~ simulation.key ~ '.meta_label')|trans }}">
-                                <li>{{ ('simulations.index.' ~ simulation.key ~ '.meta.1')|trans }}</li>
-                                <li>{{ ('simulations.index.' ~ simulation.key ~ '.meta.2')|trans }}</li>
-                                <li>{{ ('simulations.index.' ~ simulation.key ~ '.meta.3')|trans }}</li>
-                            </ul>
+                        <ul class="tag-list" aria-label="{{ ('simulations.index.' ~ simulation.key ~ '.meta_label')|trans }}">
+                            {% for index in 1..3 %}
+                                <li>{{ ('simulations.index.' ~ simulation.key ~ '.meta.' ~ index)|trans }}</li>
+                            {% endfor %}
+                        </ul>
 
-                            <div class="lab-tool-card__actions">
-                                <a href="{{ path(simulation.route) }}" class="button">
-                                    {{ ('simulations.index.' ~ simulation.key ~ '.action')|trans }}
-                                </a>
-                            </div>
-                        </article>
-                    {% endfor %}
-                </div>
+                        <div class="lab-card__actions">
+                            <a href="{{ path(simulation.route) }}" class="button">
+                                {{ ('simulations.index.' ~ simulation.key ~ '.action')|trans }}
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
             </div>
         </section>
     </main>

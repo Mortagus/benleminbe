@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - claude
 created_date: '2026-12-04 22:35'
-updated_date: '2026-12-05 10:11'
+updated_date: '2026-12-05 10:18'
 labels: []
 dependencies: []
 references:
@@ -77,4 +77,8 @@ Step 1 (Lab index) implemented, awaiting Benj's visual validation before commit:
 Lab index validated by Benj and committed (c461c47). Benj confirmed: on wide screens the card grid keeps its columns (third column empty for now), cards are not stretched to fill the width.
 
 Steps 2 and 3 done: simulations index (8915ed9) and Games index (12ef1b4) use the Lab index pattern; legacy .lab-tool-* rules removed, games/page.css rewritten (.games-page, scoped duplicate of the Lab pattern, following the per-page convention of the Pro pages). One pre-commit run failed at the Vitest step and passed unchanged on retry: likely a slow simulation test under load (flaky).
+
+Step 4 done (a76d677): boids rules use .numbered-rows (Benj's choice) in an open section; simulation card is a plain .card.lab-simulation; legacy Lab layout CSS fully removed (.lab-initiative-page kept for DnD).
+
+Step 5 (Simon) implemented, not committed yet, waiting for Benj's visual check because it introduces new choices: each <details> panel is a single plain card (summary as header, divider, content), the duplicated eyebrow/title inside the audio and instructions panels are removed (the summary already shows them), keyboard rows are divided rows instead of nested bordered boxes, rules use .numbered-rows flattened inside the panel, board section is open (no .card). Dead CSS removed (.simon-audio, .simon-audio__header, .simon-hero__audio). Behavior checked through a CDP script (scratchpad cdp.mjs): start -> phase preparation, key capture top-left A -> W, no console error.
 <!-- SECTION:NOTES:END -->

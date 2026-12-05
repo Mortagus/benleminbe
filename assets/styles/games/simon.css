@@ -1,11 +1,12 @@
 @import url("./page.css");
 
 .simon-page {
-    width: min(100% - 2rem, 76rem);
+    width: min(100% - 2 * var(--container-padding), var(--container-width));
     margin-inline: auto;
     padding-block: 4rem 5rem;
     display: grid;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3rem;
 }
 
 .simon-sr-only {
@@ -20,26 +21,26 @@
     border: 0;
 }
 
+/* Page header: same structure as the Lab and Games index pages */
 .simon-hero {
-    max-width: 58rem;
+    max-width: 50rem;
     display: grid;
     gap: 1rem;
 }
 
 .simon-hero h1 {
-    margin: 0;
+    margin-block: 0 1rem;
     color: var(--text);
-    font-size: clamp(2.5rem, 7vw, 4.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
+    font-size: var(--text-display-lg);
+    line-height: var(--leading-display-lg);
 }
 
-.simon-hero__intro {
+.simon-hero .lead {
     max-width: 46rem;
-    margin: 0;
+    margin-block: 0;
     color: var(--muted);
-    font-size: clamp(1rem, 2vw, 1.15rem);
-    line-height: 1.75;
+    font-size: var(--text-body-lg);
+    line-height: 1.7;
 }
 
 .simon-hero__actions {
@@ -49,33 +50,8 @@
     align-items: center;
 }
 
-.simon-hero__audio,
-.simon-audio {
-    display: grid;
-    gap: 0.85rem;
-    max-width: 28rem;
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 18px;
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
-}
-
-.simon-audio__header,
 .simon-audio__control {
     display: grid;
-    gap: 0.45rem;
-}
-
-.simon-audio__header h2 {
-    margin: 0;
-    color: var(--text);
-    font-size: 1.2rem;
-    line-height: 1.2;
-}
-
-.simon-audio__control {
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 0.85rem;
     align-items: center;
@@ -125,11 +101,6 @@
     padding: 0.7rem 0.85rem;
     border-radius: 14px;
     background: var(--bg-soft);
-}
-
-.simon-page[data-simon-audio-previewing="true"] .simon-audio {
-    border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent), var(--link-card-shadow);
 }
 
 .simon-audio__volume-label {
@@ -187,17 +158,10 @@
     min-width: 10rem;
 }
 
+/* Open section: the board and the panels sit on the page background */
 .simon-shell {
     display: grid;
     gap: 1.5rem;
-    padding: 2rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 28px;
-    background:
-        radial-gradient(circle at top, color-mix(in srgb, var(--accent) 9%, transparent), transparent 45%),
-        linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, transparent), var(--card));
-    box-shadow: 0 18px 48px var(--shadow);
 }
 
 .simon-layout {
@@ -480,12 +444,15 @@
     align-items: start;
 }
 
+/* Each panel is one plain card: the summary is its header, the content sits below a divider */
 .simon-disclosure {
     min-width: 0;
     width: 100%;
     align-self: start;
-    display: grid;
-    gap: 0.8rem;
+    overflow: hidden;
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-container);
 }
 
 .simon-disclosure > summary {
@@ -493,34 +460,24 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 1rem;
     align-items: center;
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 18px;
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
+    padding: var(--space-md) var(--space-lg);
     color: var(--text);
     cursor: pointer;
     list-style: none;
-    transition:
-        border-color 150ms ease,
-        background-color 150ms ease,
-        box-shadow 150ms ease,
-        transform 150ms ease;
+    transition: background-color var(--duration-state) var(--ease-state);
 }
 
 .simon-disclosure > summary::-webkit-details-marker {
     display: none;
 }
 
-.simon-disclosure > summary:hover,
-.simon-disclosure > summary:focus-visible {
-    transform: translateY(-1px);
+.simon-disclosure > summary:hover {
+    background: var(--link-card-hover-bg);
 }
 
 .simon-disclosure > summary:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 2px;
+    outline: var(--focus-ring);
+    outline-offset: -3px;
 }
 
 .simon-disclosure__text {
@@ -529,17 +486,24 @@
     min-width: 0;
 }
 
+.simon-disclosure__text .eyebrow {
+    margin: 0;
+    color: var(--color-on-surface-variant);
+}
+
 .simon-disclosure__title {
     color: var(--text);
-    font-size: 1.15rem;
-    font-weight: 800;
-    line-height: 1.15;
+    font-family: var(--font-display);
+    font-size: var(--text-headline-md);
+    font-weight: 600;
+    line-height: var(--leading-headline-md);
 }
 
 .simon-disclosure__state {
-    color: var(--accent-text);
-    font-size: 0.82rem;
-    font-weight: 800;
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -550,7 +514,7 @@
 }
 
 .simon-disclosure[open] > summary {
-    border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+    border-bottom: 1px solid var(--color-outline);
 }
 
 .simon-disclosure[open] .simon-disclosure__state--closed {
@@ -568,13 +532,7 @@
 .simon-card {
     display: grid;
     gap: 0.85rem;
-    height: 100%;
-    padding: 1.25rem 1.3rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 18px;
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
+    padding: var(--space-lg);
 }
 
 .simon-card h2,
@@ -598,13 +556,9 @@
     line-height: 1.7;
 }
 
-.simon-shortcuts,
-.simon-rules {
-    margin: 0;
-}
-
 .simon-shortcuts {
     display: grid;
+    margin: 0;
     gap: 0.35rem;
     list-style: none;
     padding-left: 0;
@@ -621,16 +575,16 @@
 
 .simon-shortcuts [data-simon-keyboard-key] {
     min-width: 1.3rem;
-    color: var(--text);
-    font-weight: 800;
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-weight: 500;
 }
 
 .simon-shortcuts__zone {
     color: var(--muted);
 }
 
-.simon-shortcuts li + li,
-.simon-rules li + li {
+.simon-shortcuts li + li {
     margin-top: 0.5rem;
 }
 
@@ -640,10 +594,12 @@
     background: var(--bg-soft);
 }
 
-.simon-rules {
-    padding-left: 1.2rem;
-    color: var(--muted);
-    line-height: 1.7;
+/* Numbered rows flattened inside the panel card: no card in a card */
+.simon-card .simon-rules {
+    margin: calc(-1 * var(--space-lg));
+    border: 0;
+    border-radius: 0;
+    background: none;
 }
 
 .simon-keyboard {
@@ -658,8 +614,6 @@
 }
 
 .simon-keyboard__map {
-    display: grid;
-    gap: 0.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -670,10 +624,12 @@
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 0.75rem;
     align-items: center;
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--card);
+    padding-block: 0.75rem;
+}
+
+/* Divided rows instead of bordered boxes nested in the panel */
+.simon-keyboard__row + .simon-keyboard__row {
+    border-top: 1px solid var(--color-outline);
 }
 
 .simon-page[data-simon-keyboard-capture-zone] .simon-keyboard__row[data-simon-keyboard-row] {
@@ -685,14 +641,13 @@
 .simon-page[data-simon-keyboard-capture-zone="bottom-left"] .simon-keyboard__row[data-simon-keyboard-row="bottom-left"],
 .simon-page[data-simon-keyboard-capture-zone="bottom-right"] .simon-keyboard__row[data-simon-keyboard-row="bottom-right"] {
     opacity: 1;
-    border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .simon-keyboard__zone {
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 700;
+    color: var(--color-on-surface-variant);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -730,19 +685,14 @@
 
 @media (width <= 760px) {
     .simon-page {
-        width: min(100% - 1rem, 76rem);
         padding-block: 2rem 3rem;
+        row-gap: 2rem;
     }
 
     .simon-hero {
         gap: 0.75rem;
     }
 
-    .simon-hero h1 {
-        font-size: clamp(2.1rem, 11vw, 3rem);
-    }
-
-    .simon-hero__intro,
     .simon-hero__note {
         font-size: 0.95rem;
         line-height: 1.55;
@@ -750,10 +700,6 @@
 
     .simon-hero__actions {
         gap: 0.6rem;
-    }
-
-    .simon-shell {
-        padding: 1rem;
     }
 
     .simon-stage {
@@ -791,11 +737,6 @@
         max-width: none;
     }
 
-    .simon-hero__audio {
-        width: 100%;
-        max-width: none;
-    }
-
     .simon-audio__palette-select,
     .simon-audio__preview {
         width: 100%;
@@ -803,10 +744,6 @@
 
     .simon-audio__control {
         grid-template-columns: 1fr;
-    }
-
-    .simon-audio__header h3 {
-        font-size: 1.1rem;
     }
 
     .simon-audio__value {

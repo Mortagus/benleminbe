@@ -73,15 +73,13 @@
             },
         }|json_encode|e('html_attr') }}"
     >
-        <header class="simon-hero">
+        <header class="page-hero simon-hero">
             <div class="simon-hero__copy">
                 <p class="eyebrow">{{ 'simon.hero.eyebrow'|trans }}</p>
 
                 <h1>{{ 'simon.hero.title'|trans }}</h1>
 
-                <p class="simon-hero__intro">
-                    {{ 'simon.hero.intro'|trans|highlight_keywords }}
-                </p>
+                <p class="lead">{{ 'simon.hero.intro'|trans|highlight_keywords }}</p>
             </div>
 
             <div class="simon-hero__actions">
@@ -96,7 +94,7 @@
         </header>
 
         <section class="content-section" aria-labelledby="simon-board-title">
-            <div class="card simon-shell">
+            <div class="simon-shell">
                 <h2 id="simon-board-title" class="simon-sr-only">{{ 'simon.instructions.title'|trans }}</h2>
 
                 <div class="simon-layout">
@@ -233,12 +231,6 @@
                             </summary>
 
                             <article class="simon-card simon-disclosure__content" data-simon-audio>
-                                <div class="simon-audio__header">
-                                    <p class="eyebrow">{{ 'simon.audio.eyebrow'|trans }}</p>
-
-                                    <h3>{{ 'simon.audio.title'|trans }}</h3>
-                                </div>
-
                                 <div class="simon-audio__control">
                                     <label class="simon-audio__volume-label" for="simon-volume">
                                         {{ 'simon.audio.volume_label'|trans }}
@@ -404,8 +396,6 @@
                             </summary>
 
                             <article class="simon-card simon-disclosure__content">
-                                <h3>{{ 'simon.instructions.title'|trans }}</h3>
-
                                 <p id="simon-board-help">
                                     {{ 'simon.instructions.intro'|trans|highlight_keywords }}
                                 </p>
@@ -535,10 +525,10 @@
                             </summary>
 
                             <article class="simon-card simon-disclosure__content">
-                                <ol class="simon-rules">
-                                    <li>{{ 'simon.rules.step_1'|trans|highlight_keywords }}</li>
-                                    <li>{{ 'simon.rules.step_2'|trans|highlight_keywords }}</li>
-                                    <li>{{ 'simon.rules.step_3'|trans|highlight_keywords }}</li>
+                                <ol class="numbered-rows simon-rules">
+                                    <li><span>{{ 'simon.rules.step_1'|trans|highlight_keywords }}</span></li>
+                                    <li><span>{{ 'simon.rules.step_2'|trans|highlight_keywords }}</span></li>
+                                    <li><span>{{ 'simon.rules.step_3'|trans|highlight_keywords }}</span></li>
                                 </ol>
                             </article>
                         </details>

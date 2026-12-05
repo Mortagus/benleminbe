@@ -1,3 +1,7 @@
+/* =========================
+   LEGACY LAB LAYOUT (pages not migrated yet, removed by TASK-14)
+========================= */
+
 .lab-home {
     width: min(100% - 2rem, 72rem);
     margin-inline: auto;
@@ -31,35 +35,6 @@
     color: var(--muted);
     font-size: clamp(1rem, 2vw, 1.15rem);
     line-height: 1.75;
-}
-
-.lab-home__facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 1rem;
-    margin-top: 0.5rem;
-}
-
-.lab-home__fact {
-    display: grid;
-    gap: 0.35rem;
-    padding: 1rem 1.05rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 18px;
-    background: var(--card);
-    box-shadow: 0 16px 40px var(--shadow);
-}
-
-.lab-home__fact strong {
-    color: var(--accent-text);
-    font-size: 1.05rem;
-    line-height: 1.2;
-}
-
-.lab-home__fact span {
-    color: var(--muted);
-    line-height: 1.5;
 }
 
 .lab-home .content-section {
@@ -191,12 +166,120 @@
         padding-block: 1rem 3rem;
     }
 
-    .lab-home__facts,
     .lab-tool-grid {
         grid-template-columns: 1fr;
     }
 
     .lab-home .lab-panel {
         padding: 1.25rem;
+    }
+}
+
+/* =========================
+   LAB PAGES (Stitch layout, aligned with the Pro pages)
+========================= */
+
+.lab-page {
+    width: min(100% - 2 * var(--container-padding), var(--container-width));
+    margin-inline: auto;
+    padding-block: 4rem 5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.5rem;
+}
+
+.lab-page .page-hero {
+    max-width: 50rem;
+}
+
+.lab-page .page-hero h1 {
+    margin-block: 0 1rem;
+    color: var(--text);
+    font-size: var(--text-display-lg);
+    line-height: var(--leading-display-lg);
+}
+
+.lab-page .page-hero .lead {
+    max-width: 46rem;
+    margin-block: 0;
+    color: var(--muted);
+    font-size: var(--text-body-lg);
+    line-height: 1.7;
+}
+
+/* Key facts: plain cards in the style of the home page stat cards */
+
+.lab-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-lg);
+}
+
+.lab-fact strong {
+    display: block;
+    margin-bottom: var(--space-sm);
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.lab-fact span {
+    color: var(--color-on-surface-variant);
+    line-height: 1.5;
+}
+
+.lab-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: var(--space-lg);
+}
+
+.lab-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.lab-card .eyebrow,
+.lab-card h3,
+.lab-card p {
+    margin-block: 0;
+}
+
+.lab-card p:not(.eyebrow) {
+    line-height: 1.65;
+}
+
+/* Keeps the action at the bottom when cards of one row differ in height */
+.lab-card__actions {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+}
+
+/* Open sections: eyebrow, h2 and intro on the page background */
+
+.lab-section-header {
+    margin-bottom: 1.5rem;
+}
+
+.lab-section-header h2 {
+    margin-block: 0;
+}
+
+.lab-section-header p:not(.eyebrow) {
+    max-width: var(--prose-width);
+    margin-block: 0.8rem 0;
+}
+
+@media (width <= 700px) {
+    .lab-page {
+        padding-block: 2rem 3rem;
+        row-gap: 2.5rem;
+    }
+
+    .lab-card-grid {
+        grid-template-columns: 1fr;
     }
 }

@@ -1,9 +1,11 @@
 ---
 id: TASK-14
 title: Align the Lab and Games pages with the Stitch design system
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - claude
 created_date: '2026-12-04 22:35'
+updated_date: '2026-12-05 10:00'
 labels: []
 dependencies: []
 references:
@@ -44,3 +46,31 @@ Interactive areas (DnD tracker panels, simulation canvases and controls, Simon b
 - [ ] #6 Light, dark and mobile screenshots of each Lab and Games page are reviewed in .playwright-mcp/
 - [ ] #7 make check passes
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Page order (one commit per page, Benj validates the first one visually before the others):
+1. Lab index (/lab) — reference page for the Lab/Games index pattern.
+2. Simulations index (/lab/simulations) — same pattern as Lab index.
+3. Games index (/jeux) — same pattern, games/page.css.
+4. 2D and 3D boids pages — page header, open section around the canvas, boids-rules bullet list replacement.
+5. Simon — page header and panels, simon-shortcuts / keyboard map / rules lists.
+6. DnD Initiative Tracker — page header only + card style of panels; tracker behavior untouched.
+
+Index page pattern (Lab, simulations, Games):
+- Container aligned with Pro pages: width min(100% - 2 * var(--container-padding), var(--container-width)).
+- page-hero: eyebrow, h1 (display-lg), lead (body-lg), left-aligned, same as projects.css.
+- Hero facts: plain cards in the home "stat-card" style (primary value in display font, muted label), no left accent border, no shadow.
+- Tools section open: muted mono eyebrow + h2 + intro on the page background (no wrapping .card), then a grid of plain cards (.card style: surface container, 1px outline, radius-md), no featured accent border, no hover lift.
+- Card meta chips use the shared .tag-list component.
+- Old lab-panel / lab-tool-card accent borders and shadows removed from CSS.
+
+Verification per page: headless Chrome screenshots (wide light, wide dark, mobile) in .playwright-mcp/task-14/, make check, interactive pages checked in the browser.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Step 1 (Lab index) implemented, awaiting Benj's visual validation before commit: new .lab-page layout block appended at the end of assets/styles/lab/page.css (after the legacy block, required by stylelint no-descending-specificity); legacy .lab-home/.lab-panel/.lab-tool-card rules kept until the simulations and boids pages are migrated, .lab-home__fact rules removed. Screenshots via headless google-chrome (--force-dark-mode --blink-settings=preferredColorScheme=0 for dark) in .playwright-mcp/task-14/. Remember `make cc` after CSS changes: compiled assets shadow the sources.
+<!-- SECTION:NOTES:END -->

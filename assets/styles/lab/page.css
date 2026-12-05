@@ -1,92 +1,4 @@
 /* =========================
-   LEGACY LAB LAYOUT (pages not migrated yet, removed by TASK-14)
-========================= */
-
-.lab-home {
-    width: min(100% - 2rem, 72rem);
-    margin-inline: auto;
-    padding-block: 4rem 5rem;
-    display: grid;
-    gap: 2rem;
-}
-
-.lab-initiative-page {
-    display: grid;
-    gap: 1rem;
-    padding-block: 1.5rem 4rem;
-}
-
-.lab-home__hero {
-    max-width: 56rem;
-    display: grid;
-    gap: 1rem;
-}
-
-.lab-home__hero h1 {
-    margin: 0;
-    color: var(--text);
-    font-size: clamp(2.25rem, 6vw, 4rem);
-    line-height: 1;
-}
-
-.lab-home__intro {
-    max-width: 48rem;
-    margin: 0;
-    color: var(--muted);
-    font-size: clamp(1rem, 2vw, 1.15rem);
-    line-height: 1.75;
-}
-
-.lab-home .content-section {
-    margin-top: 0;
-}
-
-.lab-home .lab-panel {
-    display: grid;
-    gap: 1.5rem;
-    padding: 2rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 18px;
-    background: var(--link-card-bg);
-    box-shadow: var(--link-card-shadow);
-}
-
-.lab-panel__intro {
-    display: grid;
-    gap: 0.75rem;
-    max-width: 54rem;
-}
-
-.lab-panel__intro h2 {
-    margin: 0;
-    color: var(--text);
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    line-height: 1.15;
-}
-
-.lab-panel__intro p {
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.7;
-}
-
-@media (width <= 700px) {
-    .lab-home {
-        width: min(100% - 1rem, 72rem);
-        padding-block: 2rem 3rem;
-    }
-
-    .lab-initiative-page {
-        padding-block: 1rem 3rem;
-    }
-
-    .lab-home .lab-panel {
-        padding: 1.25rem;
-    }
-}
-
-/* =========================
    LAB PAGES (Stitch layout, aligned with the Pro pages)
 ========================= */
 
@@ -169,6 +81,13 @@
     padding-top: var(--space-sm);
 }
 
+/* Simulation pages: canvas and controls grouped in one plain card */
+
+.lab-simulation {
+    display: grid;
+    gap: var(--space-lg);
+}
+
 /* Open sections: eyebrow, h2 and intro on the page background */
 
 .lab-section-header {
@@ -184,7 +103,19 @@
     margin-block: 0.8rem 0;
 }
 
+/* DnD Initiative Tracker page */
+
+.lab-initiative-page {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.5rem 4rem;
+}
+
 @media (width <= 700px) {
+    .lab-initiative-page {
+        padding-block: 1rem 3rem;
+    }
+
     .lab-page {
         padding-block: 2rem 3rem;
         row-gap: 2.5rem;

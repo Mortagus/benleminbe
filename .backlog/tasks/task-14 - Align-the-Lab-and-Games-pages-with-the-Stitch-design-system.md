@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - claude
 created_date: '2026-12-04 22:35'
-updated_date: '2026-12-05 10:00'
+updated_date: '2026-12-05 10:11'
 labels: []
 dependencies: []
 references:
@@ -42,7 +42,7 @@ Interactive areas (DnD tracker panels, simulation canvases and controls, Simon b
 - [ ] #2 Lab and Games page sections are open (mono eyebrow and h2 on the page background) and page headers are left-aligned like the Pro pages
 - [ ] #3 No bullet list remains on Lab and Games pages, or each remaining one is explicitly kept by Benj
 - [ ] #4 The DnD tracker, the 2D and 3D boids simulations and Simon still work after the change (checked in the browser)
-- [ ] #5 The first page changed is validated visually by Benj before the other pages
+- [x] #5 The first page changed is validated visually by Benj before the other pages
 - [ ] #6 Light, dark and mobile screenshots of each Lab and Games page are reviewed in .playwright-mcp/
 - [ ] #7 make check passes
 <!-- AC:END -->
@@ -73,4 +73,8 @@ Verification per page: headless Chrome screenshots (wide light, wide dark, mobil
 
 <!-- SECTION:NOTES:BEGIN -->
 Step 1 (Lab index) implemented, awaiting Benj's visual validation before commit: new .lab-page layout block appended at the end of assets/styles/lab/page.css (after the legacy block, required by stylelint no-descending-specificity); legacy .lab-home/.lab-panel/.lab-tool-card rules kept until the simulations and boids pages are migrated, .lab-home__fact rules removed. Screenshots via headless google-chrome (--force-dark-mode --blink-settings=preferredColorScheme=0 for dark) in .playwright-mcp/task-14/. Remember `make cc` after CSS changes: compiled assets shadow the sources.
+
+Lab index validated by Benj and committed (c461c47). Benj confirmed: on wide screens the card grid keeps its columns (third column empty for now), cards are not stretched to fill the width.
+
+Steps 2 and 3 done: simulations index (8915ed9) and Games index (12ef1b4) use the Lab index pattern; legacy .lab-tool-* rules removed, games/page.css rewritten (.games-page, scoped duplicate of the Lab pattern, following the per-page convention of the Pro pages). One pre-commit run failed at the Vitest step and passed unchanged on retry: likely a slow simulation test under load (flaky).
 <!-- SECTION:NOTES:END -->

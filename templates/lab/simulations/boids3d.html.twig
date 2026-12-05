@@ -7,21 +7,19 @@
 {% block importmap %}{{ importmap(['app', 'page_lab', 'lab_simulations_boids3d']) }}{% endblock %}
 
 {% block body %}
-    <main class="lab-home lab-simulations">
-        <header class="lab-home__hero">
+    <main class="lab-page">
+        <header class="page-hero">
             <p class="eyebrow">
                 <a href="{{ path('app_lab_simulations') }}">{{ 'simulations.back'|trans }}</a>
             </p>
 
             <h1>{{ 'simulations.boids3d.page_title'|trans }}</h1>
 
-            <p class="lab-home__intro">
-                {{ 'simulations.boids3d.description'|trans|highlight_keywords }}
-            </p>
+            <p class="lead">{{ 'simulations.boids3d.description'|trans|highlight_keywords }}</p>
         </header>
 
         <section class="content-section" aria-label="{{ 'simulations.boids3d.title'|trans }}">
-            <div class="card lab-panel" data-boids3d-simulation>
+            <div class="card lab-simulation" data-boids3d-simulation>
                 {# The sky is the CSS background of the container: the canvas is transparent. #}
                 <div
                     class="boids-canvas boids-canvas--sunset"
@@ -72,17 +70,19 @@
                         {% endfor %}
                     </div>
                 </div>
-
-                <div class="lab-panel__intro">
-                    <h2>{{ 'simulations.boids3d.rules.title'|trans }}</h2>
-
-                    <ul class="boids-rules">
-                        <li>{{ 'simulations.boids3d.rules.leaders'|trans|highlight_keywords }}</li>
-                        <li>{{ 'simulations.boids3d.rules.wave'|trans|highlight_keywords }}</li>
-                        <li>{{ 'simulations.boids3d.rules.avoidance'|trans|highlight_keywords }}</li>
-                    </ul>
-                </div>
             </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="boids3d-rules-title">
+            <header class="lab-section-header">
+                <h2 id="boids3d-rules-title">{{ 'simulations.boids3d.rules.title'|trans }}</h2>
+            </header>
+
+            <ol class="numbered-rows">
+                <li><span>{{ 'simulations.boids3d.rules.leaders'|trans|highlight_keywords }}</span></li>
+                <li><span>{{ 'simulations.boids3d.rules.wave'|trans|highlight_keywords }}</span></li>
+                <li><span>{{ 'simulations.boids3d.rules.avoidance'|trans|highlight_keywords }}</span></li>
+            </ol>
         </section>
     </main>
 {% endblock %}

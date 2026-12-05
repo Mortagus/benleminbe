@@ -35,7 +35,8 @@ legal_notice:
                 line_2: "1227 Les Acacias (Genève)"
                 line_3: "Suisse"
             website:
-                label: "Infomaniak.com"
+                label: "Site web"
+                value: "Infomaniak.com"
                 url: "https://www.infomaniak.com"
 
 privacy_policy:

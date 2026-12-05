@@ -114,13 +114,13 @@ raidgbs:
     lead: "Conception et implémentation d’un système capable de récupérer des **données de séquences ADN** depuis des bases de données biologiques publiques et de les stocker dans une base de données locale structurée."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "février 2010 – juin 2010"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Développeur principal dans le cadre d’un stage de fin d’études"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "CBMN — Centre de Biophysique Moléculaire Numérique, Gembloux"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "Perl, SQL, Bash, MySQL, Linux"
 
     sections:
@@ -219,13 +219,13 @@ sogesa:
     lead: "Conception et développement d’un **ERP web interne** destiné à soutenir les activités quotidiennes des agronomes et la gestion opérationnelle de l’entreprise."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "novembre 2011 – décembre 2014"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Développeur principal"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Sogesa"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP 5.3, SQL, JavaScript, HTML, CSS, Symfony 2, jQuery, Bootstrap, MySQL"
 
     sections:
@@ -366,13 +366,13 @@ publifund:
     lead: "Maintenance et évolution d’une **plateforme interne d’agrégation de données financières**, de génération de documents réglementaires KIID et de distribution d’informations vers des médias financiers."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "janvier 2015 – septembre 2015"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Backend Developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Financial Communication Consult"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP, SQL, MySQL, MongoDB, PDFLib, HTML, CSS, JavaScript, Linux"
 
     sections:
@@ -511,13 +511,13 @@ easy4pro:
     lead: "Contribution au développement d’un **prototype web** destiné à orchestrer des opérations logistiques urgentes en connectant plusieurs prestataires de transport."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "juillet 2016 – septembre 2016"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Consultant backend developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Flash Global, mission via Adneom"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP, JavaScript, SQL, Zend Framework, HTML, CSS, MySQL, Git"
 
     sections:
@@ -610,13 +610,13 @@ logic_immo:
     lead: "Conception et développement d’un service dédié au **stockage et à la diffusion d’images immobilières** afin d’améliorer les performances de chargement de la plateforme Logic-Immo."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "novembre 2016 – juin 2017"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Backend Developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Logic-Immo, mission via Adneom"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP, Symfony, REST API, SQL, AWS, CDN, Docker, Git"
 
     sections:
@@ -727,13 +727,13 @@ isobar:
     lead: "Contribution à plusieurs **projets clients courts en agence digitale**, incluant des sites de marques, plateformes événementielles, campagnes marketing et outils promotionnels."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "juillet 2017 – février 2018"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Développeur backend / web developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Isobar"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP, JavaScript, SQL, Symfony, Drupal, Zend, Laravel, WordPress, HTML, CSS, jQuery, MySQL"
 
     sections:
@@ -836,13 +836,13 @@ delcampe:
     lead: "Contribution à la maintenance, à l’évolution et à la qualité technique d’une **plateforme marketplace internationale** dédiée aux collectionneurs."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "avril 2018 – mars 2019"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Backend Developer intégré à l’équipe principale de développement"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Delcampe, mission via Blubird"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP 7, Symfony 3.1, MariaDB, REST APIs, SOAP, JavaScript, GitLab CI/CD, Docker"
 
     sections:
@@ -991,13 +991,13 @@ keytrade:
     lead: "Maintenance de plusieurs **plateformes web bancaires** : site public, extranet client et intranet administratif, dans un environnement PHP legacy soumis à des contraintes opérationnelles strictes."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "avril 2019 – juillet 2019"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Backend Developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Keytrade Bank, mission via Blubird"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP 5.6, MySQL, SVN, Jenkins, Jira"
 
     sections:
@@ -1096,15 +1096,15 @@ famille_chretienne:
     lead: "Adaptation et déploiement d’une **plateforme éditoriale Drupal 7** issue de DPI afin de créer une version white-label réutilisable pour d’autres médias, puis de l’adapter au site Famille Chrétienne."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "2020, environ un an"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Backend Developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Contraste Digital"
-        -   label: "Client :"
+        -   label: "Client"
             value: "Groupe Famille Chrétienne"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP, Drupal 7, plateforme DPI, Bash"
 
     sections:
@@ -1197,15 +1197,15 @@ stanhome:
     lead: "Contribution à la modernisation d’une **plateforme e-commerce multi-pays**, combinant vente en ligne et réseau de distribution directe."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "2021 – 2022"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Backend Developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Contraste Digital"
-        -   label: "Client :"
+        -   label: "Client"
             value: "Stanhome"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP, Drupal 7, Drupal Commerce, ElasticSearch, Google Maps API, Salesforce"
 
     sections:
@@ -1312,15 +1312,15 @@ his:
     lead: "Mise en place d’un **site institutionnel Drupal 9** unifié pour quatre hôpitaux bruxellois, avec intranet, recherche de praticiens, aide à la prise de rendez-vous et authentification ADFS."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "03/2022 – 07/2022"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Backend Developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Contraste Digital"
-        -   label: "Client :"
+        -   label: "Client"
             value: "Hôpitaux Iris Sud"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "PHP, Drupal 9, OAuth2, ADFS, Progenda"
 
     sections:
@@ -1432,15 +1432,15 @@ moveit:
     lead: "Contribution à la conception et au développement d’une **plateforme d’authentification unifiée scalable** pour l’écosystème média du groupe Rossel."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "11/2023 – 05/2024"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Backend Developer"
-        -   label: "Organisation :"
+        -   label: "Organisation"
             value: "Contraste Digital"
-        -   label: "Client :"
+        -   label: "Client"
             value: "Rossel Group"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "Go, Gin, Kafka, Docker, Azure, Azure DevOps, ELK Stack"
 
     sections:
@@ -1542,13 +1542,13 @@ marge_delhaize:
     lead: "Développement d’une **plateforme ETL et analytique** destinée à consolider des données opérationnelles issues de plusieurs systèmes afin d’analyser les marges réelles des produits dans le temps."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "09/2025 – présent"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Lead Developer"
-        -   label: "Client :"
+        -   label: "Client"
             value: "Propriétaires indépendants de magasins Delhaize"
-        -   label: "Stack principale :"
+        -   label: "Stack principale"
             value: "Symfony 7, React, PostgreSQL, Docker, REST API, PHPUnit, PHPStan, Vitest"
 
     sections:
@@ -1670,13 +1670,13 @@ coaching:
     lead: "Accompagnement individuel d’étudiants, professionnels et développeurs dans leur **progression technique**, à travers des sessions de coaching orientées programmation, architecture, debugging et bonnes pratiques."
 
     meta:
-        -   label: "Période :"
+        -   label: "Période"
             value: "10/2021 – présent"
-        -   label: "Rôle :"
+        -   label: "Rôle"
             value: "Coach en programmation / Mentor technique"
-        -   label: "Plateformes :"
+        -   label: "Plateformes"
             value: "Superprof.be, Apprentus, Malt"
-        -   label: "Volume d’activité :"
+        -   label: "Volume d’activité"
             value: "Environ 698 heures de coaching délivrées entre 2022 et 2025, auprès d’environ 10 étudiants"
 
     sections:

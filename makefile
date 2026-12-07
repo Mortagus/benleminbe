@@ -1,4 +1,4 @@
-.PHONY: deploy track_logs reload_assets cc serv check test_php install-hooks gpt_css gpt_docs pagespeed_audit private-admin-secret private-prod-check private-prod-auth-check db-check migrate
+.PHONY: deploy track_logs reload_assets cc serv check cv test_php install-hooks gpt_css gpt_docs pagespeed_audit private-admin-secret private-prod-check private-prod-auth-check db-check migrate
 
 PRIVATE_SECRET_ENV ?= prod
 PRIVATE_BASE_URL ?= https://benlemin.be
@@ -40,6 +40,9 @@ cc: reload_assets
 serv:
 	symfony local:server:start
 
+cv:
+	php bin/console app:cv:generate
+
 migrate:
 	php bin/console doctrine:migrations:migrate --no-interaction --env="$(MIGRATION_ENV)"
 
@@ -68,6 +71,8 @@ check:
 	php bin/console lint:twig templates
 	@echo "==> Symfony container"
 	php bin/console lint:container
+	@echo "==> CV PDF up to date with cv/ sources"
+	php bin/console app:cv:generate --check
 	@echo "==> Markdown format"
 	@echo "Markdown lint temporairement désactive dans make check. Utiliser 'npm run lint:md' si besoin."
 	@echo "==> CSS lint"

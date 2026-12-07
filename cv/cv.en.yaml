@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+#
+# CV of Benjamin Lemin, general version (English).
+# Source of truth: ../super-cv/ (see ../CLAUDE.md for the rules).
+# Draft 2026-11-01: content only, theme is a placeholder until the FlowCV-like theme exists.
+#
+# Choices applied (Benj, 2026-10-31 and 2026-11-01):
+#   - no photo, no date of birth, no marital status, no interests section
+#   - no freelance wording, no VAT, no rate, no availability line (put it in the cover message)
+#   - Marge Delhaize is left out (personal proof of concept, not professional experience)
+#   - skill wording follows super-cv/skills/skill_matrix.md (honest levels), not the old FlowCV years
+
+cv:
+  name: Benjamin Lemin
+  headline: Senior Backend Developer – PHP, Symfony & APIs
+  location: Hélécine, Belgium
+  email: benjamin@lemin.be
+  website: https://benlemin.be
+  # Phone and links are custom connections: the flowcv theme ignores design.header settings,
+  # so the built-in phone field would print the national format (0495 ...) and bare usernames.
+  custom_connections:
+    - fontawesome_icon: phone
+      placeholder: "+32 495 85 19 19"
+      url:
+    - fontawesome_icon: linkedin
+      placeholder: linkedin.com/in/benlem
+      url: https://linkedin.com/in/benlem
+    - fontawesome_icon: github
+      placeholder: github.com/Mortagus
+      url: https://github.com/Mortagus
+    - fontawesome_icon: language
+      placeholder: "French – English"
+      url:
+
+  sections:
+    Summary:
+      - >-
+        Senior backend developer with 15+ years of PHP, building, maintaining and evolving
+        production web platforms for media, finance, retail, logistics, agriculture and healthcare
+        clients. Symfony 2 to 3 in production (marketplace, REST API services, ERP), with Doctrine,
+        Twig and Composer throughout, and Symfony 8 / PHP 8.4 on a personal website with a public GitHub
+        repository. Six years of Drupal 7 to 10 on large media, retail and healthcare
+        platforms. Strong on REST and SOAP APIs, single sign-on (OAuth 2.0, ADFS), third-party
+        integrations, and evolving existing systems pragmatically rather than rewriting them.
+        Used to consulting environments and Agile teams.
+
+    Experience:
+      - company: Contraste Digital
+        position: Backend PHP / Drupal Developer & Consultant
+        location: Braine-l'Alleud, Belgium
+        start_date: 2019-11
+        end_date: 2025-10
+        summary: Maintained and evolved production web platforms for media, retail and healthcare clients, mainly with PHP, Drupal and relational databases, within project teams of developers, product owners and project managers (code reviews, technical discussions).
+        highlights:
+          - "**Hôpitaux Iris Sud (03/2022 – 07/2022):** main backend developer on a Drupal 9 website for four hospitals, their main channel to communicate with the public and book appointments; delivered small site features, built the practitioner search with appointment booking through Progenda, and a custom Drupal module for intranet single sign-on (ADFS, OAuth 2.0) with IP-based restrictions."
+          - "**Rossel – MoveIT SSO platform (11/2023 – 05/2024):** built two Go (Gin) microservices for the new single sign-on platform, defined Kafka message structures (REST for synchronous calls, Kafka for events), centralized logs with the ELK stack; two Scrum teams, Azure DevOps pipelines."
+          - "**Stanhome FR/IT (2021 – 2022):** e-commerce platform on Drupal Commerce; Elasticsearch product search and faceted navigation, dealer locator with the Google Maps API, sales data synchronization with Salesforce, then adaptation of the platform for the Italian market."
+          - "**Famille Chrétienne (2020):** with one other backend developer, turned the Rossel-specific editorial platform (Drupal 7) into a white-label base by removing hardcoded dependencies, and wrote a Bash script that bootstraps a new instance from an empty directory."
+          - "**Rossel group platforms:** on-demand reinforcement on about twenty projects, including a few months in the maintenance team (updates, bug fixes) and Drupal theme work for Le Soir and for about 15 sites of the Sudpresse and La Voix du Nord groups; helped a junior developer maintain a complex Symfony application."
+          - "Stack: PHP, Drupal 7 to 10, MySQL/MariaDB, Go, Kafka, Docker, Elasticsearch, Azure DevOps."
+
+      - company: Blubird
+        position: Backend PHP Developer / Consultant
+        location: Tubize and Auderghem (client sites)
+        start_date: 2018-04
+        end_date: 2019-07
+        highlights:
+          - "**Delcampe (04/2018 – 03/2019):** fixed bugs and delivered features on a modular Symfony 3.1 marketplace (international, multilingual) within a 10-person Scrum team; maintained the REST and SOAP APIs used by the desktop client; mandatory code reviews, PHPUnit, Jasmine and CasperJS tests run in GitLab CI/CD pipelines."
+          - "**Keytrade Bank (04/2019 – 07/2019):** maintenance and debugging of the public website, extranet and intranet (legacy PHP 5.6) in a regulated banking environment with strict release procedures."
+          - "Stack: PHP 5.6/7, Symfony 3.1, MariaDB, MySQL, SQL Server, REST/SOAP, Docker, GitLab CI/CD, Jenkins, SVN."
+
+      - company: Isobar Belgium
+        position: Web Developer
+        location: Auderghem (Brussels), Belgium
+        start_date: 2017-06
+        end_date: 2018-03
+        highlights:
+          - Delivered features and maintenance on several client projects in a fast-paced digital agency, including brand websites for AB InBev (Jupiler, Leffe, Hoegaarden), an event website for Honda, a promotional code generator and responsive email templates.
+          - Worked on both backend and frontend across Drupal, WordPress, Laravel and Zend Framework codebases.
+          - "Stack: PHP, JavaScript, jQuery, MySQL, Git."
+
+      - company: Adneom
+        position: Backend PHP Developer / Consultant
+        location: Luxembourg City and Auderghem (client sites)
+        start_date: 2016-07
+        end_date: 2017-06
+        highlights:
+          - "**Logic-Immo (11/2016 – 06/2017):** joined a lead developer on a new image storage and delivery service for real-estate listings (Symfony, REST API, AWS storage, CDN) and started building the storage and retrieval API before leaving the mission."
+          - "**Flash Global – Easy4Pro (07/2016 – 09/2016):** contributed to a prototype logistics orchestration platform built on a large existing Zend Framework codebase, within a mixed team of internal developers and consultants."
+          - "Stack: PHP 5.6/7, Symfony 2/3, Zend Framework, MariaDB, MySQL, Solr, Docker, Git (GitFlow), Jira/Confluence."
+
+      - company: Financial Communication Consult (F2C)
+        position: Backend PHP Developer
+        location: Esch-sur-Alzette, Luxembourg
+        start_date: 2015-01
+        end_date: 2015-08
+        highlights:
+          - On Publifund, a platform that collects investment-fund data and generates regulatory KIID documents, developed and maintained the PDF generators (PDFLib) and listing pages in a large legacy PHP monolith.
+          - Maintained the bots that collect and validate financial data on cron schedules; worked with MySQL and a MongoDB archive of several hundred gigabytes.
+          - Investigated performance issues in data processing and document generation.
+          - "Stack: PHP, MySQL, MongoDB, PDFLib, Linux, cron, Git."
+
+      - company: Sogesa
+        position: Analyst-Developer (Full-stack Web)
+        location: Floriffoux, Belgium
+        start_date: 2011-11
+        end_date: 2014-12
+        highlights:
+          - Built and evolved from scratch an internal ERP for an agricultural land management company (about 7 users); sole developer during the first year, then a two-person team with another junior developer, self-organized, with me carrying the business-domain knowledge.
+          - Analyzed the agronomists' workflows with domain experts, designed the database, and developed the backend and the interface (plots and crop years, work orders exported to Excel, invoicing, orders and stock).
+          - Handled deployment and the contract with the hosting provider; adopted modern practices after an external code audit.
+          - "Stack: PHP, Symfony 2 (administration), MySQL, JavaScript, jQuery, Bootstrap, SVN then Git."
+
+      - company: CBMN (Centre de Biophysique Moléculaire Numérique)
+        position: Analyst-Developer (Perl), final-year internship
+        location: Gembloux, Belgium
+        start_date: 2010-02
+        end_date: 2010-05
+        highlights:
+          - Designed a MySQL database and wrote Perl and Bash scripts that automatically retrieve and import DNA sequence data for a research program on Group B Streptococcus.
+          - Reduced the ingestion time from several hours to a few minutes (batch inserts, deferred foreign keys).
+
+    Teaching and coaching (alongside employment):
+      - company: One-to-one coaching
+        position: Private Programming Coach
+        location: Remote and in person
+        start_date: 2021-10
+        end_date: present
+        highlights:
+          - "Coach working developers (mostly on Drupal and PHP projects) and students on backend development, SQL, Git, debugging and project structure: about 10 learners, around 1,000 hours, one learner followed weekly for almost five years."
+
+    Education:
+      - institution: Technobel
+        area: AI Development (Développement IA)
+        degree: Full-time training
+        location: Namur, Belgium
+        start_date: 2026-10
+        end_date: 2026-12
+        highlights:
+          - Python, LLM integration, prompt engineering, Retrieval-Augmented Generation (RAG), AI agents, tool calling and API-based applications through practical projects.
+      - institution: Technofutur TIC
+        area: Web App Developer
+        degree: Full-time training
+        location: Gosselies, Belgium
+        start_date: 2016-01
+        end_date: 2016-07
+      - institution: Haute Ecole de la Province de Liège
+        area: Bachelier en informatique et systèmes (industrial computing)
+        degree: Bachelor, with distinction
+        location: Seraing, Belgium
+        start_date: 2007-09
+        end_date: 2010-06
+    Skills:
+      - label: Backend
+        details: PHP (15+ years, up to PHP 8.4); Symfony 2 to 3 in production, Symfony 8 on PHP 8.4 for my personal website, public repository on GitHub; Doctrine, Twig, Composer; Drupal 7 to 10 (custom modules); SQL, Bash; Go (one microservices project)
+      - label: APIs and integration
+        details: REST API design (10+ years), SOAP, OAuth 2.0 / ADFS single sign-on (two projects), Salesforce, Kafka (one project)
+      - label: Architecture
+        details: Backend architecture, modular monoliths, CMS architecture, legacy system evolution, design patterns, SOLID, DTOs
+      - label: Databases
+        details: MySQL, MariaDB; exposure to PostgreSQL, SQL Server, MongoDB, Elasticsearch, Solr
+      - label: DevOps and tools
+        details: Docker (since 2016), CI/CD pipelines (GitLab CI, Azure DevOps, Jenkins), Linux command line, Git, Jira, Confluence, PhpStorm
+      - label: Frontend
+        details: HTML, CSS/SCSS, JavaScript (ES6+), jQuery, Bootstrap
+      - label: Quality
+        details: PHPUnit, code review, Agile / Scrum teams
+      - label: AI and Python
+        details: Python (in training), LLM APIs, RAG and agents (in training); Claude Code and Codex (personal practice)
+
+    Certifications:
+      - label: EXIN Agile Scrum Foundation
+        details: "2020"
+
+design:
+  theme: flowcv
+
+locale:
+  language: english

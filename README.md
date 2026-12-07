@@ -163,9 +163,10 @@ benleminbe/
 ├── assets/              # CSS, JavaScript et images sources
 ├── bin/                 # Exécutables Symfony
 ├── config/              # Configuration Symfony
+├── cv/                  # Sources RenderCV et CV PDF générés (voir cv/README.md)
 ├── docs/                # Documentation stable, chantiers en cours et travaux terminés
 ├── migrations/          # Migrations Doctrine (zone privée)
-├── public/              # Point d'entrée HTTP, assets compilés, CV et fichiers publics
+├── public/              # Point d'entrée HTTP, assets compilés et fichiers publics
 ├── src/                 # Code PHP applicatif (Public/, Private/, Entity/, Twig/...)
 ├── templates/           # Templates Twig
 ├── tests/               # Tests PHPUnit (Unit, Functional) et Vitest (js)

@@ -13,6 +13,7 @@ Verification locale de reference. Elle couvre:
 - les fichiers YAML ;
 - les templates Twig ;
 - le conteneur Symfony ;
+- la correspondance entre les CV PDF de `cv/build/` et leurs sources (`app:cv:generate --check`) ;
 - le format Markdown, vérifiable séparément via `npm run lint:md` si besoin, avec regles JetBrains synchronisees via `.editorconfig` ;
 - les fichiers CSS ;
 - les fichiers JavaScript ;

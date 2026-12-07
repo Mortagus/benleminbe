@@ -19,6 +19,12 @@ Practical rule:
 - update `docs/editorial/` when the editorial corpus should stay aligned;
 - when both exist for the same information, the YAML value is the source of truth for the website.
 
+## CV PDF
+
+The CV PDFs are not built from the translation files. They are rendered with RenderCV from `cv/cv.<locale>.yaml` and the theme in `cv/flowcv/`, copied from the private CV project where the content is written. The generated PDFs are committed in `cv/build/` and served by `/{_locale}/cv` (`CvController`), with an English fallback while a locale has no PDF. The old `/files/cv/*.pdf` URLs redirect permanently to this route.
+
+`make cv` renders only the locales whose sources changed, and `make check` fails when a committed PDF no longer matches its sources. The update procedure is in [`cv/README.md`](../cv/README.md).
+
 ## Editorial Keyword Highlights
 
 Long public texts can use a limited Markdown-like marker to improve scanability:

@@ -38,11 +38,10 @@ final class HomeController extends AbstractController {
         methods: ['GET'],
     )]
     public function index(Request $request): Response {
-        $cv = $this->cvProvider->getCvData($request->getLocale());
+        $cv = $this->cvProvider->getCv($request->getLocale());
 
         return $this->render('home/index.html.twig', [
-            'cvFile' => $cv['file'],
-            'cvVersion' => $cv['version'],
+            'cvVersion' => $cv['version'] ?? NULL,
         ]);
     }
 }

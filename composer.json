@@ -29,7 +29,8 @@
         "doctrine/doctrine-migrations-bundle": "^3.4",
         "doctrine/orm": "^3.5",
         "symfony/rate-limiter": "^8.0",
-        "web-auth/webauthn-framework": "^5.3.5"
+        "web-auth/webauthn-framework": "^5.3.5",
+        "symfony/process": "^8.0"
     },
     "license": "MIT",
     "autoload": {

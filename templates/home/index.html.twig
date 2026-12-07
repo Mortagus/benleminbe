@@ -27,7 +27,7 @@
                     {{ 'actions.contact'|trans }}
                 </a>
 
-                <a href="{{ asset('files/cv/Benjamin_Lemin_Senior_Backend_Developer_CV_2026_' ~ app.request.locale ~ '.pdf') }}?v={{ cvVersion }}"
+                <a href="{{ path('app_cv', { _locale: app.request.locale, v: cvVersion }) }}"
                    class="button button-secondary"
                    target="_blank"
                    rel="noopener noreferrer"
@@ -161,7 +161,7 @@
                     {{ 'actions.contact'|trans }}
                 </a>
 
-                <a href="{{ asset('files/cv/Benjamin_Lemin_Senior_Backend_Developer_CV_2026_' ~ app.request.locale ~ '.pdf') }}?v={{ cvVersion }}"
+                <a href="{{ path('app_cv', { _locale: app.request.locale, v: cvVersion }) }}"
                    class="button button-secondary"
                    target="_blank"
                    rel="noopener noreferrer"

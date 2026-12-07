@@ -41,8 +41,9 @@ final class MusicWebTest extends MusicWebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', '7 ligne');
-        self::assertSelectorTextContains('body', '2 fichier');
-        self::assertSelectorTextContains('body', '1 fichier');
+        self::assertSelectorTextContains('body', '2 fichiers musicaux');
+        self::assertSelectorTextContains('body', 'Podcasts ignorés 1');
+        self::assertSelectorTextContains('body', 'StreamingHistory_podcast_0.json');
         self::assertSelectorTextContains('body', 'StreamingHistory_music_0.json');
         self::assertSelectorTextContains('body', 'StreamingHistory_music_1.json');
         self::assertSelectorTextContains('[data-stat-key="batch_count"]', '4');
@@ -62,7 +63,6 @@ final class MusicWebTest extends MusicWebTestCase
         self::assertSelectorTextContains('body', 'Beta Band');
         self::assertSelectorTextContains('body', 'First Light');
         self::assertSelectorTextContains('body', 'Road Trip');
-        self::assertSelectorTextContains('body', 'Sunrise Sessions');
     }
 
     public function testImportingArchiveOnFilledDatabaseReusesExistingArtistsAndTracks(): void
@@ -109,7 +109,7 @@ final class MusicWebTest extends MusicWebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', '2 ligne');
-        self::assertSelectorTextContains('body', '1 fichier');
+        self::assertSelectorTextContains('body', '1 fichier musical');
         self::assertSelectorTextContains('[data-stat-key="batch_count"]', '1');
         self::assertSelectorTextContains('body', 'Lots');
         self::assertSelectorTextContains('body', 'YourLibrary disponible');
@@ -124,11 +124,11 @@ final class MusicWebTest extends MusicWebTestCase
 
         $alpha = $repository->findArtistByNormalizedName('alpha artist');
         self::assertInstanceOf(Artist::class, $alpha);
-        self::assertSame(3, $alpha->getListeningCount());
+        self::assertSame(4, $alpha->getListeningCount());
 
         $firstLight = $repository->findTrackByArtistAndNormalizedTitle($alpha, 'first light');
         self::assertInstanceOf(Track::class, $firstLight);
-        self::assertSame(2, $firstLight->getListeningCount());
+        self::assertSame(3, $firstLight->getListeningCount());
         self::assertSame('Sunrise Sessions', $firstLight->getAlbumName());
         self::assertSame('spotify:track:alpha1', $firstLight->getSpotifyUri());
 

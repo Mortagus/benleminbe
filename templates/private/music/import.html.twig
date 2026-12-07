@@ -109,7 +109,7 @@
                     <article class="private-stat-card">
                         <p class="private-stat-card__label">Fichiers JSON</p>
                         <strong>{{ result.summary.file_count }}</strong>
-                        <span>{{ result.summary.music_files_detected }} fichier{{ result.summary.music_files_detected > 1 ? 's' : '' }} musical{{ result.summary.music_files_detected > 1 ? 'aux' : '' }}</span>
+                        <span>{{ result.summary.music_files_detected }} {{ result.summary.music_files_detected > 1 ? 'fichiers musicaux' : 'fichier musical' }}</span>
                     </article>
                     <article class="private-stat-card">
                         <p class="private-stat-card__label">Lots</p>

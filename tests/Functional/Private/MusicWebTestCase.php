@@ -37,7 +37,7 @@ abstract class MusicWebTestCase extends WebTestCase
     {
         $client = static::createClient();
         $crawler = $client->request('GET', '/private/login');
-        $form = $crawler->selectButton('Se connecter')->form([
+        $form = $crawler->filter('form.private-form')->selectButton('Se connecter')->form([
             '_username' => 'private_admin',
             '_password' => 'private-dev-password',
         ]);

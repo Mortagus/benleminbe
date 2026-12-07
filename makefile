@@ -17,6 +17,8 @@ GPT_DOCS_OUTPUT ?= var/gpt/consolidated-markdown-context.md
 deploy:
 	git pull --rebase
 	composer install --no-dev --optimize-autoloader --no-interaction
+	# Drop the compiled prod container before any console command: it may not match the updated vendors.
+	rm -rf var/cache/prod
 	mkdir -p var/log
 	touch var/log/cv-downloads.log
 	chmod 664 var/log/cv-downloads.log

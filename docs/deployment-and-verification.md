@@ -83,13 +83,15 @@ Ordre des operations:
 
 1. `git pull --rebase`
 2. `composer install --no-dev --optimize-autoloader --no-interaction`
-3. preparation du fichier de log `var/log/cv-downloads.log`
-4. `make migrate MIGRATION_ENV=prod`
-5. `cache:clear --env=prod`
-6. `cache:warmup --env=prod`
-7. `asset-map:compile --env=prod`
-8. generation du sitemap
-9. `make private-prod-check`
+3. suppression de `var/cache/prod` : le conteneur compile du deploiement precedent peut ne plus correspondre aux paquets mis a jour, et `make migrate` planterait en le chargeant (incident du 2026-12-07 avec DoctrineBundle 3.4)
+4. preparation du fichier de log `var/log/cv-downloads.log`
+5. `make migrate MIGRATION_ENV=prod`
+6. `cache:clear --env=prod`
+7. `cache:warmup --env=prod`
+8. `importmap:install --env=prod`
+9. `asset-map:compile --env=prod`
+10. generation du sitemap
+11. `make private-prod-check`
 
 Usage typique:
 

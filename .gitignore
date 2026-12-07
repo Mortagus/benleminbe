@@ -88,3 +88,6 @@ Thumbs.db
 /phpunit.xml
 /.phpunit.cache/
 ###< phpunit/phpunit ###
+
+# Symfony config JSON schema, regenerated on cache:clear (IDE autocompletion only)
+/config/schema.json

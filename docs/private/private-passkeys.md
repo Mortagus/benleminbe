@@ -90,8 +90,8 @@ Les parametres relies a WebAuthn sont definis dans `config/services.yaml`:
 
 Valeurs attendues:
 
-- local: `app.webauthn.rp_id = localhost`
-- local: `app.webauthn.origin = http://localhost:8000`
+- local: `app.webauthn.rp_id = benleminbe.localhost`
+- local: `app.webauthn.origin = http://benleminbe.localhost:8001`
 - production: `app.webauthn.rp_id = benlemin.be`
 - production: `app.webauthn.origin = https://benlemin.be`
 
@@ -210,7 +210,7 @@ Cause:
 
 Resolution:
 
-- utiliser `http://localhost:8000` pour les tests locaux;
+- utiliser `http://benleminbe.localhost:8001` pour les tests locaux (RP ID local devenu `benleminbe.localhost`; les passkeys locales enregistrees pour `localhost` sont a recreer);
 - afficher cote front un message explicite quand le hostname ne correspond pas au RP ID.
 
 ### 2. Token CSRF manquant dans le POST d'enregistrement

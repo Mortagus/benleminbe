@@ -121,9 +121,9 @@ Variables utiles:
 make private-prod-check PRIVATE_BASE_URL=https://example.com
 ```
 
-En local, on peut aussi pointer le check vers `http://127.0.0.1:8000` quand un serveur Symfony tourne deja.
+En local, on peut aussi pointer le check vers `http://127.0.0.1:8001` quand un serveur Symfony tourne deja.
 
-Pour les ceremonies WebAuthn manuelles, utiliser `http://localhost:8000` ou HTTPS local, pas `http://127.0.0.1:8000`.
+Pour les ceremonies WebAuthn manuelles, utiliser `http://benleminbe.localhost:8001` (port fixe de `make serv`), pas `http://127.0.0.1:8001`.
 
 Usage typique:
 
@@ -159,7 +159,7 @@ make private-prod-auth-check PRIVATE_BASE_URL=https://example.com PRIVATE_ADMIN_
 Pour l'automatisation locale ou CI, fournir aussi le mot de passe de secours sans interaction:
 
 ```bash
-make private-prod-auth-check PRIVATE_BASE_URL=http://127.0.0.1:8000 PRIVATE_ADMIN_PASSWORD=private-dev-password
+make private-prod-auth-check PRIVATE_BASE_URL=http://127.0.0.1:8001 PRIVATE_ADMIN_PASSWORD=private-dev-password
 ```
 
 Le mot de passe ne doit jamais etre journalise.

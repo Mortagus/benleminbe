@@ -166,12 +166,15 @@ function setStatus(container, message, type = 'info') {
 }
 
 function getSecureContextMessage() {
-    return "WebAuthn nécessite un contexte sécurisé. Utilise `https://benlemin.be` en production ou `http://localhost:8000` en local.";
+    return "WebAuthn nécessite un contexte sécurisé. Utilise `https://benlemin.be` en production ou `http://benleminbe.localhost:8001` en local.";
 }
 
 function isLoopbackOrigin() {
-    return window.location.hostname === 'localhost'
-        || window.location.hostname === '::1';
+    const hostname = window.location.hostname;
+
+    return hostname === 'localhost'
+        || hostname.endsWith('.localhost')
+        || hostname === '::1';
 }
 
 function setButtonLoading(button, isLoading) {

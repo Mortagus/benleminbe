@@ -8,8 +8,8 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     app.music_import_batch_size: 100
-    app.webauthn.rp_id: 'localhost'
-    app.webauthn.origin: 'http://localhost:8000'
+    app.webauthn.rp_id: 'benleminbe.localhost'
+    app.webauthn.origin: 'http://benleminbe.localhost:8001'
     app.webauthn.debug_log_enabled: '%kernel.debug%'
 
 when@test:

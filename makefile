@@ -40,7 +40,7 @@ cc: reload_assets
 	php bin/console cache:clear
 
 serv:
-	symfony local:server:start
+	symfony local:server:start --port=8001
 
 cv:
 	php bin/console app:cv:generate

@@ -5,12 +5,12 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-07 09:54'
-updated_date: '2026-11-07 11:38'
+updated_date: '2026-12-09 14:50'
 labels:
   - lab
   - 3d
 dependencies:
-  - TASK-6.13
+  - TASK-6.14
 documentation:
   - docs/en-cours/boids-3d-projet.md
 parent_task_id: TASK-6

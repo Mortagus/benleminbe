@@ -24,17 +24,17 @@ final class CvWebTest extends WebTestCase
         self::assertNotNull($client->getResponse()->getEtag());
     }
 
-    public function testTheFrenchRouteFallsBackToTheEnglishCvWhileNoFrenchPdfExists(): void
+    /**
+     * The English fallback for a locale without PDF is covered by CvProviderTest.
+     */
+    public function testTheFrenchCvIsServedOnTheFrenchRoute(): void
     {
-        if (is_file(dirname(__DIR__, 3) . '/cv/build/cv.fr.pdf')) {
-            self::markTestSkipped('A French CV PDF exists.');
-        }
-
         $client = static::createClient();
         $client->request('GET', '/fr/cv');
 
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString('Benjamin_Lemin_CV_en.pdf', (string) $client->getResponse()->headers->get('Content-Disposition'));
+        self::assertResponseHeaderSame('Content-Type', 'application/pdf');
+        self::assertStringContainsString('Benjamin_Lemin_CV_fr.pdf', (string) $client->getResponse()->headers->get('Content-Disposition'));
     }
 
     public function testAnUnchangedCvIsNotSentAgain(): void

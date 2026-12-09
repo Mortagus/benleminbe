@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+#
+# CV of Benjamin Lemin, general version (French).
+# Faithful translation of benjamin_lemin_cv.yaml (English): same facts, same structure.
+# Any content change must be applied to both files.
+# Source of truth: ../super-cv/ (see ../CLAUDE.md for the rules).
+#
+# Choices applied (Benj, 2026-10-31, 2026-11-01 and 2026-12-09):
+#   - no photo, no date of birth, no marital status, no interests section
+#   - no freelance wording, no VAT, no rate, no availability line (put it in the cover message)
+#   - one sentence about looking for a salaried position, without contract conditions
+#   - coaching: mainly through Superprof, no other platform named
+#   - Marge Delhaize is left out (personal proof of concept, not professional experience)
+#   - skill wording follows super-cv/skills/skill_matrix.md (honest levels), not the old FlowCV years
+
+cv:
+  name: Benjamin Lemin
+  headline: Développeur web expérimenté – PHP, Symfony & APIs
+  location: Hélécine, Belgique
+  email: benjamin@lemin.be
+  website: https://benlemin.be
+  # Phone and links are custom connections: the flowcv theme ignores design.header settings,
+  # so the built-in phone field would print the national format (0495 ...) and bare usernames.
+  custom_connections:
+    - fontawesome_icon: phone
+      placeholder: "+32 495 85 19 19"
+      url:
+    - fontawesome_icon: linkedin
+      placeholder: linkedin.com/in/benlem
+      url: https://linkedin.com/in/benlem
+    - fontawesome_icon: github
+      placeholder: github.com/Mortagus
+      url: https://github.com/Mortagus
+    - fontawesome_icon: language
+      placeholder: "Français – Anglais"
+      url:
+
+  sections:
+    Profil:
+      - >-
+        Développeur web expérimenté, orienté backend, avec plus de 15 ans de PHP : conception,
+        maintenance et évolution de plateformes web en production pour des clients des médias, de la
+        finance, du commerce, de la logistique, de l'agriculture et de la santé. Symfony 2 à 3 en
+        production (marketplace, services d'API REST, ERP), avec Doctrine, Twig et Composer, et
+        Symfony 8 / PHP 8.4 sur un site personnel dont le dépôt GitHub est public. Six ans de
+        Drupal 7 à 10 sur de grandes plateformes des médias, du commerce et de la santé. Solide en
+        API REST et SOAP, authentification unique (OAuth 2.0, ADFS), intégrations tierces, et
+        évolution pragmatique de systèmes existants plutôt que leur réécriture. Habitué aux
+        environnements de consultance et aux équipes Agile. À la recherche d'un poste salarié.
+
+    Expérience professionnelle:
+      - company: Contraste Digital
+        position: Développeur backend PHP / Drupal et consultant
+        location: Braine-l'Alleud, Belgique
+        start_date: 2019-11
+        end_date: 2025-10
+        summary: Maintenance et évolution de plateformes web en production pour des clients des médias, du commerce et de la santé, principalement en PHP, Drupal et bases de données relationnelles, au sein d'équipes projet composées de développeurs, product owners et chefs de projet (revues de code, discussions techniques).
+        highlights:
+          - "**Hôpitaux Iris Sud (03/2022 – 07/2022) :** développeur backend principal du site Drupal 9 de quatre hôpitaux, leur principal canal de communication avec le public et de prise de rendez-vous ; petites fonctionnalités du site, recherche de praticiens avec prise de rendez-vous via Progenda, et module Drupal sur mesure d'authentification unique pour l'intranet (ADFS, OAuth 2.0) avec restrictions par adresse IP."
+          - "**Rossel – plateforme SSO MoveIT (11/2023 – 05/2024) :** développement de deux microservices Go (Gin) pour la nouvelle plateforme d'authentification unique, définition des structures de messages Kafka (REST pour les appels synchrones, Kafka pour les événements), centralisation des logs avec la stack ELK ; deux équipes Scrum, pipelines Azure DevOps."
+          - "**Stanhome FR/IT (2021 – 2022) :** plateforme e-commerce sous Drupal Commerce ; recherche de produits et navigation à facettes avec Elasticsearch, localisateur de revendeurs avec l'API Google Maps, synchronisation des données de vente avec Salesforce, puis adaptation de la plateforme au marché italien."
+          - "**Famille Chrétienne (2020) :** avec un autre développeur backend, transformation de la plateforme éditoriale propre à Rossel (Drupal 7) en base en marque blanche par la suppression des dépendances codées en dur, et écriture d'un script Bash qui initialise une nouvelle instance à partir d'un dossier vide."
+          - "**Plateformes du groupe Rossel :** renfort à la demande sur une vingtaine de projets, dont quelques mois dans l'équipe de maintenance (mises à jour, corrections de bugs) et du travail de thème Drupal pour Le Soir et pour une quinzaine de sites des groupes Sudpresse et La Voix du Nord ; aide à un développeur junior pour maintenir une application Symfony complexe."
+          - "Stack : PHP, Drupal 7 à 10, MySQL/MariaDB, Go, Kafka, Docker, Elasticsearch, Azure DevOps."
+
+      - company: Blubird
+        position: Développeur backend PHP / consultant
+        location: Tubize et Auderghem (chez les clients)
+        start_date: 2018-04
+        end_date: 2019-07
+        highlights:
+          - "**Delcampe (04/2018 – 03/2019) :** corrections de bugs et nouvelles fonctionnalités sur une marketplace Symfony 3.1 modulaire (internationale, multilingue) au sein d'une équipe Scrum de 10 personnes ; maintenance des API REST et SOAP utilisées par le client desktop ; revues de code obligatoires, tests PHPUnit, Jasmine et CasperJS exécutés dans des pipelines GitLab CI/CD."
+          - "**Keytrade Bank (04/2019 – 07/2019) :** maintenance et débogage du site public, de l'extranet et de l'intranet (PHP 5.6 legacy) dans un environnement bancaire réglementé aux procédures de mise en production strictes."
+          - "Stack : PHP 5.6/7, Symfony 3.1, MariaDB, MySQL, SQL Server, REST/SOAP, Docker, GitLab CI/CD, Jenkins, SVN."
+
+      - company: Isobar Belgium
+        position: Développeur web
+        location: Auderghem (Bruxelles), Belgique
+        start_date: 2017-06
+        end_date: 2018-03
+        highlights:
+          - Fonctionnalités et maintenance sur plusieurs projets clients dans une agence digitale au rythme soutenu, dont des sites de marque pour AB InBev (Jupiler, Leffe, Hoegaarden), un site événementiel pour Honda, un générateur de codes promotionnels et des templates d'e-mails responsives.
+          - Travail backend et frontend sur des bases de code Drupal, WordPress, Laravel et Zend Framework.
+          - "Stack : PHP, JavaScript, jQuery, MySQL, Git."
+
+      - company: Adneom
+        position: Développeur backend PHP / consultant
+        location: Luxembourg et Auderghem (chez les clients)
+        start_date: 2016-07
+        end_date: 2017-06
+        highlights:
+          - "**Logic-Immo (11/2016 – 06/2017) :** en binôme avec un lead developer sur un nouveau service de stockage et de diffusion d'images pour les annonces immobilières (Symfony, API REST, stockage AWS, CDN) ; début du développement de l'API de stockage et de récupération avant la fin de la mission."
+          - "**Flash Global – Easy4Pro (07/2016 – 09/2016) :** contribution au prototype d'une plateforme d'orchestration logistique construite sur une large base de code Zend Framework existante, dans une équipe mixte de développeurs internes et de consultants."
+          - "Stack : PHP 5.6/7, Symfony 2/3, Zend Framework, MariaDB, MySQL, Solr, Docker, Git (GitFlow), Jira/Confluence."
+
+      - company: Financial Communication Consult (F2C)
+        position: Développeur backend PHP
+        location: Esch-sur-Alzette, Luxembourg
+        start_date: 2015-01
+        end_date: 2015-08
+        highlights:
+          - Sur Publifund, une plateforme qui collecte les données de fonds d'investissement et génère les documents réglementaires KIID, développement et maintenance des générateurs PDF (PDFLib) et des pages de listing dans un large monolithe PHP legacy.
+          - Maintenance des robots qui collectent et valident les données financières via des tâches cron ; travail avec MySQL et une archive MongoDB de plusieurs centaines de gigaoctets.
+          - Analyse de problèmes de performance dans le traitement des données et la génération des documents.
+          - "Stack : PHP, MySQL, MongoDB, PDFLib, Linux, cron, Git."
+
+      - company: Sogesa
+        position: Analyste-développeur (web full-stack)
+        location: Floriffoux, Belgique
+        start_date: 2011-11
+        end_date: 2014-12
+        highlights:
+          - Conception et évolution, à partir de zéro, d'un ERP interne pour une société de gestion de terres agricoles (environ 7 utilisateurs) ; seul développeur la première année, puis binôme auto-organisé avec un autre développeur junior, en portant la connaissance du métier.
+          - Analyse des processus des agronomes avec les experts métier, conception de la base de données, développement du backend et de l'interface (parcelles et campagnes, bons de travail exportés vers Excel, facturation, commandes et stock).
+          - Gestion du déploiement et du contrat avec l'hébergeur ; adoption de pratiques modernes après un audit de code externe.
+          - "Stack : PHP, Symfony 2 (administration), MySQL, JavaScript, jQuery, Bootstrap, SVN puis Git."
+
+      - company: CBMN (Centre de Biophysique Moléculaire Numérique)
+        position: Analyste-développeur (Perl), stage de fin d'études
+        location: Gembloux, Belgique
+        start_date: 2010-02
+        end_date: 2010-05
+        highlights:
+          - Conception d'une base de données MySQL et écriture de scripts Perl et Bash qui récupèrent et importent automatiquement des séquences ADN pour un programme de recherche sur le streptocoque du groupe B.
+          - Réduction du temps d'import de plusieurs heures à quelques minutes (insertions par lots, clés étrangères différées).
+
+    Enseignement et coaching (en parallèle de l'emploi):
+      - company: Coaching individuel
+        position: Coach privé en programmation
+        location: À distance et en présentiel
+        start_date: 2021-10
+        end_date: present
+        highlights:
+          - "Principalement via Superprof, coaching de développeurs en poste (surtout sur des projets Drupal et PHP) et d'étudiants en développement backend, SQL, Git, débogage et structuration de projet : une dizaine d'apprenants, environ 1 000 heures, dont un apprenant suivi chaque semaine pendant près de cinq ans."
+
+    Formation:
+      - institution: Technobel
+        area: Développement IA
+        degree: Formation à temps plein
+        location: Namur, Belgique
+        start_date: 2026-10
+        end_date: 2026-12
+        highlights:
+          - Python, intégration de LLM, prompt engineering, Retrieval-Augmented Generation (RAG), agents IA, tool calling et applications basées sur des API, à travers des projets pratiques.
+      - institution: Technofutur TIC
+        area: Développeur Web Apps
+        degree: Formation à temps plein
+        location: Gosselies, Belgique
+        start_date: 2016-01
+        end_date: 2016-07
+      - institution: Haute Ecole de la Province de Liège
+        area: Bachelier en informatique et systèmes (informatique industrielle)
+        degree: Bachelier, avec distinction
+        location: Seraing, Belgique
+        start_date: 2007-09
+        end_date: 2010-06
+    Compétences:
+      - label: Backend
+        details: PHP (plus de 15 ans, jusqu'à PHP 8.4) ; Symfony 2 à 3 en production, Symfony 8 sur PHP 8.4 pour mon site personnel, dépôt public sur GitHub ; Doctrine, Twig, Composer ; Drupal 7 à 10 (modules sur mesure) ; SQL, Bash ; Go (un projet de microservices)
+      - label: API et intégration
+        details: Conception d'API REST (plus de 10 ans), SOAP, authentification unique OAuth 2.0 / ADFS (deux projets), Salesforce, Kafka (un projet)
+      - label: Architecture
+        details: Architecture backend, monolithes modulaires, architecture de CMS, évolution de systèmes legacy, design patterns, SOLID, DTO
+      - label: Bases de données
+        details: MySQL, MariaDB ; notions de PostgreSQL, SQL Server, MongoDB, Elasticsearch, Solr
+      - label: DevOps et outils
+        details: Docker (depuis 2016), pipelines CI/CD (GitLab CI, Azure DevOps, Jenkins), ligne de commande Linux, Git, Jira, Confluence, PhpStorm
+      - label: Frontend
+        details: HTML, CSS/SCSS, JavaScript (ES6+), jQuery, Bootstrap
+      - label: Qualité
+        details: PHPUnit, revue de code, équipes Agile / Scrum
+      - label: IA et Python
+        details: Python (en formation), API de LLM, RAG et agents (en formation) ; Claude Code et Codex (pratique personnelle)
+
+    Certifications:
+      - label: EXIN Agile Scrum Foundation
+        details: "2020"
+
+design:
+  theme: flowcv
+
+locale:
+  language: french

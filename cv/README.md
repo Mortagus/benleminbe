@@ -9,18 +9,20 @@ que ce qui est nécessaire au rendu et publiable dans un dépôt public.
 
 ## Contenu
 
-| Chemin                          | Rôle                                                                   |
-| ------------------------------- | ---------------------------------------------------------------------- |
-| `cv.en.yaml`                    | CV anglais, copie de `rendercv/benjamin_lemin_cv.yaml` du projet CV    |
-| `cv.fr.yaml`                    | CV français, à déposer ici quand il existera (une langue = un fichier) |
-| `flowcv/`                       | Thème Typst, copie de `rendercv/flowcv/` du projet CV                  |
-| `build/cv.<locale>.pdf`         | PDF générés, versionnés et servis en production                        |
-| `build/cv.<locale>.fingerprint` | Empreinte des sources qui ont produit le PDF                           |
+| Chemin                          | Rôle                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `cv.en.yaml`                    | CV anglais, copie de `rendercv/benjamin_lemin_cv.yaml` du projet CV     |
+| `cv.fr.yaml`                    | CV français, copie de `rendercv/benjamin_lemin_cv_fr.yaml` du projet CV |
+| `flowcv/`                       | Thème Typst, copie de `rendercv/flowcv/` du projet CV                   |
+| `build/cv.<locale>.pdf`         | PDF générés, versionnés et servis en production                         |
+| `build/cv.<locale>.fingerprint` | Empreinte des sources qui ont produit le PDF                            |
 
 Le thème doit rester à côté des fichiers YAML : RenderCV cherche le dossier du
 thème (`design.theme`) dans le même dossier que le fichier d'entrée.
 
-Tant que `cv.fr.yaml` n'existe pas, `/fr/cv` sert le PDF anglais.
+Une langue sans PDF généré est servie en anglais (repli de `/{_locale}/cv`).
+Le CV français est une traduction fidèle de l'anglais : toute modification de
+contenu se fait dans les deux fichiers.
 
 ## Mettre à jour le CV
 

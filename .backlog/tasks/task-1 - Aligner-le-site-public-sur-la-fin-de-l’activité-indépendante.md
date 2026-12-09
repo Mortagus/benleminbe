@@ -1,11 +1,11 @@
 ---
 id: TASK-1
 title: Aligner le site public sur la fin de l’activité indépendante
-status: In Progress
+status: Done
 assignee:
   - Codex
 created_date: '2026-09-22 07:25'
-updated_date: '2026-12-05 08:58'
+updated_date: '2026-12-09 15:01'
 labels:
   - content
   - public-site
@@ -62,4 +62,14 @@ L’activité d’indépendant complémentaire de Benjamin Lemin est définitive
 - Les quatre CV PDF restent à traiter dans TASK-1.1, dont le cadrage reprend les décisions définitives. La tâche principale reste ouverte. Aucun staging ni commit effectué dans cette passe ; index vide. Les anciens artefacts var/gpt/review-independent-status restent obsolètes.
 
 2026-12-05: the remaining point is resolved. Benj removed the `privacy_policy.sections.retention.paragraphs.4` reference from templates/pages/privacy_policy.html.twig (key absent from both YAML files). Only TASK-1.1 (PDF résumés) keeps this task open.
+
+2026-12-09: TASK-1.1 is Done (PDF rendering pipeline, /{_locale}/cv route). The only remaining work keeping this task open is TASK-1.2 (CV content: French CV and profile alignment).
+
+2026-12-09: TASK-1.2 Done (French CV, CVs aligned). All subtasks complete; task closed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The public site no longer presents Benjamin Lemin as an active freelancer: content, metadata, vCard, legal pages and links follow the salaried job search positioning (experienced web developer), while historical consulting experience is kept. The CV PDFs are rendered from the site (TASK-1.1, route /{_locale}/cv) and their content, now in English and French, follows the same positioning (TASK-1.2).
+<!-- SECTION:FINAL_SUMMARY:END -->

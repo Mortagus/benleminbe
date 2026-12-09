@@ -12,7 +12,7 @@
 
 cv:
   name: Benjamin Lemin
-  headline: Senior Backend Developer – PHP, Symfony & APIs
+  headline: Experienced Web Developer – PHP, Symfony & APIs
   location: Hélécine, Belgium
   email: benjamin@lemin.be
   website: https://benlemin.be
@@ -35,14 +35,14 @@ cv:
   sections:
     Summary:
       - >-
-        Senior backend developer with 15+ years of PHP, building, maintaining and evolving
+        Experienced web developer, backend-focused, with 15+ years of PHP, building, maintaining and evolving
         production web platforms for media, finance, retail, logistics, agriculture and healthcare
         clients. Symfony 2 to 3 in production (marketplace, REST API services, ERP), with Doctrine,
         Twig and Composer throughout, and Symfony 8 / PHP 8.4 on a personal website with a public GitHub
         repository. Six years of Drupal 7 to 10 on large media, retail and healthcare
         platforms. Strong on REST and SOAP APIs, single sign-on (OAuth 2.0, ADFS), third-party
         integrations, and evolving existing systems pragmatically rather than rewriting them.
-        Used to consulting environments and Agile teams.
+        Used to consulting environments and Agile teams. Looking for a salaried position.
 
     Experience:
       - company: Contraste Digital
@@ -127,7 +127,7 @@ cv:
         start_date: 2021-10
         end_date: present
         highlights:
-          - "Coach working developers (mostly on Drupal and PHP projects) and students on backend development, SQL, Git, debugging and project structure: about 10 learners, around 1,000 hours, one learner followed weekly for almost five years."
+          - "Mainly through Superprof, coach working developers (mostly on Drupal and PHP projects) and students on backend development, SQL, Git, debugging and project structure: about 10 learners, around 1,000 hours, one learner followed weekly for almost five years."
 
     Education:
       - institution: Technobel

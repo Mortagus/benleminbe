@@ -5,7 +5,7 @@ status: Done
 assignee:
   - Codex
 created_date: '2026-09-22 07:25'
-updated_date: '2026-12-09 15:01'
+updated_date: '2026-12-09 15:05'
 labels:
   - content
   - public-site
@@ -66,6 +66,8 @@ L’activité d’indépendant complémentaire de Benjamin Lemin est définitive
 2026-12-09: TASK-1.1 is Done (PDF rendering pipeline, /{_locale}/cv route). The only remaining work keeping this task open is TASK-1.2 (CV content: French CV and profile alignment).
 
 2026-12-09: TASK-1.2 Done (French CV, CVs aligned). All subtasks complete; task closed.
+
+2026-12-09: Benj pushed, deployed and checked in production that /en/cv and /fr/cv serve the English and French CVs. Task confirmed done by Benj. Known follow-up outside this task: the CV layout (flowcv theme) still needs work.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -6,23 +6,21 @@ Au début d'une nouvelle session de travail, lire en priorité :
 
 1. [README.md](README.md)
 2. [docs/documentation-index.md](docs/documentation-index.md)
-3. [docs/project-architecture.md](docs/project-architecture.md)
-4. [docs/documentation-architecture.md](docs/documentation-architecture.md)
-5. [docs/documentation-routing.md](docs/documentation-routing.md)
-6. [docs/development-workflow.md](docs/development-workflow.md)
 
-Ces six fichiers donnent le contexte global, l'organisation documentaire, l'architecture actuelle du projet, le routage pratique des documents et le workflow de développement.
+Ces deux fichiers donnent le contexte global et l'index de la documentation. Les documents ci-dessous se lisent seulement quand la tâche le demande.
 
 ## Documentation Par Sujet
 
+* Architecture du code, avant une modification structurante : [docs/project-architecture.md](docs/project-architecture.md)
+* Organisation documentaire, avant de créer ou déplacer un document : [docs/documentation-architecture.md](docs/documentation-architecture.md)
 * Contenu public et sources de vérité : [docs/content-workflow.md](docs/content-workflow.md)
 * Travaux actifs : [docs/en-cours/](docs/en-cours/)
 * Travaux terminés et historique : [docs/termines/](docs/termines/)
 * Lab et DnD Initiative Tracker : [docs/lab/](docs/lab/)
 * Corpus éditorial professionnel : [docs/editorial/](docs/editorial/)
 * Sécurité de la zone privée : [docs/private/private-security-recommendations.md](docs/private/private-security-recommendations.md)
-* Routage documentaire : [docs/documentation-routing.md](docs/documentation-routing.md)
-* Workflow de développement et tickets : [docs/development-workflow.md](docs/development-workflow.md)
+* Routage documentaire, pour savoir où écrire ou chercher une information : [docs/documentation-routing.md](docs/documentation-routing.md)
+* Workflow de développement et tickets, avant de créer ou reprendre un ticket : [docs/development-workflow.md](docs/development-workflow.md)
 
 ## Commandes De Verification
 

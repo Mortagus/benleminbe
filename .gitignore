@@ -91,3 +91,6 @@ Thumbs.db
 
 # Symfony config JSON schema, regenerated on cache:clear (IDE autocompletion only)
 /config/schema.json
+
+# Claude Code local settings (per machine)
+/.claude/settings.local.json

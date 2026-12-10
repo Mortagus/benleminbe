@@ -768,6 +768,7 @@ describe('boids following the roost in 3D', () => {
         return { vertical: vertical / samples, rotation: rotation / samples, travel: (highest - lowest) / half[1], nearest: nearest / nearestSamples, farthest, lonelyShare: alone / aloneChecked };
     }
 
+    // Explicit 30 s timeout: a long simulation that takes up to 3.6 s (500 boids) when idle, too close to Vitest's 5 s default on a loaded machine.
     test.each([
         [200, 1],
         [200, 2],
@@ -784,7 +785,7 @@ describe('boids following the roost in 3D', () => {
         // A few boids on their own for a moment are part of the effect; many are not.
         expect(result.lonelyShare).toBeLessThan(0.03);
         expect(result.farthest).toBeLessThan(1.15);
-    });
+    }, 30000);
 });
 
 describe('boids that sense the pointer', () => {

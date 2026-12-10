@@ -18,7 +18,7 @@ Livré (commits `6fe7817`, `abab182`, `e4a8086`) :
 
 Constat à garder en tête : sans perturbation, le groupe converge vers un bloc unique qui vole en ligne droite (polarisation proche de 1). Le pointeur permet de le casser. Un petit bruit de direction par boid (« wander ») est une piste possible, qui demanderait de passer un générateur aléatoire à `stepFlock`.
 
-Point technique ouvert : des tests JS (DnD, Simon, et même ceux des boids) expirent de façon intermittente sous charge et peuvent bloquer le hook pre-commit. Sans lien avec les boids ; un contournement est en place, voir [vitest-timeouts-notes.md](vitest-timeouts-notes.md).
+Point technique résolu le 2026-12-10 : les expirations intermittentes de tests JS venaient de sauts de l'horloge de WSL2, sans lien avec les boids. Les tests de simulation lents ont désormais un timeout explicite, voir [vitest-timeouts-notes.md](../termines/audits/vitest-timeouts-notes.md).
 
 ## Lot B : Performance À Grand Effectif
 

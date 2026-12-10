@@ -19,6 +19,7 @@ Ces documents restent utiles pour comprendre les décisions passées, mais l'ét
 - [Audit architecture - phase 8](audits/site-architecture-audit-phase-8.md)
 - [Audit Lighthouse local - 2026-05-21](audits/lighthouse-audit-2026-05-21.md)
 - [Audit Lighthouse production - 2026-05-21](audits/lighthouse-production-audit-2026-05-21.md)
+- [Timeouts intermittents des tests Vitest](audits/vitest-timeouts-notes.md)
 
 ## Plans
 

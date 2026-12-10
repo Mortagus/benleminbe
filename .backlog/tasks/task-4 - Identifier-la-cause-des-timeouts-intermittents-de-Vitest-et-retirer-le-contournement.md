@@ -3,11 +3,11 @@ id: TASK-4
 title: >-
   Identifier la cause des timeouts intermittents de Vitest et retirer le
   contournement
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-07 08:04'
-updated_date: '2026-12-09 15:30'
+updated_date: '2026-12-10 13:36'
 labels:
   - testing
   - tech-debt
@@ -15,7 +15,16 @@ dependencies: []
 references:
   - vitest.config.mjs
 documentation:
-  - docs/en-cours/vitest-timeouts-notes.md
+  - docs/termines/audits/vitest-timeouts-notes.md
+modified_files:
+  - vitest.config.mjs
+  - tests/js/lab/simulations/flocking.test.js
+  - tests/js/lab/simulations/avoidance.test.js
+  - tests/js/lab/simulations/shape.test.js
+  - docs/termines/audits/vitest-timeouts-notes.md
+  - docs/termines/archive-index.md
+  - docs/en-cours/current-work-index.md
+  - docs/en-cours/boids-evolutions-notes.md
 priority: low
 ordinal: 8000
 ---
@@ -28,9 +37,9 @@ Des tests JS sans lien entre eux (DnD, Simon, boids, y compris des tests synchro
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 La cause du gel du processus de test sous charge est identifiée ou écartée avec des preuves
-- [ ] #2 Le contournement `testTimeout` de `vitest.config.mjs` est retiré ou réduit, ou son maintien est justifié dans la note
-- [ ] #3 `docs/en-cours/vitest-timeouts-notes.md` est à jour, ou déplacé vers `docs/termines/` une fois la tâche close
+- [x] #1 La cause du gel du processus de test sous charge est identifiée ou écartée avec des preuves
+- [x] #2 Le contournement `testTimeout` de `vitest.config.mjs` est retiré ou réduit, ou son maintien est justifié dans la note
+- [x] #3 `docs/en-cours/vitest-timeouts-notes.md` est à jour, ou déplacé vers `docs/termines/` une fois la tâche close
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -70,4 +79,12 @@ Then removed `testTimeout: 20000` (and its comment) from vitest.config.mjs. Thre
 Change made, NOT yet verified: per-test timeout `30000` as the third argument of that `test.each(...)` in tests/js/lab/simulations/flocking.test.js (with a comment), keeping Vitest's 5 s default everywhere else. The verification run (3 idle + 4 under 16 busy loops) was interrupted before it ran.
 
 Working tree state: uncommitted changes in vitest.config.mjs and tests/js/lab/simulations/flocking.test.js. Doc note not updated yet. Resume at plan step 5.
+
+2026-12-10, verification (plan step 5). timesyncd still disabled. Idle: 3/3 full runs green (384/384). Under load (16 busy loops on 12 cores): 4/4 runs failed, always the same 6 tests, with real durations (~9 s reported for a 5 s limit): avoidance 'flock among obstacles', flocking 'roost in 3D' 500 boids, shape.test.js 4 cases. Not clock jumps: genuinely heavy simulations (2-3.6 s idle) that the global 20 s workaround had also hidden. Decision (Benj): per-test 30 s timeout on these, as for the trees test; option of a dedicated 'slow' Vitest project deferred to TASK-17. After the change: 3/3 idle and 4/4 under load green, make check green. npm run lint:md fails on pre-existing files (AGENTS.md, other docs), none of the files changed here.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Root cause of the intermittent Vitest timeouts: Vitest 3.2.6 checks the timeout of a synchronous test with Date.now() (wall clock), and the WSL2 wall clock jumped by ±26 s every 5-15 s because systemd-timesyncd and Hyper-V hv_utils fought over it. Fix: systemd-timesyncd disabled in WSL (system-level, by Benj); global testTimeout: 20000 removed from vitest.config.mjs; explicit 30 s per-test timeouts on the genuinely slow simulation tests (flocking trees and roost 3D, avoidance among obstacles, shape sheet vs ball), which otherwise fail deterministically under CPU load. Verified: 3 idle + 4 loaded full runs green (384/384), make check green. Note moved to docs/termines/audits/vitest-timeouts-notes.md. Follow-up: TASK-17 (dedicated slow Vitest project). Risk: reinstalling the WSL distribution re-enables timesyncd.
+<!-- SECTION:FINAL_SUMMARY:END -->

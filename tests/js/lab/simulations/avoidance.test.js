@@ -243,6 +243,7 @@ describe('a flock among obstacles', () => {
         return stats.obstacles;
     }
 
+    // Explicit 30 s timeout: a long simulation that takes about 2.7 s when idle, too close to Vitest's 5 s default on a loaded machine.
     test('almost never needs the safety net when it avoids, and often does when it does not', () => {
         for (const seed of [1, 2, 3]) {
             const without = interventions(false, seed);
@@ -252,5 +253,5 @@ describe('a flock among obstacles', () => {
             // Measured: about a hundred times fewer last-minute corrections. Allow a wide margin.
             expect(withAvoidance).toBeLessThan(without / 20);
         }
-    });
+    }, 30000);
 });

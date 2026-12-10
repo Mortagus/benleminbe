@@ -69,6 +69,7 @@ describe('the default 3D flock is a sheet that ripples, not a ball that moves as
         expect(DEFAULT_PARAMETERS_3D.waveWeight).toBe(0.7);
     });
 
+    // Explicit 30 s timeout: a long simulation that takes 2 to 3 s when idle, too close to Vitest's 5 s default on a loaded machine.
     test.each([1, 2])('with the default settings (seed %d)', (seed) => {
         const result = fly(seed);
 
@@ -83,8 +84,9 @@ describe('the default 3D flock is a sheet that ripples, not a ball that moves as
         // But nobody is lost: few lonely boids, and none for long (measured 1.3 seconds at most; 400 frames is 6.7 seconds).
         expect(result.lonelyShare).toBeLessThan(0.02);
         expect(result.longestLonely).toBeLessThanOrEqual(400);
-    });
+    }, 30000);
 
+    // Explicit 30 s timeout: a long simulation that takes about 2.6 s when idle, too close to Vitest's 5 s default on a loaded machine.
     test.each([1, 2])('without the leaders and the wave it is a ball again (seed %d), which shows they are what makes the difference', (seed) => {
         const result = fly(seed, { pointerFraction: 1, waveWeight: 0 });
 
@@ -92,5 +94,5 @@ describe('the default 3D flock is a sheet that ripples, not a ball that moves as
         expect(result.polarization).toBeGreaterThan(0.96);
         expect(result.counterMoving).toBeLessThan(0.02);
         expect(result.groupMin).toBeGreaterThan(0.95);
-    });
+    }, 30000);
 });

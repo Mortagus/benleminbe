@@ -4,6 +4,10 @@ import { createRenderer, gridDimensions } from './renderer.js';
 
 const RANDOM_DENSITY = 0.25;
 const THEME_REFRESH_FRAMES = 30;
+// Same maximum height as the 2D boids canvas.
+const MAX_CANVAS_HEIGHT = 520;
+// Height kept for the sticky header, the hint and the button row below the canvas.
+const CONTROLS_ROOM = 240;
 
 const root = document.querySelector('[data-life-simulation]');
 
@@ -29,8 +33,9 @@ if (root) {
         generationsPerSecond: Number(speedInput.value),
     };
 
-    // The cell count is computed from the available width each time a new grid starts; a later resize only scales the cells.
-    const newDimensions = () => gridDimensions(container.clientWidth);
+    // The cell count is computed from the available space each time a new grid starts; a later resize only scales the cells.
+    // The height leaves room under the sticky header for the hint and the buttons, so a laptop screen shows them with the grid.
+    const newDimensions = () => gridDimensions(container.clientWidth, Math.min(MAX_CANVAS_HEIGHT, window.innerHeight - CONTROLS_ROOM));
 
     const updateCounters = () => {
         generationOutput.textContent = String(state.generation);

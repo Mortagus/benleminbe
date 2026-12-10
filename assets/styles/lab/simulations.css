@@ -81,6 +81,11 @@
     accent-color: var(--accent-text);
 }
 
+/* Read by the renderer for the lines between cells. */
+.life-canvas {
+    --life-grid-line: var(--color-outline-strong);
+}
+
 /* Game of Life: the canvas sets its own height from the number of rows; drawing must not scroll the page on touch screens. */
 .life-canvas canvas {
     touch-action: none;

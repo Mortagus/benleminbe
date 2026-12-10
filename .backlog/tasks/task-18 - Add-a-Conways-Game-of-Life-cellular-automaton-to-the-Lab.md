@@ -1,11 +1,11 @@
 ---
 id: TASK-18
 title: Add a Conway's Game of Life cellular automaton to the Lab
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-04 22:35'
-updated_date: '2026-12-10 14:36'
+updated_date: '2026-12-10 14:49'
 labels: []
 dependencies:
   - TASK-10
@@ -87,6 +87,8 @@ Same three-module split as the 2D boids (pure logic / rendering / DOM wiring), n
 5. Texts FR + EN in translations/lab.*.yaml (simulations.life.*, simulations.index.life.*).
 6. Tests and docs: LabWebTest (page OK, entrypoint loaded, menu active, card on index), docs/lab/simulations.md section.
 7. Verification: make check, test_php, Playwright screenshots desktop + mobile in .playwright-mcp/, Benj validates visually before commit.
+
+Final adjustments after Benj's review (2026-12-10): gridDimensions(width, maxHeight) with a 4:3 grid under 640 px, height capped at min(520, innerHeight - 240) by dropping rows (minimum 20); grid lines drawn in the gap between cells with --life-grid-line (--color-outline-strong). Executed approach otherwise as planned; deviations are listed in the implementation notes.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -95,4 +97,31 @@ Same three-module split as the 2D boids (pure logic / rendering / DOM wiring), n
 2026-12-10: requirements analysis done with Benj (requirements-analyst skill); acceptance criteria replaced and task moved from Draft to To Do. Next: propose a step-by-step implementation plan before coding.
 
 2026-12-10: plan approved by Benj, plus the text update of the /lab Simulations card and the simulations index meta description (they only mentioned boids/p5). Implemented as planned. Deviations: RULES is a plain key -> notation map and the rule <option> values are the notations; no resizeGrid (each new grid recomputes its size from the width, a resize only scales cells); cellsOnLine fills gaps in fast pointer strokes; selects use a .life-field class (the .boids-slider ::after default tick would show under them). Lab pages have no locale switch, so FR/EN parity was checked by a key-diff script, not a functional test. Verification: make check OK (Vitest 415 tests incl. 31 new), make test_php OK (152 tests), Playwright against symfony server :8001 (desktop 1280 light/dark, iPhone 13 touch): drawing/erasing, pattern, step, rule, counters, resize keeps cells, reduced motion starts paused, touch draws without scrolling, no console errors. Screenshots in .playwright-mcp/task-18/. Waiting for Benj's visual validation before commit.
+
+2026-12-10: page validated by Benj and committed (7aadfdf). Follow-up asked by Benj: 4:3 grid on narrow screens and a canvas that fits his 15.6" laptop (assumed 1536x730 viewport, 1920x1080 at 125 %). gridDimensions(width, maxHeight) now uses 4:3 under 640 px and caps the height (main.js: min(520, innerHeight - 240)) by dropping rows, minimum 20 rows. Measured: laptop 1228x695 -> 1228x483 (grid, hint and buttons visible under the sticky header), mobile 298x171 -> 298x224, desktop 1280x900 1164x512. make check OK. Screenshots laptop-after.png / mobile-after.png in .playwright-mcp/task-18/. Waiting for Benj's validation before the second commit.
+
+2026-12-10: grid lines added at Benj's request: one device pixel in the gap between cells (only when cells have a gap, >= 5 device px), colour from the CSS variable --life-grid-line set on .life-canvas to --color-outline-strong. Compared with --border in screenshots: --border too pale on white and nearly invisible in dark. make check OK. Screenshots laptop-grid-light/dark.png and mobile-grid.png. Still waiting for Benj's validation before the second commit (4:3, height cap, grid lines).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Adds Conway's Game of Life to the Lab simulations, on /lab/simulations/life, next to the 2D and 3D boids.
+
+What changed
+- Pure automaton logic (assets/scripts/lab/simulations/life/automaton.js): flat Uint8Array grid with wrapping edges, rules parsed from B/S notation, stepGrid returning a new grid from a snapshot, pattern placement, random fill, cellsOnLine for gap-free pointer strokes. patterns.js holds the five presets (glider, lightweight spaceship, pulsar, Gosper glider gun, R-pentomino).
+- Native Canvas 2D renderer (renderer.js, no p5): devicePixelRatio aware, colours from --card / --accent-text / --life-grid-line, light grid lines in the gap between cells. gridDimensions picks about 10 px cells, at least 40 columns (Gosper gun), 16:9 or 4:3 under 640 px, and caps the height at min(520 px, window height - 240 px) by dropping rows so the grid, hint and buttons fit a laptop screen (1536x730: 695 -> 483 px tall).
+- DOM wiring (main.js): requestAnimationFrame loop with at most one generation per frame at 1-30 gen/s, play/pause, next generation, random, clear, pattern and rule selectors (Conway, HighLife, Seeds, Day & Night with their notation), generation/population counters, mouse and touch drawing (first cell decides draw or erase, touch-action none), paused start under prefers-reduced-motion.
+- Symfony: route app_lab_simulations_life, template, importmap entrypoint lab_simulations_life, third card on /lab/simulations; FR and EN texts; the /lab Simulations card and the simulations index meta description now mention the Game of Life (approved by Benj).
+- Docs: docs/lab/simulations.md (new section with design choices and measurements), lab-index.md, project-architecture.md, site-universes-and-navigation.md.
+
+Tests
+- Vitest: automaton (rule parsing, still lifes, oscillators, glider crossing the edges, HighLife, Seeds, Day & Night symmetry, cellsOnLine), patterns (spaceship periods, pulsar, Gosper gun output, R-pentomino), renderer helpers (grid dimensions, pixel to cell). make check passes (all Vitest suites).
+- PHPUnit: LabWebTest covers the index card, the page, its entrypoint, controls, rule notations and the active menu; make test_php passes (152 tests).
+- Browser (Playwright against the Symfony server): desktop light/dark, laptop 1536x730, iPhone 13 touch: drawing/erasing, patterns, step, rules, counters, resize keeps cells, reduced motion, no page scroll while drawing, no console errors. Benj validated the screenshots.
+
+Limits and follow-ups
+- Lab pages have no locale switch, so the EN texts are not reachable on the site; FR/EN key parity was checked by script.
+- The 2D boids canvas (max 520 px) probably has the same height issue on a laptop screen; not changed here.
+- Out of scope by decision: zoom/cell size, fading trail, free B/S input, infinite grid.
+<!-- SECTION:FINAL_SUMMARY:END -->

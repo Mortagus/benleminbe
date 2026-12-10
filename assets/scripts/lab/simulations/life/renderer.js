@@ -1,15 +1,29 @@
 const TARGET_CELL_SIZE = 10;
 // Below 40 columns the Gosper glider gun (36 cells wide) would hit itself through the wrapping edges.
 export const MIN_COLUMNS = 40;
-const GRID_RATIO = 9 / 16;
+// Leaves room for the pulsar (13 rows) and for patterns to move, even on a very low screen.
+export const MIN_ROWS = 20;
+// Wide screens get a 16:9 grid; narrow ones (phones) a taller 4:3 one, which would otherwise be a thin strip.
+const WIDE_GRID_RATIO = 9 / 16;
+const NARROW_GRID_RATIO = 3 / 4;
+const NARROW_WIDTH = 640;
 // Cells smaller than this are drawn without the gap that separates them.
 const MIN_CELL_SIZE_WITH_GAP = 5;
 
-/** Number of cells that fits the available width, about TARGET_CELL_SIZE pixels each. */
-export function gridDimensions(width) {
+/**
+ * Number of cells that fits the available space, about TARGET_CELL_SIZE pixels each.
+ * When the grid would be taller than `maxHeight`, it gets fewer rows rather than smaller cells.
+ *
+ * @param {number} width Available width, in CSS pixels.
+ * @param {number} maxHeight Maximum height of the grid, in CSS pixels.
+ */
+export function gridDimensions(width, maxHeight) {
     const columns = Math.max(MIN_COLUMNS, Math.floor(width / TARGET_CELL_SIZE));
+    const ratio = width < NARROW_WIDTH ? NARROW_GRID_RATIO : WIDE_GRID_RATIO;
+    const cellSize = width / columns;
+    const rows = Math.min(Math.round(columns * ratio), Math.floor(maxHeight / cellSize));
 
-    return { columns, rows: Math.round(columns * GRID_RATIO) };
+    return { columns, rows: Math.max(MIN_ROWS, rows) };
 }
 
 /**
@@ -52,6 +66,7 @@ export function createRenderer(container) {
         return {
             background: styles.getPropertyValue('--card').trim() || '#ffffff',
             cell: styles.getPropertyValue('--accent-text').trim() || '#2b6f94',
+            gridLine: styles.getPropertyValue('--life-grid-line').trim() || '#e0cda9',
         };
     }
 
@@ -87,6 +102,21 @@ export function createRenderer(container) {
 
             context.fillStyle = colors.background;
             context.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Grid lines fill the one-pixel gap left at the right and bottom of each cell, so live cells never cover them.
+            // Too small cells have no gap and no lines: the grid would look grey.
+            if (gap > 0) {
+                context.fillStyle = colors.gridLine;
+
+                for (let column = 1; column < grid.columns; column++) {
+                    context.fillRect(Math.round(column * cellSize) - gap, 0, gap, canvas.height);
+                }
+
+                for (let row = 1; row < grid.rows; row++) {
+                    context.fillRect(0, Math.round(row * cellSize) - gap, canvas.width, gap);
+                }
+            }
+
             context.fillStyle = colors.cell;
 
             for (let row = 0; row < grid.rows; row++) {

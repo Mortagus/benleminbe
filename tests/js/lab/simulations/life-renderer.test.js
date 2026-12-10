@@ -1,13 +1,22 @@
 import { describe, expect, test } from 'vitest';
-import { MIN_COLUMNS, cellAtPoint, gridDimensions } from '../../../../assets/scripts/lab/simulations/life/renderer.js';
+import { MIN_COLUMNS, MIN_ROWS, cellAtPoint, gridDimensions } from '../../../../assets/scripts/lab/simulations/life/renderer.js';
 
 describe('gridDimensions', () => {
-    test('gives about ten pixels per cell on a wide container, with a 16:9 grid', () => {
-        expect(gridDimensions(920)).toEqual({ columns: 92, rows: 52 });
+    test('gives about ten pixels per cell on a wide container, with a 16:9 grid when the height allows it', () => {
+        expect(gridDimensions(920, 1000)).toEqual({ columns: 92, rows: 52 });
     });
 
-    test('keeps enough columns for the Gosper glider gun on a narrow screen', () => {
-        expect(gridDimensions(320)).toEqual({ columns: MIN_COLUMNS, rows: 23 });
+    test('switches to a 4:3 grid on a narrow screen, keeping enough columns for the Gosper glider gun', () => {
+        expect(gridDimensions(320, 1000)).toEqual({ columns: MIN_COLUMNS, rows: 30 });
+    });
+
+    test('drops rows, not cell size, so the grid fits the maximum height', () => {
+        // 1228 px wide: 122 columns of about 10.07 px; 480 px tall fits 47 full rows instead of 69.
+        expect(gridDimensions(1228, 480)).toEqual({ columns: 122, rows: 47 });
+    });
+
+    test('keeps a minimum number of rows on a very low screen', () => {
+        expect(gridDimensions(1228, 50)).toEqual({ columns: 122, rows: MIN_ROWS });
     });
 });
 

@@ -921,6 +921,7 @@ describe('boids flying among the trees of the landscape', () => {
         return { stats: environment.stats, closest, lowest, floorLevel: environment.floorLevel };
     }
 
+    // Explicit 30 s timeout: the 500-boid case really takes about 9 s, beyond Vitest's 5 s default.
     test.each([
         [200, 1],
         [200, 2],
@@ -935,7 +936,7 @@ describe('boids flying among the trees of the landscape', () => {
         expect(closest).toBeLessThan(25);
         // And it comes down towards the ground without reaching it.
         expect(lowest).toBeLessThan(floorLevel);
-    });
+    }, 30000);
 });
 
 describe('boid directions for drawing', () => {

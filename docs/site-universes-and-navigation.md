@@ -109,6 +109,7 @@ Le `Lab` regroupe les expérimentations publiques utiles, intégrées au même s
 - `app_lab_simulations` -> `/lab/simulations` (index des simulations)
 - `app_lab_simulations_boids` -> `/lab/simulations/boids` (boids en 2D)
 - `app_lab_simulations_boids3d` -> `/lab/simulations/boids3d` (boids en 3D, adresse en minuscules)
+- `app_lab_simulations_life` -> `/lab/simulations/life` (jeu de la vie)
 - `app_lab_game_simon` -> `/lab/game-simon` avec redirection permanente vers `app_games_simon`
 
 ### Navigation Locale Actuelle

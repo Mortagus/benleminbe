@@ -46,6 +46,12 @@ final class LabController extends AbstractController
         return $this->render('lab/simulations/boids3d.html.twig');
     }
 
+    #[Route(path: '/simulations/life', name: 'simulations_life', methods: ['GET'])]
+    public function simulationsLife(): Response
+    {
+        return $this->render('lab/simulations/life.html.twig');
+    }
+
     #[Route(path: '/game-simon', name: 'game_simon', methods: ['GET'])]
     public function redirectSimonToGames(Request $request): Response
     {

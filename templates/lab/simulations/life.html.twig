@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% trans_default_domain 'lab' %}
+
+{% block title %}{{ 'simulations.life.meta.title'|trans }}{% endblock %}
+{% block meta_description %}{{ 'simulations.life.meta.description'|trans }}{% endblock %}
+{% block importmap %}{{ importmap(['app', 'page_lab', 'lab_simulations_life']) }}{% endblock %}
+
+{% block body %}
+    <main class="lab-page">
+        <header class="page-hero">
+            <p class="eyebrow">
+                <a href="{{ path('app_lab_simulations') }}">{{ 'simulations.back'|trans }}</a>
+            </p>
+
+            <h1>{{ 'simulations.life.page_title'|trans }}</h1>
+
+            <p class="lead">{{ 'simulations.life.description'|trans|highlight_keywords }}</p>
+        </header>
+
+        <section class="content-section" aria-label="{{ 'simulations.life.title'|trans }}">
+            <div class="card lab-simulation" data-life-simulation>
+                <div
+                    class="boids-canvas life-canvas"
+                    data-life-canvas
+                    data-canvas-label="{{ 'simulations.life.canvas_label'|trans }}"
+                ></div>
+
+                <p class="boids-hint">{{ 'simulations.life.pointer_hint'|trans }}</p>
+
+                <div class="boids-controls" role="group" aria-label="{{ 'simulations.life.controls.label'|trans }}">
+                    <div class="boids-controls__buttons">
+                        <button
+                            type="button"
+                            class="button"
+                            data-life-toggle
+                            data-label-pause="{{ 'simulations.life.controls.pause'|trans }}"
+                            data-label-resume="{{ 'simulations.life.controls.resume'|trans }}"
+                        >
+                            {{ 'simulations.life.controls.pause'|trans }}
+                        </button>
+
+                        <button type="button" class="button button-secondary" data-life-step>
+                            {{ 'simulations.life.controls.step'|trans }}
+                        </button>
+
+                        <button type="button" class="button button-secondary" data-life-random>
+                            {{ 'simulations.life.controls.random'|trans }}
+                        </button>
+
+                        <button type="button" class="button button-secondary" data-life-clear>
+                            {{ 'simulations.life.controls.clear'|trans }}
+                        </button>
+                    </div>
+
+                    <div class="boids-controls__sliders">
+                        <label class="life-field">
+                            <span class="boids-slider__label">{{ 'simulations.life.controls.pattern'|trans }}</span>
+                            <select class="life-select" data-life-pattern>
+                                <option value="">{{ 'simulations.life.controls.pattern_prompt'|trans }}</option>
+                                {% for pattern in ['glider', 'lightweight_spaceship', 'pulsar', 'gosper_glider_gun', 'r_pentomino'] %}
+                                    <option value="{{ pattern }}">{{ ('simulations.life.patterns.' ~ pattern)|trans }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+
+                        <label class="life-field">
+                            <span class="boids-slider__label">{{ 'simulations.life.controls.rule'|trans }}</span>
+                            <select class="life-select" data-life-rule>
+                                {% for rule in [
+                                    { key: 'conway', notation: 'B3/S23' },
+                                    { key: 'highlife', notation: 'B36/S23' },
+                                    { key: 'seeds', notation: 'B2/S' },
+                                    { key: 'day_and_night', notation: 'B3678/S34678' },
+                                ] %}
+                                    <option value="{{ rule.notation }}">{{ ('simulations.life.rules_names.' ~ rule.key)|trans }} ({{ rule.notation }})</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+
+                        <label class="boids-slider">
+                            <span class="boids-slider__label">
+                                {{ 'simulations.life.controls.speed'|trans }}
+                                <output data-life-speed-output data-unit="{{ 'simulations.life.controls.speed_unit'|trans }}"></output>
+                            </span>
+                            <input type="range" min="1" max="30" step="1" value="10" data-life-speed>
+                        </label>
+                    </div>
+
+                    <p class="life-counters" aria-live="off">
+                        <span>{{ 'simulations.life.controls.generation'|trans }} <output data-life-generation>0</output></span>
+                        <span>{{ 'simulations.life.controls.population'|trans }} <output data-life-population>0</output></span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="life-rules-title">
+            <header class="lab-section-header">
+                <h2 id="life-rules-title">{{ 'simulations.life.rules.title'|trans }}</h2>
+            </header>
+
+            <ol class="numbered-rows">
+                <li><span>{{ 'simulations.life.rules.birth'|trans|highlight_keywords }}</span></li>
+                <li><span>{{ 'simulations.life.rules.survival'|trans|highlight_keywords }}</span></li>
+                <li><span>{{ 'simulations.life.rules.death'|trans|highlight_keywords }}</span></li>
+            </ol>
+
+            <p class="life-rules-notation">{{ 'simulations.life.rules.notation'|trans|highlight_keywords }}</p>
+        </section>
+    </main>
+{% endblock %}

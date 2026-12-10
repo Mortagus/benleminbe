@@ -27,11 +27,13 @@ final class LabWebTest extends WebTestCase
         self::assertSelectorTextContains('h1', 'Simulations');
         self::assertSelectorExists('a[href="/lab/simulations/boids"]');
         self::assertSelectorExists('a[href="/lab/simulations/boids3d"]');
+        self::assertSelectorExists('a[href="/lab/simulations/life"]');
         // The index only presents the simulations: neither of them runs on it. (The name of every entrypoint appears in the
         // importmap of every page; what shows that a page runs a script is the import statement.)
         self::assertSelectorNotExists('[data-boids-simulation]');
         self::assertSelectorNotExists('[data-boids3d-simulation]');
-        self::assertStringNotContainsString("import 'lab_simulations_boids", $client->getResponse()->getContent());
+        self::assertSelectorNotExists('[data-life-simulation]');
+        self::assertStringNotContainsString("import 'lab_simulations_", $client->getResponse()->getContent());
     }
 
     public function testBoidsPageLoadsTheBoidsEntrypointAndLinksBackToTheIndex(): void
@@ -82,11 +84,41 @@ final class LabWebTest extends WebTestCase
         self::assertSelectorCount(3, 'output[data-boids3d-output]');
     }
 
+    public function testLifePageLoadsOnlyItsEntrypointAndOffersTheControls(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/lab/simulations/life');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Jeu de la vie');
+        self::assertSelectorExists('[data-life-simulation] [data-life-canvas]');
+        self::assertStringContainsString("import 'lab_simulations_life';", $client->getResponse()->getContent());
+        self::assertStringNotContainsString("import 'lab_simulations_boids", $client->getResponse()->getContent());
+        self::assertSelectorExists('main a[href="/lab/simulations"]');
+
+        foreach (['toggle', 'step', 'random', 'clear'] as $button) {
+            self::assertSelectorExists(\sprintf('button[data-life-%s]', $button));
+        }
+
+        self::assertSame(
+            ['glider', 'lightweight_spaceship', 'pulsar', 'gosper_glider_gun', 'r_pentomino'],
+            $crawler->filter('select[data-life-pattern] option[value!=""]')->each(static fn ($option): string => (string) $option->attr('value')),
+        );
+        // Each rule shows its B/S notation next to its name.
+        self::assertSame(
+            ['B3/S23', 'B36/S23', 'B2/S', 'B3678/S34678'],
+            $crawler->filter('select[data-life-rule] option')->each(static fn ($option): string => (string) $option->attr('value')),
+        );
+        self::assertStringContainsString('Conway (B3/S23)', $crawler->filter('select[data-life-rule] option')->first()->text());
+        self::assertSelectorExists('[data-life-generation]');
+        self::assertSelectorExists('[data-life-population]');
+    }
+
     public function testTheSimulationsMenuStaysActiveOnEachSimulationPage(): void
     {
         $client = static::createClient();
 
-        foreach (['/lab/simulations', '/lab/simulations/boids', '/lab/simulations/boids3d'] as $url) {
+        foreach (['/lab/simulations', '/lab/simulations/boids', '/lab/simulations/boids3d', '/lab/simulations/life'] as $url) {
             $client->request('GET', $url);
 
             self::assertResponseIsSuccessful();

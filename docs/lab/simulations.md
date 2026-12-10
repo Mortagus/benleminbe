@@ -1,17 +1,18 @@
 # Simulations Du Lab
 
-Ce document décrit les pages `/lab/simulations` (index), `/lab/simulations/boids` (boids en 2D) et `/lab/simulations/boids3d` (boids en 3D), et les simulations elles-mêmes.
+Ce document décrit les pages `/lab/simulations` (index), `/lab/simulations/boids` (boids en 2D), `/lab/simulations/boids3d` (boids en 3D) et `/lab/simulations/life` (jeu de la vie), et les simulations elles-mêmes.
 
 ## Rôle
 
-Présenter des simulations interactives où des règles simples produisent un comportement d'ensemble. La première simulation est celle des boids en 2D (modèle de Craig Reynolds, 1986), reprise d'un ancien projet personnel de coding challenges ; la seconde, une nuée d'oiseaux en 3D au coucher du soleil, réutilise le même calcul.
+Présenter des simulations interactives où des règles simples produisent un comportement d'ensemble. La première simulation est celle des boids en 2D (modèle de Craig Reynolds, 1986), reprise d'un ancien projet personnel de coding challenges ; la seconde, une nuée d'oiseaux en 3D au coucher du soleil, réutilise le même calcul. La troisième est le jeu de la vie de Conway, un automate cellulaire.
 
 ## Routes Et Templates
 
 - `app_lab_simulations` -> `/lab/simulations` (`LabController::simulations`) : index qui présente chaque simulation par une carte ; il ne charge aucun script de simulation. Template : `templates/lab/simulations/index.html.twig`.
 - `app_lab_simulations_boids` -> `/lab/simulations/boids` (`LabController::simulationsBoids`) : boids en 2D. Template : `templates/lab/simulations/boids.html.twig`, entrypoint `lab_simulations_boids`. C'était l'adresse `/lab/simulations` avant l'arrivée de la 3D ; l'ancienne adresse répond maintenant par l'index.
 - `app_lab_simulations_boids3d` -> `/lab/simulations/boids3d` (`LabController::simulationsBoids3d`) : boids en 3D. Template : `templates/lab/simulations/boids3d.html.twig`, entrypoint `lab_simulations_boids3d`. L'adresse est en minuscules (les adresses sont sensibles à la casse : `/boids3D` donne une 404).
-- Le menu « Simulations » reste actif sur les trois pages (routes qui commencent par `app_lab_simulations`).
+- `app_lab_simulations_life` -> `/lab/simulations/life` (`LabController::simulationsLife`) : jeu de la vie. Template : `templates/lab/simulations/life.html.twig`, entrypoint `lab_simulations_life`.
+- Le menu « Simulations » reste actif sur les quatre pages (routes qui commencent par `app_lab_simulations`).
 - Carte de présentation sur `/lab` : `templates/lab/index.html.twig`
 - Textes FR/EN : clés `simulations.*` et `tools.simulations.*` dans `translations/lab.*.yaml` (les unités affichées à côté des valeurs des curseurs sont dans `simulations.boids.controls.units.*` : `px` pour le rayon de perception, `°` pour le champ de vision, `px/image` ou `px/frame` pour la vitesse ; les autres réglages sont des comptes, des multiplicateurs ou des ratios, sans unité), libellé de navigation `header.navigation.simulations` dans `translations/layout.*.yaml`
 
@@ -70,6 +71,32 @@ Choix de conception :
 - Si `prefers-reduced-motion` est actif, la simulation démarre en pause.
 - Les voisins sont cherchés à travers une grille rebâtie à chaque frame (`buildGrid`) : des cellules de côté `perceptionRadius` (au moins aussi grand que le rayon de séparation), remplies par tri par comptage, sans tableau par cellule. Pour chaque boid, `gatherCandidates` rassemble dans un tampon les boids de sa cellule et des cellules voisines (3^dim), puis la perception et la séparation parcourent cette courte liste. Sans grille, les candidats sont tous les autres boids : c'est la version naïve, gardée comme référence pour les tests, qui donne exactement le même résultat. La grille ne regarde pas à travers le rebouclage, comme avant. Les boids hors de la zone couverte sont rangés dans la cellule de bord la plus proche, ce qui ne fait manquer aucun voisin.
 - Coût mesuré le 2026-11-07, logique seule (Node 24, canvas 924×520, `maxNeighbours` à 7) : environ 0,8 ms par frame à 500 boids, 1,8 ms à 1000, 7 ms à 2000 et 35 ms à 5000, soit à peu près linéaire au lieu de quadratique (avant la grille : 59 ms à 1000 et 1422 ms à 5000). À 5000 boids le calcul seul dépasse le budget d'une frame à 60 images par seconde. Rendu complet (calcul et p5) mesuré le 2026-11-07 dans Chrome headless, rendu logiciel donc pessimiste : 60 images par seconde jusqu'à 1000 boids, 30 à 2500, 13,5 à 5000. Le curseur du nombre de boids est donc limité à 1000 (de 100 à 1000, par pas de 50) : au-delà, le groupe ressemble plus à un fluide de particules qu'à une nuée, pour une fluidité dégradée.
+
+## Jeu De La Vie
+
+```text
+assets/scripts/lab/simulations/life/
+├── automaton.js # grille plate à bords rebouclés, règles en notation B/S, génération suivante (logique pure)
+├── patterns.js  # motifs prédéfinis, une chaîne par ligne
+├── renderer.js  # rendu Canvas 2D natif, taille de la grille selon la largeur, conversion pixel -> cellule
+└── main.js      # branchement DOM : boucle d'animation, boutons, listes, curseur, dessin au pointeur
+tests/js/lab/simulations/automaton.test.js
+tests/js/lab/simulations/patterns.test.js
+tests/js/lab/simulations/life-renderer.test.js
+```
+
+Choix de conception :
+
+- Pas de p5.js : la grille se dessine avec `fillRect` sur un Canvas 2D natif, p5 n'apporterait que du poids. Le découpage reste celui des boids : logique pure testée par Vitest, rendu mince, branchement DOM.
+- La grille est `{ columns, rows, cells }`, avec `cells` un `Uint8Array` plat (la cellule `(column, row)` est à l'indice `row * columns + column`). Les bords se rejoignent (tore) : pas de grille infinie.
+- Une règle s'écrit en notation B/S (`B3/S23` : naissance avec 3 voisines, survie avec 2 ou 3) ; `parseRule` la transforme en deux tables indexées par le nombre de voisines. La page propose Conway (B3/S23), HighLife (B36/S23), Seeds (B2/S) et Day & Night (B3678/S34678) ; la valeur de chaque option de la liste est sa notation, et il n'y a pas de saisie libre.
+- `stepGrid` calcule la génération suivante à partir d'un instantané et renvoie une nouvelle grille, comme `stepFlock`.
+- Le nombre de cellules est calculé à partir de la largeur disponible au chargement et à chaque nouvelle grille (aléatoire, effacer, motif) : environ 10 px par cellule, au moins 40 colonnes (le canon de Gosper fait 36 cellules de large et se détruirait à travers les bords), grille en 16/9. Un redimensionnement de la fenêtre garde les cellules et ne change que leur taille à l'écran. Le canvas est dessiné en pixels physiques (`devicePixelRatio`).
+- Les motifs (planeur, vaisseau léger, pulsar, canon à planeurs de Gosper, R-pentomino) sont posés au centre d'une grille vide ; la liste revient ensuite à son invite, pour pouvoir reposer le même motif.
+- Dessin : clic ou toucher sur la grille ; la première cellule touchée décide si tout le geste dessine ou efface. Les cellules entre deux événements du pointeur sont remplies (`cellsOnLine`), donc un geste rapide ne laisse pas de trous. Le canvas a `touch-action: none` : dessiner au doigt ne fait pas défiler la page. L'automate s'arrête pendant un geste.
+- La boucle `requestAnimationFrame` dessine à chaque image (les changements de taille et de thème se voient même en pause) et avance d'au plus une génération par image, au rythme du curseur de vitesse (1 à 30 générations par seconde, 10 par défaut).
+- Couleurs lues depuis `--card` et `--accent-text`, relues toutes les 30 images pour suivre le thème. Démarrage en pause si `prefers-reduced-motion` est actif ; sinon la page démarre sur une grille aléatoire remplie à 25 %.
+- Hors de cette version : zoom ou taille de cellule réglable, traînée des cellules mortes, saisie libre d'une règle, grille infinie.
 
 ## p5.js
 

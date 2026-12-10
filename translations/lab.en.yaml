@@ -41,19 +41,19 @@ tools:
     simulations:
         label: "Simulations"
         title: "Simulations"
-        description: "**Interactive simulations** in JavaScript: emergent behaviour, simple rules and parameters you can tweak live. Boids reproduce a flock of birds, in 2D and in 3D."
+        description: "**Interactive simulations** in JavaScript: emergent behaviour, simple rules and parameters you can tweak live. Boids reproduce a flock of birds, in 2D and in 3D, and the Game of Life grows patterns out of a grid of cells."
         meta_label: "Simulations metadata"
         meta:
             1: "Public tool"
             2: "p5.js"
-            3: "Boids"
+            3: "Boids and automata"
         action: "View simulations"
 
 simulations:
     back: "← All simulations"
     meta:
         title: "Simulations"
-        description: "Interactive simulations in JavaScript and p5.js: boids in 2D and in 3D, emergent behaviour."
+        description: "Interactive simulations in JavaScript: boids in 2D and in 3D, Conway’s Game of Life, emergent behaviour."
     index:
         title: "Choose a simulation"
         boids2d:
@@ -76,6 +76,16 @@ simulations:
                 2: "Free camera"
                 3: "Tree avoidance"
             action: "View the 3D boids"
+        life:
+            label: "Automaton"
+            title: "Game of Life"
+            description: "Conway’s cellular automaton: a grid of cells, **one neighbourhood rule**, and patterns that settle, oscillate or travel across the grid. Draw your own cells or start from a famous pattern."
+            meta_label: "Game of Life metadata"
+            meta:
+                1: "Canvas 2D"
+                2: "Free drawing"
+                3: "Variant rules"
+            action: "View the Game of Life"
     hero:
         eyebrow: "Lab"
         title: "Simulations"
@@ -137,3 +147,43 @@ simulations:
             leaders: "**Leaders**: only a small share of the birds senses the invisible target, the others follow through alignment and cohesion, so a turn spreads through the group with a delay."
             wave: "**Wave**: a vertical push that travels through space makes some birds climb while others dive."
             avoidance: "**Avoidance**: a bird looks ahead and only veers off if its path would hit a tree; otherwise it feels no force."
+    life:
+        title: "Game of Life"
+        page_title: "Game of Life"
+        meta:
+            title: "Conway’s Game of Life"
+            description: "Interactive Conway’s Game of Life in JavaScript: draw cells, launch famous patterns and try variant rules."
+        description: "A grid of live or dead cells and **a single rule**, applied to all of them at once: each cell looks at its eight neighbours. Out of it come still lifes, oscillators and spaceships that travel across the grid. Automaton by John Conway (1970)."
+        canvas_label: "Game of Life: a grid of cells evolving generation after generation."
+        pointer_hint: "Click or touch the grid to draw cells; starting on a live cell erases. The edges wrap: what leaves one side comes back on the other."
+        controls:
+            label: "Simulation controls"
+            pause: "Pause"
+            resume: "Play"
+            step: "Next generation"
+            random: "Random"
+            clear: "Clear"
+            pattern: "Pattern"
+            pattern_prompt: "Choose a pattern…"
+            rule: "Rule"
+            speed: "Speed"
+            speed_unit: "\u00a0gen/s"
+            generation: "Generation"
+            population: "Population"
+        patterns:
+            glider: "Glider"
+            lightweight_spaceship: "Lightweight spaceship"
+            pulsar: "Pulsar"
+            gosper_glider_gun: "Gosper glider gun"
+            r_pentomino: "R-pentomino"
+        rules_names:
+            conway: "Conway"
+            highlife: "HighLife"
+            seeds: "Seeds"
+            day_and_night: "Day & Night"
+        rules:
+            title: "Conway’s rule"
+            birth: "**Birth**: a dead cell with exactly three live neighbours comes to life."
+            survival: "**Survival**: a live cell with two or three live neighbours stays alive."
+            death: "**Death**: in every other case the cell dies of loneliness or overcrowding, or stays dead."
+            notation: "The notation **B3/S23** sums up this rule: B (birth) lists the neighbour counts that bring a cell to life, S (survival) those that keep it alive. The variants only change these counts: **HighLife** adds a birth at six neighbours, **Seeds** lets no cell survive, and **Day & Night** treats live and dead cells the same way."

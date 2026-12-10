@@ -41,19 +41,19 @@ tools:
     simulations:
         label: "Simulations"
         title: "Simulations"
-        description: "Des **simulations interactives** en JavaScript : comportements émergents, règles simples et paramètres à ajuster en direct. Les boids reproduisent un vol d’oiseaux, en 2D et en 3D."
+        description: "Des **simulations interactives** en JavaScript : comportements émergents, règles simples et paramètres à ajuster en direct. Les boids reproduisent un vol d’oiseaux, en 2D et en 3D, et le jeu de la vie fait naître des motifs d’une grille de cellules."
         meta_label: "Métadonnées des simulations"
         meta:
             1: "Outil public"
             2: "p5.js"
-            3: "Boids"
+            3: "Boids et automates"
         action: "Voir les simulations"
 
 simulations:
     back: "← Toutes les simulations"
     meta:
         title: "Simulations"
-        description: "Simulations interactives en JavaScript et p5.js : boids en 2D et en 3D, comportements émergents."
+        description: "Simulations interactives en JavaScript : boids en 2D et en 3D, jeu de la vie de Conway, comportements émergents."
     index:
         title: "Choisir une simulation"
         boids2d:
@@ -76,6 +76,16 @@ simulations:
                 2: "Caméra libre"
                 3: "Évitement des arbres"
             action: "Voir les boids 3D"
+        life:
+            label: "Automate"
+            title: "Jeu de la vie"
+            description: "L’automate cellulaire de Conway : une grille de cellules, **une règle de voisinage**, et des motifs qui se figent, oscillent ou traversent la grille. Dessine tes propres cellules ou pars d’un motif célèbre."
+            meta_label: "Métadonnées du jeu de la vie"
+            meta:
+                1: "Canvas 2D"
+                2: "Dessin libre"
+                3: "Règles variantes"
+            action: "Voir le jeu de la vie"
     hero:
         eyebrow: "Lab"
         title: "Simulations"
@@ -137,3 +147,43 @@ simulations:
             leaders: "**Meneurs** : seule une petite part des oiseaux sent la cible invisible, les autres suivent par alignement et cohésion, donc un virage se propage dans le groupe avec un délai."
             wave: "**Onde** : une poussée verticale qui voyage dans l’espace fait monter certains oiseaux pendant que d’autres descendent."
             avoidance: "**Évitement** : un oiseau regarde devant lui et ne dévie que si sa trajectoire va toucher un arbre ; sinon il ne ressent aucune force."
+    life:
+        title: "Jeu de la vie"
+        page_title: "Jeu de la vie"
+        meta:
+            title: "Jeu de la vie de Conway"
+            description: "Jeu de la vie de Conway interactif en JavaScript : dessine des cellules, lance des motifs célèbres et essaie des règles variantes."
+        description: "Une grille de cellules vivantes ou mortes et **une seule règle**, appliquée à toutes en même temps : chaque cellule regarde ses huit voisines. De là naissent des formes stables, des oscillateurs et des vaisseaux qui traversent la grille. Automate de John Conway (1970)."
+        canvas_label: "Jeu de la vie : une grille de cellules qui évolue génération après génération."
+        pointer_hint: "Clique ou touche la grille pour dessiner des cellules ; commencer sur une cellule vivante efface. Les bords se rejoignent : ce qui sort d’un côté revient de l’autre."
+        controls:
+            label: "Contrôles de la simulation"
+            pause: "Pause"
+            resume: "Lancer"
+            step: "Génération suivante"
+            random: "Aléatoire"
+            clear: "Effacer"
+            pattern: "Motif"
+            pattern_prompt: "Choisir un motif…"
+            rule: "Règle"
+            speed: "Vitesse"
+            speed_unit: "\u00a0gén./s"
+            generation: "Génération"
+            population: "Population"
+        patterns:
+            glider: "Planeur"
+            lightweight_spaceship: "Vaisseau léger"
+            pulsar: "Pulsar"
+            gosper_glider_gun: "Canon à planeurs de Gosper"
+            r_pentomino: "R-pentomino"
+        rules_names:
+            conway: "Conway"
+            highlife: "HighLife"
+            seeds: "Seeds"
+            day_and_night: "Day & Night"
+        rules:
+            title: "La règle de Conway"
+            birth: "**Naissance** : une cellule morte entourée d’exactement trois voisines vivantes devient vivante."
+            survival: "**Survie** : une cellule vivante entourée de deux ou trois voisines vivantes le reste."
+            death: "**Mort** : dans tous les autres cas, la cellule meurt d’isolement ou d’étouffement, ou reste morte."
+            notation: "La notation **B3/S23** résume cette règle : B (birth) pour les nombres de voisines qui font naître, S (survival) pour ceux qui font survivre. Les variantes ne changent que ces nombres : **HighLife** ajoute une naissance à six voisines, **Seeds** ne laisse survivre aucune cellule, et **Day & Night** traite de la même façon les cellules vivantes et mortes."

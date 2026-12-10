@@ -80,3 +80,43 @@
     width: 100%;
     accent-color: var(--accent-text);
 }
+
+/* Game of Life: the canvas sets its own height from the number of rows; drawing must not scroll the page on touch screens. */
+.life-canvas canvas {
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.life-field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.life-select {
+    width: 100%;
+    padding: 0.42rem 0.5rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    color: var(--text);
+    font: inherit;
+}
+
+.life-counters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    color: var(--muted);
+}
+
+.life-counters output {
+    color: var(--accent-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.life-rules-notation {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+}

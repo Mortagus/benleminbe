@@ -80,6 +80,10 @@ return [
         'path' => './assets/scripts/lab/simulations/boids3d/main.js',
         'entrypoint' => true,
     ],
+    'lab_simulations_life' => [
+        'path' => './assets/scripts/lab/simulations/life/main.js',
+        'entrypoint' => true,
+    ],
     'private' => [
         'path' => './assets/scripts/private/private.js',
         'entrypoint' => true,

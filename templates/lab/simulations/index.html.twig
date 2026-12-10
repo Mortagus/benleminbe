@@ -25,6 +25,7 @@
                 {% for simulation in [
                     { key: 'boids2d', route: 'app_lab_simulations_boids' },
                     { key: 'boids3d', route: 'app_lab_simulations_boids3d' },
+                    { key: 'life', route: 'app_lab_simulations_life' },
                 ] %}
                     <article class="card lab-card">
                         <p class="eyebrow">{{ ('simulations.index.' ~ simulation.key ~ '.label')|trans }}</p>

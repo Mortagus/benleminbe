@@ -40,7 +40,7 @@ The site is split into "universes" (Pro, Lab, Games, Private; Articles reserved)
 
 ## Workflow rules
 
-- Task tracking uses Backlog.md via MCP (see the `AGENTS.md` critical block and `docs/development-workflow.md`): read `backlog://workflow/overview` before creating or working on tasks; don't edit `.backlog/` files by hand. Create a task for significant work only. Active work docs go in `docs/en-cours/`, finished ones in `docs/termines/`.
+- Task tracking uses the Backlog.md CLI (see the Backlog block in `AGENTS.md` and `docs/development-workflow.md`): run `backlog agent-instructions` before creating or working on tasks; record changes with `backlog` commands, don't edit `.backlog/` files by hand. Create a task for significant work only. Active work docs go in `docs/en-cours/`, finished ones in `docs/termines/`.
 - Run `make check` after any significant application or documentation change.
 - Prefer existing conventions and native Symfony components; no speculative abstractions (SOLID applied pragmatically). Keep diffs focused; no opportunistic refactors.
 - Playwright screenshots go in `.playwright-mcp/`, not the repo root.

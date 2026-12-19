@@ -16,9 +16,9 @@ Le but est de pouvoir reprendre une tâche à partir du dépôt seul, sans dépe
 
 ## Backlog.md Et Documentation Du Dépôt
 
-Backlog.md est la source opérationnelle des tâches : son ID, son statut configuré, sa priorité, ses dépendances, ses critères d'acceptation, son plan et ses notes ne doivent pas être recopiés dans un backlog Markdown du dépôt. Utiliser ses opérations MCP natives de création, lecture, liste et mise à jour de tâche plutôt que modifier manuellement ses fichiers.
+Backlog.md est la source opérationnelle des tâches : son ID, son statut configuré, sa priorité, ses dépendances, ses critères d'acceptation, son plan et ses notes ne doivent pas être recopiés dans un backlog Markdown du dépôt. Utiliser sa CLI (`backlog task create`, `backlog task view`, `backlog task list`, `backlog task edit`) plutôt que modifier manuellement ses fichiers. Depuis la version 2.0, Backlog.md n'a plus de serveur MCP.
 
-Une fois le projet Backlog.md initialisé, Codex consulte d'abord `backlog://workflow/overview`, puis, selon le besoin, `backlog://workflow/task-creation`, `backlog://workflow/task-execution` ou `backlog://workflow/task-finalization`. Ces ressources définissent le fonctionnement natif courant de Backlog.md et prévalent sur les détails d'outillage de ce document.
+Une fois le projet Backlog.md initialisé, l'agent lance d'abord `backlog agent-instructions`, puis, selon le besoin, `backlog agent-instructions task-creation`, `task-execution` ou `task-finalization`. Ces ressources définissent le fonctionnement natif courant de Backlog.md et prévalent sur les détails d'outillage de ce document.
 
 Les backlogs Markdown existants dans `docs/en-cours/` restent des documents de cadrage, de roadmap ou de contexte de domaine tant qu'ils sont utiles. Ils ne deviennent pas un second registre de tâches : lors d'une migration future, ils pourront pointer vers les tâches Backlog.md correspondantes au lieu d'en dupliquer les statuts. Aucune migration rétrospective n'est requise.
 

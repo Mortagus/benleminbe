@@ -4,6 +4,9 @@ title: Améliorer la connexion à la zone privée sur mobile
 status: To Do
 assignee: []
 created_date: '2026-12-23T15:39:36Z'
+updated_date: '2026-12-23T16:23:15Z'
+field_updated_at:
+  content: '2026-12-23T16:23:15.896Z'
 labels:
   - private
   - ux
@@ -50,3 +53,17 @@ Le site ne peut pas forcer l’ouverture de Proton Pass : le choix du gestionnai
 - [ ] #7 La connexion par passkey avec Proton Pass est vérifiée par Benj sur son téléphone
 - [ ] #8 make check et make test_php passent
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Checkpoint du 2026-12-23 (rien n’est implémenté). TASK-19 est terminée et déployée : la connexion se fait toujours sur https://benlemin.be, y compris en partant de www ou de HTTP.
+
+Points relevés dans le code, à prendre en compte :
+- la route des options de connexion passkey est limitée à 10 requêtes par 5 minutes (private_passkey_login_options dans config/packages/framework.yaml). Un appel conditionnel au chargement de la page en consommerait une à chaque visite : à traiter dans le plan ;
+- les options sont stockées en session : vérifier que l’appel conditionnel et le bouton n’écrasent pas mutuellement leur challenge ;
+- WebAuthn est lié au domaine et à HTTPS : l’essai avec Proton Pass sur le téléphone de Benj (critère 7) demandera sans doute un déploiement ;
+- les tests fonctionnels et MusicWebTestCase s’appuient sur form.private-form : garder ce formulaire dans le HTML même replié.
+
+Prochaine action : lancer la skill product-audit sur /private/login en taille mobile (captures dans .playwright-mcp/), puis présenter les constats à Benj avant toute modification.
+<!-- SECTION:NOTES:END -->

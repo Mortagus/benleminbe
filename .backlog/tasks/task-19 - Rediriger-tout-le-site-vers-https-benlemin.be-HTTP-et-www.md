@@ -5,11 +5,11 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-23T15:39:34Z'
-updated_date: '2026-12-23T16:19:29Z'
+updated_date: '2026-12-23T16:23:15Z'
 field_updated_at:
   status: '2026-12-23T16:19:29.949Z'
   assignee: '2026-12-23T15:56:34.963Z'
-  content: '2026-12-23T16:19:29.949Z'
+  content: '2026-12-23T16:23:15.750Z'
 labels:
   - security
   - private
@@ -79,42 +79,21 @@ Périmètre élargi le 2026-12-23, avec l’accord de Benj : le site répond aus
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Checkpoint du 2026-12-23 (tâche cadrée, rien n’est implémenté).
+État avant correction (curl en production, 2026-12-23) : HTTP et www répondaient en 200 ou en 302 vers /fr sur le même hôte, sans jamais rediriger vers https://benlemin.be.
 
-Relevé en production avec curl le 2026-12-23 :
-- `https://www.benlemin.be/` : 302 vers `https://www.benlemin.be/fr` (reste sur www)
-- `http://www.benlemin.be/` : 302 vers `http://www.benlemin.be/fr`
-- `http://benlemin.be/` : 302 vers `http://benlemin.be/fr`
-- `https://www.benlemin.be/private/login` et `http://benlemin.be/private/login` : 200
-- en HTTPS : serveur Apache, `Strict-Transport-Security: max-age=16000000` (origine de l’en-tête non recherchée)
+Décisions de Benj : traiter HTTP et www dans la même tâche ; TASK-19 avant TASK-20, sans dépendance bloquante.
 
-`public/.htaccess` ne contient aucune règle de domaine ou de protocole.
+Emplacement retenu : public/.htaccess. Hébergement Infomaniak, dont la doc (FAQ 206) montre la redirection de domaine par .htaccess ; aucune option « forcer HTTPS » trouvée dans les pages lues du Manager.
 
-Décisions de Benj : traiter HTTP et www dans la même tâche ; commencer par TASK-19 avant TASK-20, sans dépendance bloquante.
+HTTPS derrière proxy : en production, une requête HTTP avec X-Forwarded-Proto: https recevait un cookie de session Secure. TLS se termine donc probablement sur un proxy. La règle teste cet en-tête, %{HTTPS} et %{ENV:HTTPS}, pour éviter une boucle.
 
-Point ouvert : redirection dans l’interface de l’hébergeur ou dans `public/.htaccess`. Si c’est dans `.htaccess`, vérifier que la règle reconnaît HTTPS derrière un éventuel proxy (risque de boucle).
+Validations du 2026-12-23 (commit d48229d) :
+- Apache 2.4.52 local temporaire, TLS simulé : un seul saut, chemin et paramètres conservés, benleminbe.localhost intact ;
+- make check ;
+- curl en production après déploiement : un seul 301 depuis HTTP et www, 200 direct sur https://benlemin.be, sans boucle ;
+- connexion par passkey depuis https://www.benlemin.be/private/login confirmée par Benj.
 
-Déploiement : réservé à Benj, les critères de production se vérifient ensuite.
-
-Prochaine action : demander à Benj si son hébergeur propose ces redirections (HTTPS forcé et www vers domaine nu), puis choisir où les mettre.
-
-Implémentation du 2026-12-23 (non commitée, non déployée) : redirections 301 dans public/.htaccess.
-
-Choix de l’emplacement : hébergement Infomaniak. Sa doc (FAQ 206) montre la redirection de domaine par .htaccess ; aucune option « forcer HTTPS » trouvée dans les pages lues du Manager.
-
-HTTPS derrière proxy : en production, une requête HTTP avec X-Forwarded-Proto: https donne un cookie de session Secure. L’en-tête est donc pris en compte et TLS se termine probablement sur un proxy. La règle teste cet en-tête, %{HTTPS} et %{ENV:HTTPS}.
-
-Testé sur un Apache 2.4.52 local temporaire (TLS simulé par en-tête et par variable) : HTTP et www redirigés en un saut, chemin et paramètres conservés, HTTPS canonique et benleminbe.localhost intacts. make check passe.
-
-Reste : commit et déploiement par Benj, puis vérification en production des critères 1, 2, 4, 5 et 6.
-
-Vérifié en production avec curl le 2026-12-23, après déploiement (commit d48229d) : HTTP et www renvoient un seul 301 vers la même URL en https://benlemin.be (page avec paramètres, robots.txt, /private/login), puis 200, sans boucle. https://benlemin.be répond 200 directement. Un POST en HTTP sur /private/login reçoit aussi un 301. Le chemin de validation Let’s Encrypt garde sa redirection Infomaniak.
-
-Environnement local : vérifié sur Apache temporaire avec l’hôte benleminbe.localhost.
-
-Reste le critère 2 : connexion par passkey depuis https://www.benlemin.be/private/login, à tester par Benj.
-
-Critère 2 confirmé par Benj le 2026-12-23 : connexion par passkey réussie en production depuis https://www.benlemin.be/private/login.
+Non testé : IPv6 (connexion impossible depuis la machine locale). make private-prod-check ne contrôle pas ces redirections.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -1,13 +1,13 @@
 ---
 id: TASK-20
 title: Améliorer la connexion à la zone privée sur mobile
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-23T15:39:36Z'
-updated_date: '2026-12-23T16:54:55Z'
+updated_date: '2026-12-23T17:19:50Z'
 field_updated_at:
-  status: '2026-12-23T16:51:57.654Z'
-  content: '2026-12-23T16:54:55.746Z'
+  status: '2026-12-23T17:19:50.590Z'
+  content: '2026-12-23T17:19:50.590Z'
 labels:
   - private
   - ux
@@ -39,6 +39,12 @@ workflow_history:
     status: In Progress
   - at: '2026-12-23T16:54:55Z'
     checked: {ac: [3, 4, 6]}
+  - at: '2026-12-23T17:19:45Z'
+    checked: {ac: [2]}
+  - at: '2026-12-23T17:19:50Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [6, 7]}
 ---
 
 ## Description
@@ -60,12 +66,12 @@ Le site ne peut pas forcer l’ouverture de Proton Pass : le choix du gestionnai
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Un audit du parcours de connexion sur mobile, avec captures, est résumé dans la tâche avant toute modification
-- [ ] #2 L’arrivée sur la page n’ouvre pas le clavier du téléphone
+- [x] #2 L’arrivée sur la page n’ouvre pas le clavier du téléphone
 - [x] #3 Le formulaire par mot de passe est replié par défaut, accessible au clavier, et visible d’emblée après un échec d’identifiants
 - [x] #4 Les textes mentionnent les gestionnaires de mots de passe, et une annulation ou un échec de passkey affiche un message clair en français avec la marche à suivre
-- [ ] #5 La connexion par passkey avec Proton Pass est vérifiée par Benj sur son téléphone
-- [x] #6 make check et make test_php passent
-- [ ] #7 Le bouton passkey reste le chemin principal : un appui ouvre la demande de passkey du téléphone (Proton Pass)
+- [x] #5 make check et make test_php passent
+- [x] #6 La connexion par passkey est vérifiée par Benj sur son téléphone, avec le gestionnaire de passkeys du téléphone
+- [x] #7 Le bouton passkey reste le chemin principal : un appui ouvre la demande de passkey du téléphone
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -143,4 +149,13 @@ Gravité revue : Benj est le seul utilisateur, donc les messages peu clairs sont
 Implémentation du 2026-12-23 selon le plan, non commitée et non déployée. make check et make test_php passent (423 tests JS, 154 tests PHP). Captures après changement : .playwright-mcp/task-20-login/apres/, dont l’échec d’identifiants réel.
 À savoir : les messages passkey ne disparaissent plus après 2,5 s ; la page de gestion des passkeys partage ce code et en profite aussi.
 Prochaine action : déploiement, puis essai de Benj sur son téléphone pour les critères #2 (clavier), #5 et #7 (Proton Pass).
+
+Essai de Benj en production le 2026-12-23, Chrome sur Android : clavier fermé à l’arrivée, connexion par mot de passe, création d’une passkey sur le téléphone, puis connexion avec cette passkey. Tout fonctionne.
+La passkey a été créée avec le gestionnaire de Google : Proton Pass n’a pas été testé. Son choix dépend des réglages d’Android et non du site, donc les critères qui citaient Proton Pass ont été reformulés avec l’accord de Benj.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+La page de connexion privée met en avant le bouton passkey : formulaire par mot de passe replié, aucun champ sélectionné à l’arrivée, message d’échec clair en français et zones tactiles agrandies. Pas d’autofill des passkeys, par choix. make check et make test_php passent ; connexion par passkey vérifiée par Benj en production sur Android (gestionnaire Google, Proton Pass non testé).
+<!-- SECTION:FINAL_SUMMARY:END -->

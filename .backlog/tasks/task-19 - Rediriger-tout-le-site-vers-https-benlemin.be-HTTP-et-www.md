@@ -1,15 +1,15 @@
 ---
 id: TASK-19
 title: Rediriger tout le site vers https://benlemin.be (HTTP et www)
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-23T15:39:34Z'
-updated_date: '2026-12-23T15:58:09Z'
+updated_date: '2026-12-23T16:19:29Z'
 field_updated_at:
-  status: '2026-12-23T15:56:34.963Z'
+  status: '2026-12-23T16:19:29.949Z'
   assignee: '2026-12-23T15:56:34.963Z'
-  content: '2026-12-23T15:58:09.553Z'
+  content: '2026-12-23T16:19:29.949Z'
 labels:
   - security
   - private
@@ -34,6 +34,12 @@ workflow_history:
     status: In Progress
   - at: '2026-12-23T15:58:09Z'
     checked: {ac: [3]}
+  - at: '2026-12-23T16:15:43Z'
+    checked: {ac: [1, 4, 5, 6]}
+  - at: '2026-12-23T16:19:29Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [2]}
 ---
 
 ## Description
@@ -52,12 +58,12 @@ Périmètre élargi le 2026-12-23, avec l’accord de Benj : le site répond aus
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Toute URL en https://www.benlemin.be redirige de façon permanente vers la même URL en https://benlemin.be, chemin et paramètres conservés
-- [ ] #2 En production, une connexion par passkey démarrée depuis https://www.benlemin.be/private/login aboutit après redirection
+- [x] #1 Toute URL en https://www.benlemin.be redirige de façon permanente vers la même URL en https://benlemin.be, chemin et paramètres conservés
+- [x] #2 En production, une connexion par passkey démarrée depuis https://www.benlemin.be/private/login aboutit après redirection
 - [x] #3 L’adresse canonique est documentée dans docs/private/private-passkeys.md
-- [ ] #4 Toute URL en http://benlemin.be ou http://www.benlemin.be redirige de façon permanente vers la même URL en https://benlemin.be, chemin et paramètres conservés
-- [ ] #5 En production, la page de connexion privée n’est jamais servie en HTTP
-- [ ] #6 Les redirections aboutissent en un seul saut, sans boucle, et n’affectent ni les URL déjà en https://benlemin.be ni l’environnement local benleminbe.localhost
+- [x] #4 Toute URL en http://benlemin.be ou http://www.benlemin.be redirige de façon permanente vers la même URL en https://benlemin.be, chemin et paramètres conservés
+- [x] #5 En production, la page de connexion privée n’est jamais servie en HTTP
+- [x] #6 Les redirections aboutissent en un seul saut, sans boucle, et n’affectent ni les URL déjà en https://benlemin.be ni l’environnement local benleminbe.localhost
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -101,4 +107,22 @@ HTTPS derrière proxy : en production, une requête HTTP avec X-Forwarded-Proto:
 Testé sur un Apache 2.4.52 local temporaire (TLS simulé par en-tête et par variable) : HTTP et www redirigés en un saut, chemin et paramètres conservés, HTTPS canonique et benleminbe.localhost intacts. make check passe.
 
 Reste : commit et déploiement par Benj, puis vérification en production des critères 1, 2, 4, 5 et 6.
+
+Vérifié en production avec curl le 2026-12-23, après déploiement (commit d48229d) : HTTP et www renvoient un seul 301 vers la même URL en https://benlemin.be (page avec paramètres, robots.txt, /private/login), puis 200, sans boucle. https://benlemin.be répond 200 directement. Un POST en HTTP sur /private/login reçoit aussi un 301. Le chemin de validation Let’s Encrypt garde sa redirection Infomaniak.
+
+Environnement local : vérifié sur Apache temporaire avec l’hôte benleminbe.localhost.
+
+Reste le critère 2 : connexion par passkey depuis https://www.benlemin.be/private/login, à tester par Benj.
+
+Critère 2 confirmé par Benj le 2026-12-23 : connexion par passkey réussie en production depuis https://www.benlemin.be/private/login.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+public/.htaccess redirige désormais en 301 www.benlemin.be et tout accès HTTP vers la même URL en https://benlemin.be. La page de connexion privée n’est plus servie en HTTP et les passkeys partent toujours de l’origine acceptée.
+
+La détection d’HTTPS teste aussi X-Forwarded-Proto, pour éviter une boucle derrière le proxy probable de l’hébergeur (documenté dans docs/private/private-passkeys.md).
+
+Vérifié : Apache local temporaire, make check, curl en production après déploiement, connexion par passkey par Benj. Non testé : accès en IPv6.
+<!-- SECTION:FINAL_SUMMARY:END -->

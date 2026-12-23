@@ -30,6 +30,26 @@ final class PrivateSecurityWebTest extends PrivateSecurityWebTestCase
         self::assertSelectorTextContains('body', 'Connexion par passkey');
     }
 
+    public function testPasswordFormIsFoldedAndNothingIsFocusedOnArrival(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/private/login');
+
+        self::assertSelectorExists('details:not([open]) > form.private-form');
+        self::assertSelectorNotExists('[autofocus]');
+    }
+
+    public function testPasswordFormIsOpenAndPasswordIsFocusedAfterFailedLogin(): void
+    {
+        $client = static::createClient();
+        $this->submitLoginForm($client, 'private_admin', '__invalid_password__');
+        $client->followRedirect();
+
+        self::assertSelectorExists('details[open] > form.private-form');
+        self::assertSelectorExists('#password[autofocus]');
+        self::assertInputValueSame('_username', 'private_admin');
+    }
+
     public function testPasskeyLoginOptionsEndpointIsPublic(): void
     {
         $client = static::createClient();

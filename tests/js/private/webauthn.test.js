@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer';
+import { setImmediate } from 'node:timers';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import {
     assertCompatibleRpId,
@@ -93,6 +94,84 @@ describe('private WebAuthn helpers', () => {
         expect(credentials.get).toHaveBeenCalledOnce();
     });
 
+    test.each([
+        ['is cancelled', () => Promise.reject(new Error('The operation either timed out or was not allowed.'))],
+        ['returns nothing', () => Promise.resolve(null)],
+    ])('explains how to go on when the passkey request %s', async (_, get) => {
+        stubBrowser({
+            credentials: { create: vi.fn(), get: vi.fn(get) },
+            fetch: vi.fn(() => Promise.resolve(createJsonResponse(createLoginOptions()))),
+        });
+        const { button, document, status } = createLoginWidget();
+
+        setupPrivateWebauthn(document);
+        button.click();
+        await flushPromises();
+
+        expectLoginFailure(button, status);
+    });
+
+    test('explains how to go on when the server rejects the passkey', async () => {
+        stubBrowser({
+            credentials: { create: vi.fn(), get: vi.fn(() => Promise.resolve({ toJSON: () => ({ id: 'credential-id' }) })) },
+            fetch: vi.fn()
+                .mockResolvedValueOnce(createJsonResponse(createLoginOptions()))
+                .mockResolvedValueOnce(createJsonResponse({ status: 'error', errorMessage: 'Operation impossible.' }, false)),
+        });
+        const { button, document, status } = createLoginWidget();
+
+        setupPrivateWebauthn(document);
+        button.click();
+        await flushPromises();
+
+        expectLoginFailure(button, status);
+    });
+
+    test('shows the server message when passkey options are refused', async () => {
+        stubBrowser({
+            fetch: vi.fn(() => Promise.resolve(createJsonResponse({ status: 'error', errorMessage: 'Trop de tentatives.' }, false))),
+        });
+        const { button, document, status } = createLoginWidget();
+
+        setupPrivateWebauthn(document);
+        button.click();
+        await flushPromises();
+
+        expect(status.textContent).toBe('Trop de tentatives.');
+        expect(button.disabled).toBe(false);
+    });
+
+    test('keeps the waiting message while the passkey request is pending', async () => {
+        vi.useFakeTimers();
+        stubBrowser({
+            credentials: { create: vi.fn(), get: vi.fn(() => new Promise(() => {})) },
+            fetch: vi.fn(() => Promise.resolve(createJsonResponse(createLoginOptions()))),
+        });
+        globalThis.window.setTimeout = globalThis.setTimeout;
+        const { button, document, status } = createLoginWidget();
+
+        setupPrivateWebauthn(document);
+        button.click();
+        await vi.advanceTimersByTimeAsync(10000);
+        vi.useRealTimers();
+
+        expect(status.hidden).toBe(false);
+        expect(status.textContent).toBe('Préparation de la passkey...');
+        expect(button.disabled).toBe(true);
+    });
+
+    test('points to the password when the browser does not support passkeys', () => {
+        stubBrowser();
+        delete globalThis.window.PublicKeyCredential;
+        const { button, document, status } = createLoginWidget();
+
+        setupPrivateWebauthn(document);
+
+        expect(button.disabled).toBe(true);
+        expect(status.hidden).toBe(false);
+        expect(status.textContent).toContain('mot de passe');
+    });
+
     test('includes the csrf token in the passkey registration result payload', async () => {
         const credentials = {
             create: vi.fn(() => Promise.resolve({
@@ -150,6 +229,26 @@ describe('private WebAuthn helpers', () => {
         expect(resultBody.response.attestationObject).toBe('attestation-object');
     });
 });
+
+function createLoginOptions() {
+    return {
+        challenge: 'AA',
+        rpId: 'localhost',
+        allowCredentials: [],
+        userVerification: 'required',
+        status: 'ok',
+        errorMessage: '',
+    };
+}
+
+function expectLoginFailure(button, status) {
+    expect(status.dataset.statusType).toBe('error');
+    expect(status.textContent).toBe(
+        "La connexion par passkey n'a pas abouti. Réessaie, ou connecte-toi avec le mot de passe.",
+    );
+    expect(button.disabled).toBe(false);
+    expect(button.wasFocused).toBe(true);
+}
 
 function createLoginWidget() {
     const container = new TestElement('section');
@@ -278,7 +377,5 @@ function createJsonResponse(data, ok = true) {
 }
 
 async function flushPromises() {
-    await Promise.resolve();
-    await Promise.resolve();
-    await Promise.resolve();
+    await new Promise(resolve => setImmediate(resolve));
 }

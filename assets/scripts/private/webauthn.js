@@ -1,4 +1,8 @@
-const TEXT_STATUS_DELAY_MS = 2500;
+const LOGIN_FAILURE_MESSAGE = "La connexion par passkey n'a pas abouti. Réessaie, ou connecte-toi avec le mot de passe.";
+
+// Its message is written for the user, unlike the errors raised by the browser.
+class DisplayableError extends Error {}
+
 function isSupported() {
     return typeof window.PublicKeyCredential !== 'undefined'
         && typeof navigator !== 'undefined'
@@ -89,7 +93,7 @@ export function assertCompatibleRpId(options, hostname = window.location.hostnam
         return;
     }
 
-    throw new Error(getRpIdMismatchMessage(rpId));
+    throw new DisplayableError(getRpIdMismatchMessage(rpId));
 }
 
 function serializeCredential(credential) {
@@ -154,15 +158,6 @@ function setStatus(container, message, type = 'info') {
     target.hidden = false;
     target.textContent = message;
     target.dataset.statusType = type;
-
-    window.clearTimeout(target._privateWebauthnTimer);
-    if (type === 'error') {
-        return;
-    }
-
-    target._privateWebauthnTimer = window.setTimeout(() => {
-        target.hidden = true;
-    }, TEXT_STATUS_DELAY_MS);
 }
 
 function getSecureContextMessage() {
@@ -182,6 +177,16 @@ function setButtonLoading(button, isLoading) {
     button.dataset.loading = isLoading ? 'true' : 'false';
 }
 
+function getLoginErrorMessage(error) {
+    if (error instanceof DisplayableError) {
+        return error.message;
+    }
+
+    return error instanceof Error && /insecure/i.test(error.message)
+        ? getSecureContextMessage()
+        : LOGIN_FAILURE_MESSAGE;
+}
+
 function setupLoginWidget(container) {
     const button = container.querySelector('[data-private-webauthn-login-button]');
     if (!button) {
@@ -190,7 +195,7 @@ function setupLoginWidget(container) {
 
     if (!isSupported()) {
         button.disabled = true;
-        setStatus(container, "WebAuthn n'est pas disponible dans ce navigateur.");
+        setStatus(container, 'Ce navigateur ne gère pas les passkeys. Connecte-toi avec le mot de passe.', 'error');
         return;
     }
 
@@ -209,7 +214,7 @@ function setupLoginWidget(container) {
             const resultUrl = container.dataset.resultUrl ?? '';
             const { response: optionsResponse, data: optionsData } = await postJson(optionsUrl, {});
             if (!optionsResponse.ok || !optionsData) {
-                throw new Error(optionsData?.errorMessage ?? 'Impossible de préparer la connexion.');
+                throw new DisplayableError(optionsData?.errorMessage ?? LOGIN_FAILURE_MESSAGE);
             }
 
             assertCompatibleRpId(optionsData);
@@ -217,13 +222,13 @@ function setupLoginWidget(container) {
                 publicKey: normalizeRequestOptions(optionsData),
             });
             if (!credential) {
-                throw new Error('Aucune passkey n a été sélectionnée.');
+                throw new Error('No passkey was selected.');
             }
 
             const payload = serializeCredential(credential);
             const { response: resultResponse, data: resultData } = await postJson(resultUrl, payload);
             if (!resultResponse.ok) {
-                throw new Error(resultData?.errorMessage ?? 'La connexion a échoué.');
+                throw new Error('The server rejected the passkey.');
             }
 
             if (resultResponse.redirected) {
@@ -236,17 +241,12 @@ function setupLoginWidget(container) {
                 return;
             }
 
-            throw new Error('La connexion a échoué.');
+            throw new Error('Unexpected passkey login response.');
         } catch (error) {
-            const message = error instanceof Error && /insecure/i.test(error.message)
-                ? getSecureContextMessage()
-                : error instanceof Error
-                    ? error.message
-                    : 'La connexion a échoué.';
-
-            setStatus(container, message, 'error');
-        } finally {
+            setStatus(container, getLoginErrorMessage(error), 'error');
             setButtonLoading(button, false);
+            // Disabling the button dropped its focus.
+            button.focus();
         }
     });
 }

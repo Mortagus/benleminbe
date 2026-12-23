@@ -21,7 +21,7 @@
         </header>
 
         {% if app.request.query.get('expired') %}
-            <p class="private-alert" role="alert">La session privée a expiré. Reconnectez-vous.</p>
+            <p class="private-alert" role="alert">La session privée a expiré. Reconnecte-toi.</p>
         {% endif %}
 
         <section
@@ -33,7 +33,7 @@
             <header class="private-section-card__header">
                 <div>
                     <h2>Connexion par passkey</h2>
-                    <p class="private-muted">La méthode recommandée. Utilise Windows Hello, Face ID, Touch ID ou une clé FIDO2.</p>
+                    <p class="private-muted">Avec ton gestionnaire de mots de passe (Proton Pass), ton appareil ou une clé de sécurité.</p>
                 </div>
             </header>
 
@@ -43,41 +43,45 @@
                 </button>
             </div>
 
-            <p class="private-muted" data-private-webauthn-login-status hidden></p>
+            <p class="private-muted" role="status" data-private-webauthn-login-status hidden></p>
         </section>
 
         {% if error %}
             <p class="private-alert" role="alert">Identifiants invalides.</p>
         {% endif %}
 
-        <form class="private-form" method="post" action="{{ path('app_private_login') }}">
-            <label class="private-form__field">
-                <span>Utilisateur</span>
-                <input
-                    id="username"
-                    type="text"
-                    name="_username"
-                    value="{{ lastUsername }}"
-                    autocomplete="username"
-                    required
-                    autofocus
-                >
-            </label>
+        <details class="private-login-fallback"{{ error ? ' open' }}>
+            <summary>Se connecter avec le mot de passe</summary>
 
-            <label class="private-form__field">
-                <span>Mot de passe</span>
-                <input
-                    id="password"
-                    type="password"
-                    name="_password"
-                    autocomplete="current-password"
-                    required
-                >
-            </label>
+            <form class="private-form" method="post" action="{{ path('app_private_login') }}">
+                <label class="private-form__field">
+                    <span>Utilisateur</span>
+                    <input
+                        id="username"
+                        type="text"
+                        name="_username"
+                        value="{{ lastUsername }}"
+                        autocomplete="username"
+                        required
+                    >
+                </label>
 
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <label class="private-form__field">
+                    <span>Mot de passe</span>
+                    <input
+                        id="password"
+                        type="password"
+                        name="_password"
+                        autocomplete="current-password"
+                        required
+                        {{ error ? 'autofocus' }}
+                    >
+                </label>
 
-            <button type="submit">Se connecter</button>
-        </form>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button type="submit">Se connecter</button>
+            </form>
+        </details>
     </section>
 {% endblock %}

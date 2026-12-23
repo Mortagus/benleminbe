@@ -138,6 +138,12 @@ Le flux WebAuthn depend donc d'une session conservee entre:
 
 La page `/private/login` affiche en premier le bouton `Se connecter avec une passkey`.
 
+Le formulaire par mot de passe est replie dans un `<details>`. Il s'ouvre tout seul apres un echec d'identifiants, avec le focus sur le mot de passe. Aucun champ n'a le focus a l'arrivee, pour ne pas ouvrir le clavier du telephone.
+
+Si la demande de passkey est annulee ou echoue, la page affiche un seul message en francais et rend le focus au bouton. Le detail technique reste dans le journal de diagnostic quand le serveur a recu la reponse.
+
+L'autofill des passkeys (`mediation: 'conditional'`) n'est volontairement pas utilise : le bouton demande moins de gestes, et un appel au chargement consommerait la limite de requetes a chaque visite.
+
 Flux effectif:
 
 1. le navigateur poste vers `/private/security/passkeys/login/options`;

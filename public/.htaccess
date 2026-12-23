@@ -38,6 +38,20 @@ DirectoryIndex index.php
 
     RewriteEngine On
 
+    # Canonical address: https://benlemin.be. Only the production host names are
+    # matched, so local environments are not affected.
+    RewriteCond %{HTTP_HOST} ^www\.benlemin\.be(:\d+)?$ [NC]
+    RewriteRule ^ https://benlemin.be%{REQUEST_URI} [R=301,L]
+
+    # TLS may end at the hosting proxy: %{HTTPS} alone could then stay "off" on
+    # HTTPS requests and cause an endless redirect loop. Redirect only when
+    # nothing indicates HTTPS.
+    RewriteCond %{HTTP_HOST} ^benlemin\.be(:\d+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{ENV:HTTPS} !=on [NC]
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
+    RewriteRule ^ https://benlemin.be%{REQUEST_URI} [R=301,L]
+
     # Determine the RewriteBase automatically and set it as environment variable.
     # If you are using Apache aliases to do mass virtual hosting or installed the
     # project in a subdirectory, the base path will be prepended to allow proper

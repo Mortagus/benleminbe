@@ -1,6 +1,6 @@
 # Passkeys De La Zone Privee
 
-Date de mise a jour : 2026-06-26
+Date de mise a jour : 2026-12-23
 
 Ce document est la reference stable de l'implementation Passkey/WebAuthn de la zone privee `/private`.
 
@@ -306,8 +306,10 @@ Si le mot de passe de secours doit etre change:
 
 ## Notes De Deploiement
 
-- la production doit etre testee sur l'URL canonique `https://benlemin.be`;
-- `www.benlemin.be` ou un autre alias doit etre verifie explicitement si le deploiement le sert;
+- l'adresse canonique de production est `https://benlemin.be`, seule origine WebAuthn acceptee : c'est sur elle que la production doit etre testee;
+- `public/.htaccess` redirige en 301 `www.benlemin.be` et tout acces en HTTP vers cette adresse, chemin et parametres conserves;
+- la regle HTTP teste aussi `X-Forwarded-Proto`, car HTTPS peut se terminer sur le proxy de l'hebergeur : ne pas la reduire a `%{HTTPS}`, au risque d'une boucle de redirection;
+- tout autre alias ajoute au site doit etre redirige de la meme facon;
 - il ne faut pas reconfigurer la production pour accepter `localhost` ou `127.0.0.1`;
 - les passkeys creees pour `localhost` ne servent pas en production, et inversement.
 

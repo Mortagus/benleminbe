@@ -1,12 +1,15 @@
 ---
 id: TASK-19
 title: Rediriger tout le site vers https://benlemin.be (HTTP et www)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-23T15:39:34Z'
-updated_date: '2026-12-23T15:47:48Z'
+updated_date: '2026-12-23T15:58:09Z'
 field_updated_at:
-  content: '2026-12-23T15:47:48.372Z'
+  status: '2026-12-23T15:56:34.963Z'
+  assignee: '2026-12-23T15:56:34.963Z'
+  content: '2026-12-23T15:58:09.553Z'
 labels:
   - security
   - private
@@ -17,12 +20,20 @@ references:
   - docs/termines/audits/passkey-local-investigation.md
 documentation:
   - docs/private/private-passkeys.md
+modified_files:
+  - public/.htaccess
+  - docs/private/private-passkeys.md
 priority: high
 type: bug
 ordinal: 37000
 workflow_history:
   - at: '2026-12-23T15:39:36Z'
     status: To Do
+  - at: '2026-12-23T15:56:34Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-23T15:58:09Z'
+    checked: {ac: [3]}
 ---
 
 ## Description
@@ -43,11 +54,21 @@ Périmètre élargi le 2026-12-23, avec l’accord de Benj : le site répond aus
 <!-- AC:BEGIN -->
 - [ ] #1 Toute URL en https://www.benlemin.be redirige de façon permanente vers la même URL en https://benlemin.be, chemin et paramètres conservés
 - [ ] #2 En production, une connexion par passkey démarrée depuis https://www.benlemin.be/private/login aboutit après redirection
-- [ ] #3 L’adresse canonique est documentée dans docs/private/private-passkeys.md
+- [x] #3 L’adresse canonique est documentée dans docs/private/private-passkeys.md
 - [ ] #4 Toute URL en http://benlemin.be ou http://www.benlemin.be redirige de façon permanente vers la même URL en https://benlemin.be, chemin et paramètres conservés
 - [ ] #5 En production, la page de connexion privée n’est jamais servie en HTTP
 - [ ] #6 Les redirections aboutissent en un seul saut, sans boucle, et n’affectent ni les URL déjà en https://benlemin.be ni l’environnement local benleminbe.localhost
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. public/.htaccess: redirect www (any scheme) and plain HTTP to https://benlemin.be, scoped to the production host names
+2. Detect HTTPS through X-Forwarded-Proto as well as Apache variables, to avoid a loop behind the hosting proxy
+3. Test with a throwaway local Apache (direct, proxied, encoded URLs, local host names)
+4. Document the canonical address in docs/private/private-passkeys.md
+5. Benj deploys, then production criteria are verified
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
@@ -70,4 +91,14 @@ Point ouvert : redirection dans l’interface de l’hébergeur ou dans `public/
 Déploiement : réservé à Benj, les critères de production se vérifient ensuite.
 
 Prochaine action : demander à Benj si son hébergeur propose ces redirections (HTTPS forcé et www vers domaine nu), puis choisir où les mettre.
+
+Implémentation du 2026-12-23 (non commitée, non déployée) : redirections 301 dans public/.htaccess.
+
+Choix de l’emplacement : hébergement Infomaniak. Sa doc (FAQ 206) montre la redirection de domaine par .htaccess ; aucune option « forcer HTTPS » trouvée dans les pages lues du Manager.
+
+HTTPS derrière proxy : en production, une requête HTTP avec X-Forwarded-Proto: https donne un cookie de session Secure. L’en-tête est donc pris en compte et TLS se termine probablement sur un proxy. La règle teste cet en-tête, %{HTTPS} et %{ENV:HTTPS}.
+
+Testé sur un Apache 2.4.52 local temporaire (TLS simulé par en-tête et par variable) : HTTP et www redirigés en un saut, chemin et paramètres conservés, HTTPS canonique et benleminbe.localhost intacts. make check passe.
+
+Reste : commit et déploiement par Benj, puis vérification en production des critères 1, 2, 4, 5 et 6.
 <!-- SECTION:NOTES:END -->
